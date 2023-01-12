@@ -1,0 +1,46 @@
+# Maintainer: Stacy Harper <contact@stacyharper.net>
+pkgname=airshipper
+pkgver=0.10.0
+pkgrel=0
+pkgdesc="Veloren installer - a multiplayer voxel RPG game"
+url="https://veloren.net/"
+arch="aarch64 x86_64"  # blocked by rustup
+license="GPL-3.0-only"
+makedepends="rustup openssl-dev"
+source="https://gitlab.com/veloren/airshipper/-/archive/v$pkgver/airshipper-v$pkgver.tar.gz"
+builddir="$srcdir/airshipper-v$pkgver"
+
+export CARGO_HOME="$srcdir/.cargo"
+export RUSTUP_HOME="$srcdir/.rustup"
+export PATH="$CARGO_HOME/bin:$PATH"
+
+export RUSTFLAGS="$RUSTFLAGS -Ctarget-feature=-crt-static"
+
+prepare() {
+	default_prepare
+
+	rustup-init \
+		--target "$CARCH-unknown-linux-musl" \
+		--default-toolchain nightly \
+		--profile minimal \
+		--no-modify-path \
+		-y
+
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release --bin airshipper
+}
+
+check() {
+	cargo test --frozen
+}
+
+package() {
+	install -D -m 755 target/release/airshipper "$pkgdir"/usr/bin/airshipper
+}
+
+sha512sums="
+45e46bd9f93dbcbd2e0fab9b88b47aa9bebf04d46fc32bf0d6def5a976306b0134ea71dd6ad5696e65cc76d4c6347aa16cc5c988e5e0a00110e142ecf3fb9c44  airshipper-v0.10.0.tar.gz
+"
