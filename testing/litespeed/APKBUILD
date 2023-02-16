@@ -48,7 +48,6 @@ prepare() {
 	cp src/lshpack/lsxpack_header.h include/lsxpack_header.h
 	cp src/lshpack/lshpack.h include/lshpack.h
 	cp src/liblsquic/ls-qpack/lsqpack.h include/lsqpack.h
-	
 }
 
 build() {
