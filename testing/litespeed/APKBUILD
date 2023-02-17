@@ -54,14 +54,14 @@ build() {
 	export LDFLAGS="$LDFLAGS -L$PWD/libbcrypt"
 
 	(
-		cd libbcrypt
+		cd libbcrypt || exit
 		make
 		mv bcrypt.a libbcrypt.a
 	)
 
 	./configure \
-		--host=$CHOST \
-		--build=$CBUILD \
+		--host="$CHOST" \
+		--build="$CBUILD" \
 		--prefix=/$_pkghome \
 		--with-user=$pkgusers \
 		--with-group=$pkggroups \
@@ -93,11 +93,11 @@ package() {
 		"$pkgdir"/var/log
 
 	#fix admin files
-	cp -fr $builddir/dist/admin/misc/* "$pkgdir"/$_pkghome/admin/misc
+	cp -fr "$builddir"/dist/admin/misc/* "$pkgdir"/$_pkghome/admin/misc
 
 	# remove trash
 	rm -fr "$pkgdir"/$_pkghome/php* \
-		"$pkgdir"/$_pkghome/lib \
+		"${pkgdir:?}"/$_pkghome/lib \
 		"$pkgdir"/$_pkghome/GPL* \
 		"$pkgdir"/$_pkghome/gdata \
 		"$pkgdir"/$_pkghome/autoupdate \
@@ -141,8 +141,8 @@ package() {
 	# install modules
 	_modules=$(find "$pkgdir"/$_pkghome/modules -name "*.so")
 	for file in $_modules; do
-		mv $file "$pkgdir"/usr/lib/$pkgname/${file##*/}
-		ln -s /usr/lib/$pkgname/${file##*/} $file
+		mv "$file" "$pkgdir"/usr/lib/$pkgname/"${file##*/}"
+		ln -s /usr/lib/$pkgname/"${file##*/}" "$file"
 	done
 
 	# install logs
@@ -176,3 +176,4 @@ ba63e73ecdf8611b1869e8bd0775d033f805178dcbdad3dd106908ac8e19f3f7030cf0502dcecc96
 8ba705755c5d6b87a7ea326319688a3caf7a27af4a72e3c6a5ecd848dd5dc81a0be24d40540e7614a92a47896c620867da6037d42cd2e3cdf1a75ca8df01dcd2  ls_lock.patch
 7bd22268f383cdd2cd71586a1ada0f0e705e84da2ef5d0aea78f6ce55504a63a057991d2be8d5b18e8af200271012436b492b842d4a4063a840358a42a5dbbb3  admin.patch
 "
+
