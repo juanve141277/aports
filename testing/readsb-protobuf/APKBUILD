@@ -1,0 +1,59 @@
+# Contributor: Thomas Kienlen <kommander@laposte.net>
+# Maintainer: Thomas Kienlen <kommander@laposte.net>
+pkgname=readsb-protobuf
+pkgver=4.0.2
+pkgrel=0
+pkgdesc="Mode-S/ADSB/TIS decoder"
+url="https://github.com/Mictronics/readsb-protobuf"
+arch="all"
+license="GPL-3.0-or-later"
+makedepends="
+	argp-standalone
+	linux-headers
+	ncurses-dev
+	protobuf-c-dev
+	rrdtool-dev
+	musl-dev
+	librtlsdr-dev
+	"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/Mictronics/readsb-protobuf/archive/refs/tags/v$pkgver.tar.gz
+	musl-compatibility.patch
+	Makefile.patch
+	"
+subpackages="
+	$pkgname-readsbrrd
+	$pkgname-viewadsb
+	"
+
+build() {
+	RTLSDR=yes make
+}
+
+check() {
+	make test
+}
+
+package() {
+	install -D -m 755 readsb "$pkgdir"/usr/bin/readsb
+	install -D -m 755 viewadsb "$pkgdir"/usr/bin/viewadsb
+	install -D -m 755 readsbrrd "$pkgdir"/usr/bin/readsbrrd
+}
+
+readsbrrd() {
+	pkgdesc="Readsb statistics collector"
+
+	amove usr/bin/readsbrrd
+}
+
+viewadsb() {
+	pkgdesc="Readsb messages viewer"
+
+	amove usr/bin/viewadsb
+}
+
+sha512sums="
+e261aa15f4c99dd58ffccb2b4b032a6efc80afb4f453b634635733524bc932d24155b936e9e5cd413d3279b105ee23a633ef8adcb2104c989fc8c66fccff59ea  readsb-protobuf-4.0.2.tar.gz
+05b1dc83d4a2248732ed941c9812e83428a8932a1650720a641b3ef62a29fb7d4c1e816a014fab16a882aea6c096c2f839c65127f31da7c25506300faec517c9  musl-compatibility.patch
+b6460f14fe77b18161a1df4b14aaa1618a91644e308b43f4562626449072b4075c2326b03b5eaf889219b6114b06d63e9fc1bce587af0c01876137021e286ab6  Makefile.patch
+"

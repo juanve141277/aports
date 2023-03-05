@@ -1,0 +1,25 @@
+This patch fix musl compatibility
+
+--- a/compat/compat.h	2023-03-03 21:29:23.810491185 +0100
++++ b/compat/compat.h	2023-03-03 21:32:42.336471501 +0100
+@@ -22,6 +22,8 @@
+ 
+ # include <endian.h>
+ 
++# include <byteswap.h>
++
+ #endif
+ 
+ #ifdef MISSING_NANOSLEEP
+
+--- a/readsbrrd.c	2023-03-05 21:27:26.816677637 +0100
++++ b/readsbrrd.c	2023-03-05 21:27:39.975700474 +0100
+@@ -578,7 +578,7 @@ int main(int argc, char** argv) {
+     // Run this until we get a termination signal.
+     while (!readsbrrd_exit) {
+         clock_gettime(CLOCK_REALTIME, &ts);
+-        ts.tv_sec += (__time_t) (rrd.step * 1.5);
++        ts.tv_sec += (time_t) (rrd.step * 1.5);
+         r = sem_getvalue(stats_semptr, &semcnt);
+         // Avoid frequent updates when more than one event is queued in semaphore.
+         // Update only one very last event.
