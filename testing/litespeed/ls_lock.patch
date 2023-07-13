@@ -37,7 +37,7 @@
 -    patch -p1 < 1.patch
 -    patch -p1 < 2.patch
 -    patch -p1 < 3.patch
-+    patch -p1 < $HOME/bssl.patch
++    patch -p1 < ../../../bssl.patch
 +    # patch -p1 < 2.patch
 +    # patch -p1 < 3.patch
  
