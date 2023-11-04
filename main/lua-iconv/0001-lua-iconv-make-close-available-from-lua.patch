@@ -12,7 +12,7 @@ diff --git a/luaiconv.c b/luaiconv.c
 index 514f1fb..0c6ef06 100644
 --- a/luaiconv.c
 +++ b/luaiconv.c
-@@ -204,6 +204,7 @@ static const luaL_reg inconvFuncs[] = {
+@@ -222,6 +222,7 @@ static const luaL_reg inconvFuncs[] = {
      { "open",   Liconv_open },
      { "new",    Liconv_open },
      { "iconv",  Liconv },
