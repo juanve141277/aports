@@ -1,0 +1,31 @@
+# Contributor: Eloi Torrents <eloitor@duck.com>
+# Maintainer: Eloi Torrents <eloitor@duck.com>
+pkgname=navit
+pkgver=0.5.6
+pkgrel=0
+pkgdesc="Turn-by-turn Navigation Software"
+url="http://www.navit-project.org/"
+arch="all !armhf"
+license="GPL-2.0-only, LGPL-2.0-only"
+makedepends="cmake dbus-glib-dev sdl12-compat-dev sdl_image-dev freeglut-dev gpsd-dev geoclue-dev
+	qt5-qtlocation-dev qt5-qtdeclarative-dev qt5-qtsvg-dev qt5-qtmultimedia-dev qt5-qtsensors-dev
+	gdk-pixbuf-dev gtk+2.0-dev python3-dev"
+subpackages="$pkgname-dev $pkgname-doc"
+source="$pkgname-$pkgver.tar.gz::https://github.com/navit-gps/navit/archive/v$pkgver.tar.gz"
+
+build() {
+	cmake -B build -S . \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DLIBDIR=/usr/lib/navit \
+		-DSAMPLE_MAP=n \
+		-Wno-dev
+	cmake --build build
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+}
+
+sha512sums="
+63f6971a3fd88ab3f44ec18dfdff2ef7f5bdda898ee54501adcb0e2b3aea54895bbc89a192628f708722a96f4727db68a1d44eb4d71061d1ee560191b197929b  navit-0.5.6.tar.gz
+"
