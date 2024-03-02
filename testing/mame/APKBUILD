@@ -14,28 +14,10 @@ license="GPL-2.0-or-later"
 depends="$pkgname-common"
 makedepends="
 	alsa-lib-dev
-	coreutils
-	expat-dev
-	flac-dev
-	fontconfig-dev
-	glm-dev
-	libjpeg-turbo-dev
-	libxi-dev
-	libxinerama-dev
-	libxrandr-dev
-	lua5.3-dev
-	mesa-dev
-	nasm
-	portaudio-dev
-	portmidi-dev<=200
-	pulseaudio-dev
-	python3-dev
-	py3-sphinx
-	rapidjson-dev
 	sdl2-dev
 	sdl2_ttf-dev
-	sqlite-dev
-	zlib-dev
+	qt5-qtbase-dev
+	flac-dev
 	"
 subpackages="
 	$pkgname-common::noarch
