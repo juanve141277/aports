@@ -1,0 +1,30 @@
+# Contributor: Thomas Kienlen <kommander@laposte.net>
+# Maintainer: Thomas Kienlen <kommander@laposte.net>
+pkgname=evdev-right-click-emulation
+pkgver=0_git20190313
+_sha=350939b8d2e95ed1be352f1ac734bdedf14e43c7
+pkgrel=0
+pkgdesc="Implement Long-Press-to-Right-Click on Touchscreen Linux Devices with Xorg or Wayland "
+url="https://github.com/PeterCxy/evdev-right-click-emulation"
+arch="all"
+license="WTFPL-2"
+makedepends="libevdev-dev"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/PeterCxy/evdev-right-click-emulation/archive/$_sha.tar.gz
+	makefile.patch::https://github.com/PeterCxy/evdev-right-click-emulation/commit/06c9506ce8cbb4d741f852359d7b77e300b12e49.patch
+	"
+builddir="$srcdir/$pkgname-$_sha"
+options="!check" # No test suite
+
+build() {
+	make all
+}
+
+package() {
+	install -D -m 755 out/evdev-rce -t "$pkgdir"/usr/bin
+}
+
+sha512sums="
+c747cce102e2050c93fd4e46a75fce56e7e2e4378382bcb25b37d997818db102420dac39aa2d88f4de551508c9e2841f7815e74edaaca49f8e612aa660e3c640  evdev-right-click-emulation-0_git20190313.tar.gz
+035e4ecd1a6e28c46fd7cbb395c713226d9f7081fb5412a6b2f869dc1d623d4bbe098260a878325c7f0f6e804a774534a14ea01a22e0729dcf79ad23532673c6  makefile.patch
+"
