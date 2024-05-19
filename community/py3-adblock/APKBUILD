@@ -23,7 +23,9 @@ checkdepends="
 	py3-toml
 	"
 subpackages="$pkgname-doc:doc $pkgname-pyc"
-source="$pkgname-$pkgver.tar.gz::https://github.com/ArniDagur/python-adblock/archive/a340dfcb37b402b0427b2dd7ac3c64cfe7edb38b.tar.gz"
+source="$pkgname-$pkgver.tar.gz::https://github.com/ArniDagur/python-adblock/archive/a340dfcb37b402b0427b2dd7ac3c64cfe7edb38b.tar.gz
+	adblock-rust-0.8.9.patch
+	"
 builddir="$srcdir/$_pkgname-$_gitrev"
 options="net" # cargo
 
@@ -62,4 +64,5 @@ package() {
 
 sha512sums="
 6aad115a91fa049b8ccda38f28b691c8e4194af26ead6ab9d8eae1b272dc4ae7e8fce56c28b236857254bf568900834812f361df18b3f3c81368f310d721419a  py3-adblock-0.6.0_git20230328.tar.gz
+824b6320af82fc2d3710be2e09404f5da2b1bc37e1c2c513397cc616ca99c9b1511590a4952f94481e9af1ef424f2ee4099074dbc8edcc4c7c4e67a5060e586d  adblock-rust-0.8.9.patch
 "
