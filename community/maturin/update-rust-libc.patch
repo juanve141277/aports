@@ -1,8 +1,8 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index 2cbc0da..5311911 100644
+index dc44757..894c96a 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -679,9 +679,9 @@ checksum = "e2abad23fbc42b3700f2f279844dc832adb2b2eb069b2df918f455c4e18cc646"
+@@ -979,9 +979,9 @@ dependencies = [
  
  [[package]]
  name = "libc"
@@ -13,4 +13,4 @@ index 2cbc0da..5311911 100644
 +checksum = "97b3888a4aecf77e811145cadf6eef5901f4782c53886191b2f693f24761847c"
  
  [[package]]
- name = "line-index"
+ name = "libredox"
