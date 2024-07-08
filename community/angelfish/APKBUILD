@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=angelfish
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 pkgdesc="Small Webbrowser for Plasma Mobile"
 # armhf blocked by extra-cmake-modules
@@ -60,5 +60,5 @@ package() {
 }
 
 sha512sums="
-910925abff15302bb426344e6ba9a335140e1ac0f4e38cebedfd445fa8ad393c8ab316439b9e3e10a27412f8da8cdd91f81162ebc6762af1021a1c96642cf4c2  angelfish-24.05.0.tar.xz
+d60a47c8a1395eaf11cc9b925f314c99697b6d3d826bc9ee3745d4a35ce75aa945c30620a810dd2184e569b55a00b460a98c18c7416c92d9b626c6c5127e7584  angelfish-24.05.2.tar.xz
 "

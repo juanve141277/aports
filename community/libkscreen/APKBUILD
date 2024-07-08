@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=libkscreen
-pkgver=6.0.5
+pkgver=6.1.2
 pkgrel=0
 pkgdesc="KDE screen management software"
 arch="all !armhf" # armhf blocked by extra-cmake-modules
@@ -58,5 +58,5 @@ package() {
 }
 
 sha512sums="
-39f90cde99f299f152589747e9e454288c4a555eac174965a71aef5b9e7efcb913b453b39d534aa54ed5e694a8ab0fbef7d73b9668a2323042b8f727eff2a66a  libkscreen-6.0.5.tar.xz
+b5519c9b13c987d1e62a71d748fc32ca28d9b8020287cb9db88a73ed2fbf4fb8236d7adfe3dc7d7cc8b05ab4c34b37cf8626a4540e4e720619ca51ca53c3e583  libkscreen-6.1.2.tar.xz
 "

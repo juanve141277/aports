@@ -1,8 +1,8 @@
 # Contributor: Celeste <cielesti@protonmail.com>
 # Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=py3-aioquic
-pkgver=1.0.0
-pkgrel=1
+pkgver=1.2.0
+pkgrel=0
 pkgdesc="QUIC and HTTP/3 implementation in Python"
 url="https://pypi.org/project/aioquic/"
 arch="all"
@@ -46,5 +46,5 @@ package() {
 }
 
 sha512sums="
-7c6e78c802fe0e2bc5363f1cb383e562c92044f7264bf5a762a83a47c1b4414c105a899a48baee34abdc7d8243ac84fcc2a26be3fb182de37c7034334a04667c  py3-aioquic-1.0.0.tar.gz
+6590b7986a7c436729a36a4b402d5c96d9b8740024327d95bec89d56753e95a82ce91d05480958636e72ff0c21bd1b57a1f40b5078edeaf9e0d3f26d76a479b7  py3-aioquic-1.2.0.tar.gz
 "

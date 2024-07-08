@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kmime
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 pkgdesc="Library for handling mail messages and newsgroup articles"
 # armhf blocked by extra-cmake-modules
@@ -41,5 +41,5 @@ package() {
 }
 
 sha512sums="
-374e628c80ef94ae16a86e93cf6888fc07a6f3a2b185b09860803b8dbe944771dbae7262fb4b767053b920a432d7e334f3c882a6f708fbfd23268a870b7014d7  kmime-24.05.0.tar.xz
+2552663b7c4f4c4f7b675eee95769625aa6e48af4b22ef38bfdef35dd5ff4498deb4398cc68b9a9a5403325c41a382b6dda317c654e3d11424e94c9eb5b04da3  kmime-24.05.2.tar.xz
 "

@@ -1,8 +1,8 @@
 # Maintainer: Steven Guikal <void@fluix.one>
 pkgname=py3-email-validator
 _pkgname=python-email-validator
-pkgver=2.1.1
-pkgrel=2
+pkgver=2.2.0
+pkgrel=0
 pkgdesc="A robust email syntax and deliverability validation library"
 url="https://github.com/JoshData/python-email-validator"
 arch="noarch"
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-fbc34d63a2fd7004a1efd7ce88cce8279069a7e2008666a06da173cb807f3cf51fbec16b6b26385de45b6b024e9359769147947f2a560e9ada614be162d51534  py3-email-validator-2.1.1.tar.gz
+9a18de7b50a92a76c9d8fe85cf70f231a10457d7a77e49cf456c38c4cbffd702ac8d62099244cd2d7cc46918cc7aa3eccd49baceb65602c7216a886b2e0aa8cb  py3-email-validator-2.2.0.tar.gz
 "

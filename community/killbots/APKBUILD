@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=killbots
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 pkgdesc="A simple game of evading killer robots"
 # armhf blocked by extra-cmake-modules
@@ -46,5 +46,5 @@ package() {
 }
 
 sha512sums="
-c506d719739e23a167adff5567c74e0a848e2e10b9b0449c025034a43aa016573629746c848c7621087c14de0f44675c4c18224a63db4a7996815319ac41d5cc  killbots-24.05.0.tar.xz
+a4f9960fe428a0d8e2cf70bc10778747ea62666d738f5f345ce32547d6622782de475c2bdbd1b4b54403ab3cfca38bdb5c55511e35c13a008acfd428d97471d7  killbots-24.05.2.tar.xz
 "

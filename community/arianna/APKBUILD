@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=arianna
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 pkgdesc="EPub Reader for mobile devices"
 url="https://invent.kde.org/graphics/arianna/"
@@ -56,5 +56,5 @@ package() {
 }
 
 sha512sums="
-2b165eb957e9ba3fbfe508320a53b7dc012b0174a73971b7e31f3dbb421c323a76bd8d94995dc205f860c9101ea752646097496068c86d26b9e01b1c3373c391  arianna-24.05.0.tar.xz
+b81e61c8e2c1d476a2bdc74cc13ceaac1c20a51f3a10d80d64d14ea384cbbae7433afd98a7f5c4fd7385607251614820fc48a59f63ddfbf1511452793b211141  arianna-24.05.2.tar.xz
 "

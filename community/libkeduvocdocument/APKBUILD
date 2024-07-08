@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=libkeduvocdocument
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 arch="all !armhf"
 url="https://edu.kde.org"
@@ -40,5 +40,5 @@ package() {
 }
 
 sha512sums="
-2298fd8349c7d370af8cfb9ae2b053a2ec3ca2e7f4e68f5c8b691c08419fc2de025617cf86c7f0dc210afd03fefc88d9a146242163bb9be21ab707b41205f40a  libkeduvocdocument-24.05.0.tar.xz
+3e21e67c8710f4ffcff36ee1e1a08ff31a54f19421451362baf0086623b9f044fd5c9df2424c1ca8d5e0b09ed26f7fe831d18f57574dbd1bd891a137732a4f2e  libkeduvocdocument-24.05.2.tar.xz
 "

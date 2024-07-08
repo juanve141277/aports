@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kdenetwork-filesharing
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-71f542cf6bceb39f58795def80a259ec27616dd660d6996767e2b5f7a83091cc874b32211d1ecae0b34b57842d4a150fa37988a8f46e8fa3fd99c3c7ee5e612d  kdenetwork-filesharing-24.05.0.tar.xz
+868ae6ddeb9bbcf059f91ade3008394e24e68be9a94f10fe1b968189723af0f65fb9ebb8927d5cf0dcb45007f0ce0046805edbc3dbd892035a4fe38068d42400  kdenetwork-filesharing-24.05.2.tar.xz
 "

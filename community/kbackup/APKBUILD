@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kbackup
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -48,5 +48,5 @@ package() {
 }
 
 sha512sums="
-97928a706d64973121d8805b0f4abd5bfd1b52e1b6a1b92fb8caa615c9416dd0b7fbc5cd1f9d9b9e65fee52bea73e34d00ac48a1075ef98d902d616fbf670772  kbackup-24.05.0.tar.xz
+8bce6bb0e66e0f4ef3811b33461e884cc614fb8f888d69559ab1f659d1eea930196e068151062144e7db762a8b0f21f4da39f354b49e9f61acde6bc5303891fb  kbackup-24.05.2.tar.xz
 "

@@ -1,7 +1,7 @@
 # Contributor: Iztok Fister, Jr. <iztok@iztok-jr-fister.eu>
 # Maintainer: Iztok Fister, Jr. <iztok@iztok-jr-fister.eu>
 pkgname=py3-bioframe
-pkgver=0.7.0
+pkgver=0.7.2
 pkgrel=0
 pkgdesc="Pandas utilities for tab-delimited and other genomic data files"
 url="https://github.com/open2c/bioframe"
@@ -35,5 +35,5 @@ package() {
 }
 
 sha512sums="
-4d8a8a7ab63ccb5df50c1a24d53730b80aaed18852694957646cbd405dd5e521c7244c4e70afae02adf193489ed32199cf8eff0338a6afd1a8ae0e1d6e751a9a  bioframe-0.7.0.tar.gz
+b4661aaf99ec106660797ddca216fbe4ce80203110304ad80ad85a773c29b5c86af0cd1c727530cc8c948259905cca674adc427433475657820b3fab62f2407c  bioframe-0.7.2.tar.gz
 "

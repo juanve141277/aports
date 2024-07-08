@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kaccounts-providers
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 # s390x, ppc64le, riscv64 and loongarch64 blocked by qt6-qtwebengine
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-d4e85fd695b7d4ba249361774e5ea144df29bf14a2f8b056c2723e8b21ef37cd5f8dd14c02a0719be1726f254fe7e54f80c1a5008bf62f79735f0fc20e44f7cb  kaccounts-providers-24.05.0.tar.xz
+cfabeb34af86c9d2d291b30f138b97d03e5c6f5dbade2646e8926b070ba5fc393b3f83e9f3967986836a6c60064f9ed8475e221923672348a53266c8d5231307  kaccounts-providers-24.05.2.tar.xz
 "

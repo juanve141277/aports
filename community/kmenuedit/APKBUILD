@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=kmenuedit
-pkgver=6.0.5
+pkgver=6.1.2
 pkgrel=0
 pkgdesc="KDE menu editor"
 # armhf blocked by qt6-qtdeclarative
@@ -51,5 +51,5 @@ package() {
 }
 
 sha512sums="
-1812f3d4ea485247bc9381dd681042a9d87278b34b6415724a6dc42d42f0ef4ec87c417f77037a5ab4f03cf60d5b484638d5ab49eb78c6f2b72d84fb391305be  kmenuedit-6.0.5.tar.xz
+2c6bfa08c45b7f80776ed3d515ebf5fb0f54ca981d44ad7c6d9ee760bd0bebefee77f2cffa2f55ec306106e293956b8e8386b933d56de7a3b841f2263eab6a60  kmenuedit-6.1.2.tar.xz
 "

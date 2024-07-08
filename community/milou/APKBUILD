@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=milou
-pkgver=6.0.5
+pkgver=6.1.2
 pkgrel=0
 pkgdesc="A dedicated search application built on top of Baloo"
 # armhf blocked by qt6-qtdeclarative
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-c310c0bbfd50df8a6723a42bb3e25b40a616f81e8cffc7e69316f7d8a9ed1370a37bc4b119ab55aa6e33ba1bb67c74fb04360cf497fae4ff9481709cfd12075e  milou-6.0.5.tar.xz
+6c8c9d3838ea256e8d3f069bbefe2b0fde5d10c90ce97031a14366f693091bda1754be1549db49e58ce01d408cbcfbafc89355370975416f1bc56f9e66c1f6a1  milou-6.1.2.tar.xz
 "

@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=plasma-nano
-pkgver=6.0.5
+pkgver=6.1.2
 pkgrel=0
 pkgdesc="A minimal Plasma shell package intended for embedded devices"
 # armhf blocked by extra-cmake-modules
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-1b0366ee47681e6e4c3c5a3b36afecbaa3ad430f793eb7f6bfa50f44c2cd3d95700f5fa877549fa8bf06200e5afa10a906d918687176162a5170051b932c485b  plasma-nano-6.0.5.tar.xz
+f0ee197dfca6d5361a283832424b20d44399f48d99c8cf3ddd62119295c8df63275ee181a7a20d2e2b07b6e31c9b7e1e30c8016c7d5ed12e1006d78a803231b1  plasma-nano-6.1.2.tar.xz
 "

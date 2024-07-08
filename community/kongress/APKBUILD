@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kongress
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 pkgdesc="Companion application for conferences"
 # armhf blocked by extra-cmake-modules
@@ -46,5 +46,5 @@ package() {
 }
 
 sha512sums="
-af842f1b869b5bab5a40eb825f9b2dbae135e3309baf1fbc1fbec6b11c1ac4f61005fc462fba39b78cd6589aa6d9d8116958ef3a88890b61b7cf46618749679f  kongress-24.05.0.tar.xz
+5e020aaf97726b80055d40b2a00149fa3a352021b9219204d071cb2dcb0e21878b7558c5bc27d158c5d67b72d4f8886168d6bc3d5197c365b0a6f0451eecfb30  kongress-24.05.2.tar.xz
 "

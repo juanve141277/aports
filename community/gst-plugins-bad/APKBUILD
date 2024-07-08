@@ -1,6 +1,6 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=gst-plugins-bad
-pkgver=1.24.3
+pkgver=1.24.5
 pkgrel=0
 pkgdesc="GStreamer streaming media framework bad plug-ins"
 url="https://gstreamer.freedesktop.org/"
@@ -127,5 +127,5 @@ package() {
 }
 
 sha512sums="
-fb4c53ea1837ab03480a2c1f9d2bf8dbdd1d7064b3f7ce4ff3eb5f8ec2f915f36442734b94332c867c3f8f815940f1c2a6e0763a62c4afb55324a8eb69bbf14b  gst-plugins-bad-1.24.3.tar.xz
+0707e245fb023bc60e57012b00ff6c6d11d6bc6a8caaf26f73daf60ef3688e8b75ac5162a1c377279733f095aa457a5ff03453ede4df20eb1482fef82a8566f7  gst-plugins-bad-1.24.5.tar.xz
 "

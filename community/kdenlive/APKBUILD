@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kdenlive
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # ppc64le mlt uses 64bit long double while libgcc uses 128bit long double
 # ppc64le, s390x, loongarch64 and riscv64 blocked by qt6-qtwebengine -> purpose
@@ -58,5 +58,5 @@ package() {
 }
 
 sha512sums="
-ce42c592448955fc73b04c138bd3bcead5bc1827d6a01f2d163c4b9f1001a53607605ef4f86c13230119ee0bad0cfbb7e2851467fd68b2fc6665085e1a58ff1d  kdenlive-24.05.0.tar.xz
+8ad98b77e7f8e5759039f4f4b702f1295be8ea6386a98696c5c9d28c10b904b62ddcf8d7154f8ad3e561eb7a2322a5138ec2c9df4b127c4a633d9b52693c50b2  kdenlive-24.05.2.tar.xz
 "

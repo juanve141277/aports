@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=poxml
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 arch="all !armhf !riscv64"
 url="https://www.kde.org/applications/development/"
@@ -38,5 +38,5 @@ package() {
 }
 
 sha512sums="
-4a101ce7262ceceffcee917003753b419582d5a3883f9b69f9171f651f4309c948576e780eca1b65f6452fd3d28ea19132fef465dd82f554674634b66072580e  poxml-24.05.0.tar.xz
+5ba73188b791dd04f7747e64a97617c7f60de449885a0521253ef42c8ec3dd4441524e4ea7ef5786dfb6fd864a7e0dd8de931f9023da59b8d35fd1e9705f2096  poxml-24.05.2.tar.xz
 "

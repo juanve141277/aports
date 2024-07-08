@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kiriki
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 pkgdesc="An addictive and fun dice game"
 # armhf blocked by extra-cmake-modules
@@ -45,5 +45,5 @@ package() {
 }
 
 sha512sums="
-ede644ec3328d075d6e19b7372e7816fafc716ab38a0fae14a5d928c2bf6a4965b839c84e6b4c073d7a072d6a030134e76f2deaf0729180485f9627d980024c7  kiriki-24.05.0.tar.xz
+38f305dde4e0b9eb542656c1912db591c3f4e7718f35761674843f3bc3081a1b3c6162cfc7ba824183739c2888a3563f8f882cc81eacb6841e0d551051cf9b10  kiriki-24.05.2.tar.xz
 "

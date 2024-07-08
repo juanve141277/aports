@@ -1,8 +1,8 @@
-# Contributor: Luca Weiss <luca@z3ntu.xyz>
-# Maintainer: Luca Weiss <luca@z3ntu.xyz>
+# Contributor: Luca Weiss <luca@lucaweiss.eu>
+# Maintainer: Luca Weiss <luca@lucaweiss.eu>
 pkgname=lpac
-pkgver=2.0.1
-pkgrel=0
+pkgver=2.0.2
+pkgrel=2
 pkgdesc="C-based eUICC LPA"
 url="https://github.com/estkme-group/lpac"
 # x86: textrels
@@ -11,6 +11,7 @@ license="AGPL-3.0-only AND LGPL-2.0-only AND MIT"
 makedepends="
 	cmake
 	curl-dev
+	libqmi-dev
 	pcsc-lite-dev
 	samurai
 	"
@@ -24,7 +25,10 @@ build() {
 		-DCMAKE_INSTALL_LIBDIR=lib \
 		-DBUILD_SHARED_LIBS=ON \
 		-DCMAKE_BUILD_TYPE=None \
-		-DCMAKE_INSTALL_RPATH=/usr/lib/lpac
+		-DCMAKE_INSTALL_RPATH=/usr/lib/lpac \
+		-DLPAC_WITH_APDU_PCSC=ON \
+		-DLPAC_WITH_APDU_AT=ON \
+		-DLPAC_WITH_APDU_QMI_QRTR=ON
 	cmake --build build
 }
 
@@ -33,5 +37,5 @@ package() {
 }
 
 sha512sums="
-8c4981bba9d32b86321b425455b08ed7e44d0a7e4fed8761adc17dec36768b879ad30015b727d750705f29ed405f2c22edd5aa43d7527a20ceb7ad25f9e71a15  lpac-2.0.1.tar.gz
+63b00f29dc6437691a23ff2c3f9762919f0754c7a34d8208f30c9a6a73433f5c9b3c3a461917415e474bf3dacf30e809ab6df3b9c6ca27b404f819647dd8398e  lpac-2.0.2.tar.gz
 "

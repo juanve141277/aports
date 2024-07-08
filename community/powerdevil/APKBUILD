@@ -4,11 +4,12 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=powerdevil
-pkgver=6.0.5
+pkgver=6.1.2
 pkgrel=0
 pkgdesc="Manages the power consumption settings of a Plasma Shell"
 # armhf blocked by extra-cmake-modules
-arch="all !armhf"
+# s390x blocked by plasma-workspace
+arch="all !armhf !s390x"
 url="https://kde.org/plasma-desktop/"
 license="GPL-2.0-or-later AND LGPL-2.0-or-later AND (LGPL-2.1-only OR LGPL-3.0-only)"
 depends="upower"
@@ -81,5 +82,5 @@ package() {
 }
 
 sha512sums="
-36be20bfc0c074b451e0f9eca6317f2894dc71a943353e8ce52c3f68e0181e054e4a035a85888b9281aa684b50912e87ec3db8d6260fdd371dd6d4c7e86e3709  powerdevil-6.0.5.tar.xz
+26b135945b23d4abfdffea7ae44cc3044061416101d0d5013b3af29907f90de769e93bd73a311d89830b21a710800b070243bffcb751e426145993b9adcff122  powerdevil-6.1.2.tar.xz
 "

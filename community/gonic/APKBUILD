@@ -2,7 +2,7 @@
 # Maintainer: Alex McGrath <amk@amk.ie>
 pkgname=gonic
 pkgver=0.16.2
-pkgrel=4
+pkgrel=5
 pkgdesc="Subsonic compatible music streaming server"
 url="https://github.com/sentriz/gonic"
 arch="all"
@@ -39,11 +39,6 @@ package() {
 	install -Dm755 "$builddir"/"$pkgname" \
 		"$pkgdir"/usr/bin/"$pkgname"
 
-}
-
-cleanup_srcdir() {
-	go clean -modcache
-	default_cleanup_srcdir
 }
 
 sha512sums="

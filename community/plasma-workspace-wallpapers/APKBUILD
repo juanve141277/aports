@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=plasma-workspace-wallpapers
-pkgver=6.0.5
+pkgver=6.1.2
 pkgrel=0
 pkgdesc="Wallpapers for the Plasma Workspace"
 # armhf blocked by extra-cmake-modules
@@ -39,5 +39,5 @@ package() {
 }
 
 sha512sums="
-877c8285e50bad720246716a023ca4f8e654d4a3744c0c0a57268c4c77095cd54e0685b197352ee841413f3f5d036ac395dcbbbbd6c7f6c620ee3386ede0d67c  plasma-workspace-wallpapers-6.0.5.tar.xz
+48647c2644167a6ad54bc067456f1cd13336d514dfe53bef03d9d87d2b14d9efd08db950f396de699316bab5c8c1fcc604ac3f3e36cfb1d3fbc50003c3a0910b  plasma-workspace-wallpapers-6.1.2.tar.xz
 "

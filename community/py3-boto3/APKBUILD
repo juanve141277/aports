@@ -1,7 +1,7 @@
 # Contributor: Valery Kartel <valery.kartel@gmail.com>
 # Maintainer: Antoine Martin (ayakael) <dev@ayakael.net>
 pkgname=py3-boto3
-pkgver=1.34.121
+pkgver=1.34.139
 pkgrel=0
 pkgdesc="AWS SDK for Python (Boto3)"
 url="https://aws.amazon.com/sdk-for-python/"
@@ -37,5 +37,5 @@ package() {
 }
 
 sha512sums="
-6397930c0cf44cab20e6886fc048dfddde3ede691e83f2186ac0140a31e8b9ddb35c3f3f4a8aaa0ac80c6e1d7129dc4d098c5b07c28e65256abeb13696b23774  boto3-1.34.121.tar.gz
+cd8c0a39b29d0a77c79fb09c1a13c59aa66f3531db9d63f4d7a17267c76523f5d983af28538cfd2f1224de2c6e97bd60f525ff1525df793730843d2d93c8daa4  boto3-1.34.139.tar.gz
 "

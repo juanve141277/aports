@@ -4,11 +4,12 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=sddm-kcm
-pkgver=6.0.5
+pkgver=6.1.2
 pkgrel=0
 pkgdesc="Config module for SDDM"
 # armhf blocked by extra-cmake-modules
-arch="all !armhf"
+# s390x blocked by systemsettings
+arch="all !armhf !s390x"
 url="https://www.kde.org"
 license="GPL-2.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND LGPL-2.1-or-later AND GPL-2.0-only"
 depends="
@@ -57,5 +58,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-5cae2c11c5a9de14fd77378de3796ced0deffb830b9109f51fbf3903648845ea40736c20e0386f9c2630570aaa74956a5548acfc5bd8cf246a2fe818072e5e03  sddm-kcm-6.0.5.tar.xz
+d2578e1ff92b941864f79ea4f6c7c6d036cf158b4fe9e045b4302c197cf54ac8d9f7e1fe02da36943957b9a69a5095bcc82165ee14318db1372f6dcccd9d7b89  sddm-kcm-6.1.2.tar.xz
 "

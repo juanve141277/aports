@@ -1,6 +1,6 @@
 # Maintainer: Patrycja Rosa <alpine@ptrcnull.me>
 pkgname=py3-orjson
-pkgver=3.10.1
+pkgver=3.10.6
 pkgrel=0
 pkgdesc="Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy"
 url="https://github.com/ijl/orjson"
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-b6b5ccda0853ba7c13e7899a6268324efc042ff11f0794fcc5bd0bb632337518b1f6a6678604791608ad40f677139087c7614b59112dacb352d6f2b9d6579606  py3-orjson-3.10.1.tar.gz
+d1b87fdf7706088f41b66cbfb1da17d9ac4bd542140416e48e25eebb0dbcd57311762aaf59a534e4e62e0e34606899d169b5a84bfa615fd4daa81b9ee5b423b4  py3-orjson-3.10.6.tar.gz
 "

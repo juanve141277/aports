@@ -2,9 +2,9 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=wasi-compiler-rt
 # match llvm ver
-pkgver=17.0.6
+pkgver=18.1.8
 _llvmver="${pkgver%%.*}"
-_wasi_sdk_ver=wasi-sdk-21
+_wasi_sdk_ver=wasi-sdk-22
 pkgrel=1
 pkgdesc="WASI LLVM compiler runtime"
 url="https://compiler-rt.llvm.org/"
@@ -61,6 +61,6 @@ package() {
 }
 
 sha512sums="
-6d85bf749e0d77553cc215cbfa61cec4ac4f4f652847f56f946b6a892a99a5ea40b6ab8b39a9708a035001f007986941ccf17e4635260a8b0c1fa59e78d41e30  llvm-project-17.0.6.src.tar.xz
-a4d3c857ebad46b46aee6f57cd2267f2d4a53ff439c5ea0ed0c33bcc07d373916d27631bb6640701d082773b3a10a0585a4212c64f0309b78d30e58866a76128  wasi-sdk-wasi-sdk-21.tar.gz
+25eeee9984c8b4d0fbc240df90f33cbb000d3b0414baff5c8982beafcc5e59e7ef18f6f85d95b3a5f60cb3d4cd4f877c80487b5768bc21bc833f107698ad93db  llvm-project-18.1.8.src.tar.xz
+b2a6da27459c951d1c4781381d4fafce535a6b15ba91be4dc7e3295dfc6d7c62b81671a0d9bf4c206a8f54572415894a2b4b1ac7b5eb93da205d22abd13d35bf  wasi-sdk-wasi-sdk-22.tar.gz
 "

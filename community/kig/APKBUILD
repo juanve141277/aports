@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kig
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 pkgdesc="Interactive Geometry"
 url="https://edu.kde.org/kig"
@@ -48,5 +48,5 @@ package() {
 }
 
 sha512sums="
-a025fadb8631f38ccdff79235733a5e5563458fc09d6798b6d2823b95a6cd8b29bd1c97f62906c88f7ee61e71812cb3ad5be40e7449208b7339b982d73e0c174  kig-24.05.0.tar.xz
+80d53b96b4d43ea41e336f3e1949630790228d937d9010d22072429ef003b513c26f25dbec392feff5c9ec3968d975b95d3e5f985563079e735d541181a3e6b7  kig-24.05.2.tar.xz
 "

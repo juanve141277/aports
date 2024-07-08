@@ -2,10 +2,10 @@
 # Maintainer: Rudolf Polzer <divVerent@gmail.com>
 pkgname=aaaaxy
 pkgver=1.5.139
-pkgrel=1
+pkgrel=2
 pkgdesc="A nonlinear puzzle platformer taking place in impossible spaces"
 url="https://divVerent.github.io/aaaaxy/"
-arch="all !s390x !armhf !armv7 !riscv64"
+arch="all !s390x !armhf !armv7 !riscv64 !loongarch64"
 license="Apache-2.0"
 makedepends="
 	advancecomp

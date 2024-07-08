@@ -43,7 +43,7 @@ function _apk {
 	)
 
 	local -a latest_opt=("(-l --latest)"{-l,--latest}"[Always choose the latest package by version]")
-	local -a upgrade_opt=("(-u --upgrade)"{-u,--upgrade}"[Upgrade packages and it's dependencies]")
+	local -a upgrade_opt=("(-u --upgrade)"{-u,--upgrade}"[Upgrade packages and their dependencies]")
 
 	local context state state_descr line
 	typeset -A opt_args
@@ -171,7 +171,7 @@ function _apk {
 	(info)
 		completion_spec+=(
 			"(-a --all)"{-a,--all}"[List all information known about the package]" \
-			"(-d --description)"{-d,--descripton}"[Print the package description]" \
+			"(-d --description)"{-d,--description}"[Print the package description]" \
 			"(-e --installed)"{-e,--installed}"[Check package installed status]" \
 			"(-L --contents)"{-L,--contents}"[List files included in the package]" \
 			"(-P --provides)"{-P,--provides}"[List what the package provides]" \

@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=ktimer
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 pkgdesc="A little tool to execute programs after some time"
 # armhf blocked by extra-cmake-modules
@@ -46,5 +46,5 @@ package() {
 }
 
 sha512sums="
-d696a140a0d13f121af9d9d03ab84386ba0fc91d9efe65a37e0a0ba17dd434384b813f3928ef208f341d3beb9f948f2aa257f1b8db3c4d02f367a00eef23b1ec  ktimer-24.05.0.tar.xz
+8a2175282a289d753ad4982715fe98cc7adca8b06070f823a077d0ec45d1eb0351a799f19bb4f7fc6be629708c140536d17970ab2f15fc5e9b13a34ce4897cf1  ktimer-24.05.2.tar.xz
 "

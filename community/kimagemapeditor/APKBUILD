@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kimagemapeditor
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 # armv7, ppc64le, s390x, riscv64, x86 and loongarch64 blocked by qt6-qtwebengine
@@ -52,5 +52,5 @@ package() {
 }
 
 sha512sums="
-a792dc5062e7de725b116853931573755ae58b2c18d60799dae852c7a1708178ccf22cd72f6e11f0a4d2fb64bfb3a26177589a0bfa7230a885b0e9de87ad6823  kimagemapeditor-24.05.0.tar.xz
+529aac6fda44eb1ccd787964e2a1237778f13cbd4196ef03942d5fe9a4b3172ff4764797cf47c6acd9038bcb63340df906f993d631577c447bd348279d4f4033  kimagemapeditor-24.05.2.tar.xz
 "

@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kde-inotify-survey
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 pkgdesc="Tooling for monitoring inotify limits and informing the user when they have been or about to be reached"
 url="https://invent.kde.org/system/kde-inotify-survey"
@@ -45,5 +45,5 @@ package() {
 }
 
 sha512sums="
-627b8eeb33014a62cf9291f0d81b851b84e7a525fe13e9c9a2414cba9e40f3a4ac098ea9fce69937d10bcd6ccbfb3539cc816279c1792d9d2b6e876177f5ff23  kde-inotify-survey-24.05.0.tar.xz
+4faaa00aba2343bac55bb0c0937192ac90548015fd6c592646aa09539e4633dab301bf3686a75704638c605b036598d2b965e6f116ad38bc1adb6c9d74d8a58b  kde-inotify-survey-24.05.2.tar.xz
 "

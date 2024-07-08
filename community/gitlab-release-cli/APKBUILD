@@ -2,7 +2,7 @@
 # Maintainer: Olliver Schinagl <oliver@schinagl.nl>
 pkgname=gitlab-release-cli
 pkgver=0.16.0
-pkgrel=6
+pkgrel=7
 pkgdesc="GitLab Release command-line tool"
 url="https://gitlab.com/gitlab-org/release-cli"
 license="MIT"
@@ -16,6 +16,13 @@ builddir="$srcdir/${pkgname##gitlab-}-v$pkgver"
 export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
 export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
 export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
+
+prepare() {
+	default_prepare
+	go get -u golang.org/x/sys@v0.6.0
+	go get -u golang.org/x/net@v0.6.0
+	go mod tidy
+}
 
 build() {
 	make CGO_ENABLED=1 build

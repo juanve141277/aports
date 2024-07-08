@@ -1,6 +1,6 @@
 # Maintainer: Willow Barraco <contact@willowbarraco.fr>
 pkgname=tuba
-pkgver=0.7.2
+pkgver=0.8.1
 pkgrel=0
 pkgdesc="Browse the Fediverse"
 url="https://tuba.geopjr.dev/"
@@ -37,5 +37,5 @@ package() {
 }
 
 sha512sums="
-bbabadbf2131233a737d6ccded50fde0af44330c7a69d1e0688a6ef42fe548826cacbe714a61df78dbe5afe867940b1dbae868efc3dfae707342b9f7ce5a9835  tuba-0.7.2.tar.gz
+8e37e806ada3ad507761fbbf7f028f87c83e9e25fc3bd5a922fd9e6b0334c4c86b6c988ac337e5889f7ab05fd62e36044a9934b589583d1eabb2efbfae4f6a5d  tuba-0.8.1.tar.gz
 "

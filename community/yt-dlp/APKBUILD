@@ -5,7 +5,7 @@
 # Contributor: Sodface <sod@sodface.com>
 # Maintainer: lauren n. liberda <lauren@selfisekai.rocks>
 pkgname=yt-dlp
-pkgver=2024.05.27
+pkgver=2024.07.07
 pkgrel=0
 pkgdesc="Command-line program to download videos from YouTube"
 url="https://github.com/yt-dlp/yt-dlp"
@@ -43,6 +43,8 @@ source="$pkgname-$pkgver.tar.gz::https://github.com/yt-dlp/yt-dlp/releases/downl
 builddir="$srcdir/$pkgname"
 
 # secfixes:
+#   2024.07.01-r0:
+#     - CVE-2024-38519
 #   2023.11.14-r0:
 #     - CVE-2023-46121
 #   2023.07.06-r0:
@@ -86,5 +88,5 @@ core() {
 }
 
 sha512sums="
-ca2ddd04abb9ca3861584f6cbf827e21cbf9771394f059f2d8a0fc8874036dc9ae2bd0ad8a7bb350d1a042c1988aaeb3fef476f76ecc61710351c6a428aa95bc  yt-dlp-2024.05.27.tar.gz
+f6cb892db1364ccce2c2f99c5b0cb859475cd7757c93f03e1059c8222aadf2fd2220c6ea3509334a16439858274bbeb889dce52d7a9158043d6de473d5346598  yt-dlp-2024.07.07.tar.gz
 "

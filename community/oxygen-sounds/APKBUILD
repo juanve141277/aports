@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=oxygen-sounds
-pkgver=6.0.5
+pkgver=6.1.2
 pkgrel=0
 pkgdesc="The Oxygen Sound Theme"
 # armhf blocked by extra-cmake-modules
@@ -41,5 +41,5 @@ package() {
 }
 
 sha512sums="
-aaa1de2a573e314e4d1247ce7f370166c8f7a24f4c6df7cf8fccb68f7f6ca8ecf798484c189ab16b5bb244bc352b6ecf16bc9c484e7d55e7284be894e56e8613  oxygen-sounds-6.0.5.tar.xz
+c96b32440f4c1327e4cf200be2f856d33270060ee6939bd33073313a6b943d4bb9de9b3b5a170df29197c721bde9e5bc4f037d7c89bc664d36b7de2ba164ce7b  oxygen-sounds-6.1.2.tar.xz
 "

@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kapman
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -48,5 +48,5 @@ package() {
 }
 
 sha512sums="
-807fa247a453a4c19b6fdfb14929890579478abd0ade12c1562e6a25c11d46db2dc21123916b0904e10d61454bfcb4a06898a02ee92113e9ff07257c8ea95b4b  kapman-24.05.0.tar.xz
+448d90ef5dcaff22be0190b330f3dc03ce98629b2d376d218d44f2f6d1356fd0ea5517ab98c6219d4c11ac42487f10b2095b6785e3529753c704d8bb44e31669  kapman-24.05.2.tar.xz
 "

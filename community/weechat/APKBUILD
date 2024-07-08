@@ -1,8 +1,8 @@
 # Contributor: Leo <thinkabit.ukim@gmail.com>
 # Maintainer: Julien Voisin <julien.voisin@dustri.org>
 pkgname=weechat
-pkgver=4.3.2
-pkgrel=1
+pkgver=4.3.4
+pkgrel=0
 pkgdesc="Fast, light, extensible ncurses-based chat client"
 url="https://weechat.org"
 arch="all"
@@ -93,5 +93,5 @@ perl() {
 }
 
 sha512sums="
-438d76cada9bb870c188b8fe0c8ad45d1d0dc71392ee8d5193c5b3c3424afad4f98bedc9a396b2294c4cb20bce9299e5a4f921525f7f976e5cd1f589a78b2caa  weechat-4.3.2.tar.xz
+026684a3ee40eae166820c64cf68fccb27346117b90b617be4d0b10048ea4b3b8454f1020138c71f61598e6127e0426b7ba094d69f4da02fd322d9bd2b06a81b  weechat-4.3.4.tar.xz
 "

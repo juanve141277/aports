@@ -1,6 +1,6 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=shadowsocks-rust
-pkgver=1.19.4
+pkgver=1.20.1
 pkgrel=0
 pkgdesc="Rust port of shadowsocks"
 url="https://github.com/shadowsocks/shadowsocks-rust"
@@ -119,5 +119,5 @@ ssurl() {
 }
 
 sha512sums="
-cad0ecd7fdbb6e6271bef9cc0872347fed1a6ad59023ebfc8a52d65c9f42476e0b7ea505c1c004ec646b9e00ff5f83d4315630239d71ee5d74ea4fc41504e410  shadowsocks-rust-1.19.4.tar.gz
+d5e7af78e64849363637fd8553036da80467c14025b799cc401d5c9f0e09f5c38e5467344e8066c35432adb964e479ee214e1a38de2127d8de34041dcd9f8a04  shadowsocks-rust-1.20.1.tar.gz
 "

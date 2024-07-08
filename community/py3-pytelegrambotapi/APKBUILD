@@ -1,7 +1,7 @@
 # Contributor: Antoine Martin (ayakael) <dev@ayakael.net>
 # Maintainer: Antoine Martin (ayakael) <dev@ayakael.net>
 pkgname=py3-pytelegrambotapi
-pkgver=4.19.0
+pkgver=4.20.0
 # sometimes upstream forgets to tag pypi releases
 _gittag=$pkgver
 pkgrel=0
@@ -42,5 +42,5 @@ package() {
 }
 
 sha512sums="
-77e8da61b7b2b0a55eb110738e180363da3bb9c43192250e6bd486fcf08972a25269dc918f55b17bf50352e65a4c9a0a75e63b26da5c561fa5561bfe0f5294ba  py3-pytelegrambotapi-4.19.0.tar.gz
+e45a051fc0199d039f3866f533d861529e03d40b89e9e1be4c04e10c9bc68bdde1ae972e27fc7cfb301726d44227fdcb65596b74a4489b211e09bcadafa07f46  py3-pytelegrambotapi-4.20.0.tar.gz
 "

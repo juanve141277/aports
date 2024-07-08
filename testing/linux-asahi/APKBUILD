@@ -2,14 +2,14 @@
 
 _flavor=asahi
 pkgname=linux-${_flavor}
-pkgver=6.9.3_p1
+pkgver=6.9.8_p1
 
 _rel=${pkgver#*_p}
 kver=${pkgver%_p*}
 kver=${kver//_/-}
 _asahiver=$kver-$_rel
 pkgdesc="Apple Silicon (M1 development kernel)"
-pkgrel=2
+pkgrel=1
 url="https://www.kernel.org"
 depends="initramfs-generator speakersafetyd"
 _depends_dev="perl gmp-dev elfutils-dev flex bison"
@@ -209,6 +209,6 @@ _dev() {
 }
 
 sha512sums="
-b0ca16f2689b82531fbbf93d316b55b67c2aa3968e2cb8bfc22860bb1f36552f2902c300f9bf6f0695b7b55ea4571e80c6c595577145d05cac10e522a53e4e38  linux-asahi-6.9.3-1.tar.gz
-e6af847a3ed539cba6c3960854e0729d02a8fc27fb71eecd4de27df5189607c93cb6518a7a6733b7f8d106c52ae1b2495d385bf4fa4ba4a0822a9185b4efc803  config-asahi.aarch64
+c4f0d1569f92e6e53efc3dffb12b4434898b2795db3de14f7ecb6328aedf7ca9622090e3a24978aef589df8bfcc9ff58cba40c600737a91cf081135ce6e95daa  linux-asahi-6.9.8-1.tar.gz
+ac748df35f0b7edee41c6aa718937a5558dbcb02f369d14d0961192a227a8bb43f9dce692b4f52df176bcd8d87ee95f5859ddb138c6923c17f86396ac127f4a8  config-asahi.aarch64
 "

@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=konqueror
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 pkgdesc="KDE File Manager & Web Browser"
 # armhf blocked by extra-cmake-modules
@@ -55,5 +55,5 @@ package() {
 }
 
 sha512sums="
-d88392fd49c6fe732ea440316d9907627c2a6ac6e495a90e1387cc4dc8ec8764b97018b127645f4ac87b8732a3b55373985b2822d15907e586e9fb332764d7b3  konqueror-24.05.0.tar.xz
+2c14febed5fa66a4958407c8ddbcfa3fb12156a9ccffd74928f0c7ed1dcefcce9260f6da66e0a3fee28a62048baef904644276995de5737d07a70275d7566ff7  konqueror-24.05.2.tar.xz
 "

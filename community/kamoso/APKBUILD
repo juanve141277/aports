@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kamoso
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 # ppc64le, s390x, riscv64 and loongarch64 blocked by qt5-qtwebengine -> purpose
@@ -55,5 +55,5 @@ package() {
 }
 
 sha512sums="
-032ff659dee161f5c34450a819101d0aa8a9fff3a7751491f958dc86d6127afd7b7f2ccea68c3f36a4c349b3a6a72dbec91e81db44e6df27c0b461cc36dd8d06  kamoso-24.05.0.tar.xz
+c11e47d753d29b1c53697457b33b2eccce7909785d6b32ac62d67cd828e2ccf0b8ff0cc555322dc5f791b04502a4ef55ba5a8a23b4d2f54e54e281ac1041d4e6  kamoso-24.05.2.tar.xz
 "

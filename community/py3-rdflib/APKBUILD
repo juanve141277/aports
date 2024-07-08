@@ -1,8 +1,8 @@
-# Maintainer: Luca Weiss <luca@z3ntu.xyz>
+# Maintainer: Luca Weiss <luca@lucaweiss.eu>
 pkgname=py3-rdflib
 _pyname=rdflib
 pkgver=7.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A Python library for working with RDF, a simple yet powerful language for representing information"
 url="https://rdflib.readthedocs.org/"
 arch="noarch"
@@ -27,6 +27,13 @@ checkdepends="
 subpackages="$pkgname-pyc"
 source="https://github.com/RDFLib/rdflib/archive/refs/tags/$pkgver/rdflib-$pkgver.tar.gz"
 builddir="$srcdir/$_pyname-$pkgver"
+
+case "$CARCH" in
+# TODO: network issues, try re-enabling when builders reach EU
+loongarch64)
+	options="$options !check"
+	;;
+esac
 
 build() {
 	gpep517 build-wheel \

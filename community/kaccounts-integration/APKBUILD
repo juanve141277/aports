@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kaccounts-integration
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 # s390x, ppc64le, riscv64, loongarch64 blocked by qt6-qtwebengine -> signon-ui
@@ -49,5 +49,5 @@ package() {
 }
 
 sha512sums="
-4cfeffc3215e5825f9eedca5d2253b5f7cf7655108515d687dfa9425170aa184984cc0f88e9e10f413b4f0073f87f7fb354020f8d909f10df2e789b0a522f7d0  kaccounts-integration-24.05.0.tar.xz
+2d9419da0cf05dcb74373a4b0fed96d35279eb1c3f809c08ed6416caf1558f678065edfb551a7e95748cbde832b4f5d765da517d6d7af62c3401060dafe5243c  kaccounts-integration-24.05.2.tar.xz
 "

@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=qqc2-breeze-style
-pkgver=6.0.5
+pkgver=6.1.2
 pkgrel=0
 pkgdesc="Breeze inspired QQC2 style"
 # armhf blocked by extra-cmake-modules
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-8248fb3c64494c851971279b7b039aa0564632c4289d07a28796ee0bf3e4566ef23f844206e14f4d2fa46ccff28df08e4bbb4fc6fa9bd32e8734208f935297c0  qqc2-breeze-style-6.0.5.tar.xz
+3b94b3b74d2796e394d1c94a702468e9e0ae7670d08a3574b0998b9c3ff1938f0c821311620a542b6ad85cca84cc93ed62f03b24741f5d3d478fb3d50c369d29  qqc2-breeze-style-6.1.2.tar.xz
 "

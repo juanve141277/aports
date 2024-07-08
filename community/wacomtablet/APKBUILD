@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=wacomtablet
-pkgver=6.0.5
+pkgver=6.1.2
 pkgrel=0
 pkgdesc="GUI for Wacom Linux drivers that supports different button/pen layout profiles"
 # armhf blocked by qt6-qtdeclarative
@@ -54,5 +54,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-cc9c53e9a18f9b74af14b466aede365b190e6573a2da8387148c57008f72df583e5f4dfa8b9221614df781cbd672d67d05977f524fe7625fa07485d0ca990735  wacomtablet-6.0.5.tar.xz
+4d03efe7f384e9a2a8a0e6439b8189107f1f5ff17ffdc3c6c07c0c3ae3c4d899b54b4bb5bd2d8f27b53812e476e75259ac54592ea715ce26250ec4206bc067c5  wacomtablet-6.1.2.tar.xz
 "

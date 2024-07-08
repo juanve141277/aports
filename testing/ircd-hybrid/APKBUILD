@@ -1,7 +1,7 @@
 # Contributor: Alex Yam <alex@alexyam.com>
 # Maintainer: Alex Yam <alex@alexyam.com>
 pkgname=ircd-hybrid
-pkgver=8.2.43
+pkgver=8.2.45
 pkgrel=0
 pkgdesc="lightweight and high-performance internet relay chat daemon (ircd)"
 url="https://github.com/ircd-hybrid/ircd-hybrid/"
@@ -40,5 +40,5 @@ package() {
 }
 
 sha512sums="
-108ee77e18f3eeb23c960aeaf90b7a0a31d534333df6064be80d93cbe52696812f93af36e53be5df126a3db1587aabda699934f412f6a2b54972d86590f6e40c  ircd-hybrid-8.2.43.tar.gz
+645fe7ac321b8858d14cc2a1526e5e46a57fe5c333d5b55a127fe527c5cb70fcfaadb6791dcf26115d5e57490942f84e11e593e3c4550cc4956c91cbc868f7cd  ircd-hybrid-8.2.45.tar.gz
 "

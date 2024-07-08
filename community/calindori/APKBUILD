@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=calindori
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 pkgdesc="Calendar for Plasma Mobile"
 # armhf blocked by qt6-qtdeclarative
@@ -45,5 +45,5 @@ package() {
 }
 
 sha512sums="
-0f6f66edc5ec76f3ac5a029d5e796c3540460f033dc759c4b14a21c8c14438accdd7d12998bcb11a541699f0d92753fa91ad9186b69da4ee67dcb2e9137ed980  calindori-24.05.0.tar.xz
+74ff7ad76a78fa24e41abd2e970bd0f1f00679c274115951220d2c152390486bd6a5e8162b475953c11d227a33e0040de39463b89160113f8169f3306086c015  calindori-24.05.2.tar.xz
 "

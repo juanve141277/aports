@@ -1,23 +1,28 @@
 # Contributor: Maxim Karasev <mxkrsv@disroot.org>
-# Maintainer: Maxim Karasev <mxkrsv@disroot.org>
+# Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=py3-sympy
-pkgver=1.12
-pkgrel=1
+pkgver=1.12.1
+pkgrel=0
 pkgdesc="Computer algebra system written in pure Python"
 url="https://www.sympy.org/"
 arch="noarch"
 license="BSD-3-Clause"
-depends="python3 py3-mpmath"
+depends="py3-mpmath"
 makedepends="
 	py3-gpep517
 	py3-setuptools
 	py3-wheel
 	"
-checkdepends="py3-pytest"
+checkdepends="
+	py3-pytest-rerunfailures
+	py3-pytest-timeout
+	py3-pytest-xdist
+	"
 subpackages="$pkgname-doc $pkgname-pyc"
 source="https://github.com/sympy/sympy/archive/sympy-$pkgver/py3-sympy-$pkgver.tar.gz"
 builddir="$srcdir/sympy-sympy-$pkgver"
-# the tests get stuck in an infinite loop
+# DO NOT MERGE with tests enabled: they are fine in CI,
+# but get stuck and never complete on the builders.
 options="!check"
 
 build() {
@@ -27,7 +32,22 @@ build() {
 }
 
 check() {
-	pytest
+	local allow_fail='no'
+	case "$CARCH" in
+		riscv64) allow_fail='yes' ;;
+	esac
+
+	python3 -m venv --clear --without-pip --system-site-packages .testenv
+	.testenv/bin/python3 -m installer .dist/*.whl
+
+	# test_pinv_rank_deficient_when_diagonalization_fails doesn't complete in over 30mins on the CI
+	timeout 2h .testenv/bin/python3 -m pytest \
+		-n auto \
+		--maxprocesses 24 \
+		--timeout 600 \
+		--reruns 3 \
+		--deselect sympy/matrices/tests/test_matrices.py::test_pinv_rank_deficient_when_diagonalization_fails \
+	|| [ "$allow_fail" = yes ]
 }
 
 package() {
@@ -38,5 +58,5 @@ package() {
 }
 
 sha512sums="
-96a89b88f6912d70c56f5bd1903dd3c518963118ff25d033cdcb7da2f260b8ee209d3ab4a4394dd2b5dc0b4585b71ccd55d55c8e5c6e28024cccbedf07ee4360  py3-sympy-1.12.tar.gz
+5e7642b6e70332f521a3bc58a9c19a64f8eb3e9a6cc6cab63a3e02a9343e31a616f6f437b6c9af601f05fb4f3f69efee1b9811370721a456c14264b97697c965  py3-sympy-1.12.1.tar.gz
 "

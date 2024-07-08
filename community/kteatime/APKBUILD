@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kteatime
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 arch="all !armhf"
 url="https://kde.org/applications/utilities/org.kde.kteatime"
@@ -44,5 +44,5 @@ package() {
 }
 
 sha512sums="
-ba6df78b758587efbb0a9c937f232e769e0fe7fba85e9f8874e85e9c33144a7ff5ff611f23b6b14203cdfed4408bc19e4384d4af2b685ea78db2ea4b3ccb4934  kteatime-24.05.0.tar.xz
+9eb50a8ad889e8371e3b81c0ac02d23323b6f5d0a7334a395e7d0dd9aacb0ff7bf9f2b3997b55448cfb5bb3082f201d0d4b256eeb90d5c9c9ff0586c3f4fdfd2  kteatime-24.05.2.tar.xz
 "

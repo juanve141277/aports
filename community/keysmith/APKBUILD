@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=keysmith
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 pkgdesc="OTP client for Plasma Mobile and Desktop"
 url="https://invent.kde.org/kde/keysmith"
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-a09b806c509e7e235570ac1e4077080e6c2f4be5e51fba66c3a063afff083676ce8b84766c15f40088ec2eab486c8abad54b645dcf4d3afbe4a91c03cc76af68  keysmith-24.05.0.tar.xz
+fd2964b4fc754ac71d5fc2b273e2e70671f4b8a4cdf95e340ade20a234d7ddbfc81e0a6bfbde3178b49ba94b3219a2e1169903eac4d707b1f130df7ed7478f77  keysmith-24.05.2.tar.xz
 "

@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=polkit-kde-agent-1
-pkgver=6.0.5
+pkgver=6.1.2
 pkgrel=0
 pkgdesc="Daemon providing a polkit authentication UI for KDE"
 # armhf blocked by extra-cmake-modules
@@ -52,5 +52,5 @@ package() {
 }
 
 sha512sums="
-09039518784b13da7f1873172e6814a51b968be45a341b87eb17c25cb7f04810c12f3a4c62b3ac312710b45b8827675abbd05bb7a5e370824c383a7a5ff49d54  polkit-kde-agent-1-6.0.5.tar.xz
+a0b7c6f9d248857ed7308b22c0f5485c2fda6615de500139d7f7c37a6ddf7829eefcb8516040cc1c6fecb725b139c96d71c23e2f8477d8bc48c9bef26554c81e  polkit-kde-agent-1-6.1.2.tar.xz
 "

@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kbounce
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 pkgdesc="A single player arcade game with the elements of puzzle"
 url="https://kde.org/applications/games/kbounce/"
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-bf47e3dff6be345ca3507c9e65ced852661b51a22cf4cd47929ca261655900451043d9f365ab15e7c1c07faeff8ea861b15d681b2445f2d78140da405f545af8  kbounce-24.05.0.tar.xz
+287f5d0307fb5184088c1635e00a8c6776592cbcd795ee3977db2d6fc84043dc43c4acf2d43a7a7ff2d0b893711fcf27de89d92243e92008161c35b7f1a253b4  kbounce-24.05.2.tar.xz
 "

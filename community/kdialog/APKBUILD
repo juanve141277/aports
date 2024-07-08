@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kdialog
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -44,5 +44,5 @@ package() {
 }
 
 sha512sums="
-9f8cf8a475d8f09505a2b5f24d4d1feb82ce09073e5c3bd6134e93951b19c4af25c7e038d0d7ea68108417b0346d95d2d133df7182170da61cb530f1b92b7ed4  kdialog-24.05.0.tar.xz
+9522702c187046ddc8cdf83e30981f5d7c0f6c06492e122fde355c5952edcc5e82002b7afe151259d362bbe8e2b1599865bface2d91d6dea8b5000c70f810a82  kdialog-24.05.2.tar.xz
 "

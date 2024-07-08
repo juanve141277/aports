@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=keditbookmarks
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -45,5 +45,5 @@ package() {
 }
 
 sha512sums="
-305e18fa4891dbc7c3e459aeb039bdfeb77a98080adb3beb78e337c5c5b470545517eb9db815d45e5300f998c839b8657d0fa38f8c022ca09e5503d2bcea8f43  keditbookmarks-24.05.0.tar.xz
+5fc6a3e9446238ca13ba485baaf01745c730663cf34f6ac88ff8abab718b48b8eb6c916d18e725abc95e4fede38b85e6017489c7aeec0c4121e30a958dbd8e7a  keditbookmarks-24.05.2.tar.xz
 "

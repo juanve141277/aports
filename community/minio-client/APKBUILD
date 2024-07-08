@@ -2,7 +2,7 @@
 # Contributor: Hoang Nguyen <folliekazetani@protonmail.com>
 # Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=minio-client
-pkgver=0.20240612.143403
+pkgver=0.20240703.201725
 # 0.20230323.200304 -> 2023-03-23T20-03-04Z
 _pkgver="${pkgver:2:4}-${pkgver:6:2}-${pkgver:8:2}T${pkgver:11:2}-${pkgver:13:2}-${pkgver:15:2}Z"
 pkgrel=0
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-c7f1ecd4386c582e8a45d89a05a0f325006718d1fea6d22ce977d2469926750260825be883424ef697974fb6f5beba3dc348769043e6b123f30199dc5e8fb660  minio-client-0.20240612.143403.tar.gz
+f1bfcbc4dfaf9980f45daac406738f15083a1147962422077e1eba4b78a68be6f8df6f2d5c0ad3e895866a2f17e0d55ee393c966c81a03889a56bc9519844a0a  minio-client-0.20240703.201725.tar.gz
 "

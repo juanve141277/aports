@@ -3,7 +3,7 @@
 pkgname=prometheus-node-exporter
 _pkgname=node_exporter
 pkgver=1.8.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Prometheus exporter for machine metrics"
 url="https://github.com/prometheus/node_exporter"
 license="Apache-2.0"
@@ -41,11 +41,6 @@ package() {
 
 	install -Dm755 "$srcdir"/node-exporter.initd "$pkgdir"/etc/init.d/node-exporter
 	install -Dm644 "$srcdir"/node-exporter.confd "$pkgdir"/etc/conf.d/node-exporter
-}
-
-cleanup_srcdir() {
-	go clean -modcache
-	default_cleanup_srcdir
 }
 
 sha512sums="

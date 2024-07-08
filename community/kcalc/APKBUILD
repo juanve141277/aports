@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kcalc
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-d2dcab122924fbda2adf9d5e1ebc10de2a8849772aea0b73c60f59f7bf439009411eade9a5e6c4b33ed6613cfcd103bfa24f3beb892b75887ab06ed4ae3de0f9  kcalc-24.05.0.tar.xz
+f94ff9d786e49271c1d6943a24c5f994c038be838c81260fec313aa85923efe268ce15cb4f383913a3854851fb5e0955af9ec3733bfb7b19441904467109146c  kcalc-24.05.2.tar.xz
 "

@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=plasma-activities-stats
-pkgver=6.0.5
+pkgver=6.1.2
 pkgrel=0
 arch="all !armhf" # armhf blocked by qt6-qtdeclarative
 pkgdesc="A library for accessing the usage data collected by the activities system"
@@ -46,5 +46,5 @@ package() {
 }
 
 sha512sums="
-a69a952c6285368335f40ecec2033cbaa827b0bdbf3534b8a5482478de093d2c38d4eaae498f8370f4e1de91e374a7feea4bba78da2a001d457fa7a57a5029fe  plasma-activities-stats-6.0.5.tar.xz
+529c49e5cc6008b061e9bbf6b61dbf546c676ab3630f1a4f70a1c52d5cdb3feefd16312db6d2886f733fe9c9c0300ab54c3e80a41dec1dba87a8d40121aa5dff  plasma-activities-stats-6.1.2.tar.xz
 "

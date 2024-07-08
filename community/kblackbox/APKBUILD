@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kblackbox
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -48,5 +48,5 @@ package() {
 }
 
 sha512sums="
-d15dd431e715041576cf84bff5fe94b71963064006ef39306e1f8fa530ac596370c8930f1284d97c90c638880c459ebde295e8de481a11244a491bf3964b3c4f  kblackbox-24.05.0.tar.xz
+72b1a6ff28029f32e407ec1533e32626d61eba8232937de958bac5150783352d38a77721c3d8a9a8ebcb5a13a3c13b7cc3cc02c202e171cbe3aee00ac0b9a280  kblackbox-24.05.2.tar.xz
 "

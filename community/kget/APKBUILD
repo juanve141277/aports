@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kget
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -66,5 +66,5 @@ package() {
 }
 
 sha512sums="
-6900d9320a2778cf9ceb137dbd7b03cc398d0f246e9343b14530e5030d0f4bd2b4b47a907a16aae400e0ec1230a7438cd56663c169dc9e9bd08467f82b54d3ca  kget-24.05.0.tar.xz
+6e83cdb9968a34c3e661fa34c0a7a7d1c465b95462539dc30aa16b26a6e521a681b9dac326d10e305d882ed53a7762c444f5bf9c0d6adc43c451a5e851a3546c  kget-24.05.2.tar.xz
 "

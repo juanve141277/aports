@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=drkonqi
-pkgver=6.0.5
+pkgver=6.1.2
 pkgrel=0
 pkgdesc="The KDE crash handler"
 # armhf blocked by extra-cmake-modules
@@ -70,5 +70,5 @@ package() {
 }
 
 sha512sums="
-7ec305d2818211f40a239e0e4fd8b7648df95dd6096d32192d6fd5c42b11aa2d3b99ea32a2e51a84293d406e7572ac4e648c4325bb1bd236c45ec1fde9bd3d6e  drkonqi-6.0.5.tar.xz
+9edd2f10d8df2df102bee9fdbc9cb557fc5b3dfb522479d2b627f4e13f49e878eb7a61f89f38c2000dfc192bdec9d8e35d911507e1140bf7441f8b095f8a397c  drkonqi-6.1.2.tar.xz
 "

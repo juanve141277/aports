@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=kdecoration
-pkgver=6.0.5
+pkgver=6.1.2
 pkgrel=0
 pkgdesc="Plugin based library to create window decorations"
 arch="all !armhf"
@@ -46,5 +46,5 @@ package() {
 }
 
 sha512sums="
-b15201b938f956672d9d20304a2618c939ad5568c32cd331b4a75ebc622c66c5d58a9606ece2dc1692f200427406d21c9f8767df2081ec923d41845186fb99ff  kdecoration-6.0.5.tar.xz
+594ad323e497cee7283edb8996abee3d0e0e67c12aa9ea9d1831dd2dfc25932ef17bdb57ab71c8bde77bd8316533a864177d2eeedc42645e27f23abe06ad5f28  kdecoration-6.1.2.tar.xz
 "

@@ -1,10 +1,10 @@
-# Contributor: Luca Weiss <luca@z3ntu.xyz>
+# Contributor: Luca Weiss <luca@lucaweiss.eu>
 # Maintainer: team/kde <bribbers@disroot.org>
 
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=audiotube
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 pkgdesc="Client for YouTube Music"
 url="https://invent.kde.org/plasma-mobile/audiotube"
@@ -57,5 +57,5 @@ package() {
 }
 
 sha512sums="
-7412bb20d921dd215f9dc5b37e373b8f9cf2992b49844f1b05355f7288ad1b6366e527294627c55b682a9abe541c883b9a0da870e9ac3a6d023812a935805bc2  audiotube-24.05.0.tar.xz
+54577201d2dde84d2fc08d2e4c5d2d405a3229ef252c8aa28d5a40578ec6626d1756b4e3bf47a303616886f81daaa13e23fb1de4381cf0a7d618976ef5eeffb2  audiotube-24.05.2.tar.xz
 "

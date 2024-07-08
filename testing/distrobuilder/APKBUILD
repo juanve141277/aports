@@ -2,10 +2,10 @@
 # Maintainer: Sean McAvoy <seanmcavoy@gmail.com>
 pkgname=distrobuilder
 pkgver=2.1
-pkgrel=18
+pkgrel=19
 pkgdesc="System container image builder"
 url="https://linuxcontainers.org/distrobuilder/"
-arch="all !armhf !armv7"
+arch="all !armhf !armv7 !loongarch64"
 license="Apache-2.0"
 depends="gnupg xz"
 makedepends="go linux-headers"

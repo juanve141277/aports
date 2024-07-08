@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=granatier
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-34532b1299bae738666fd7e4098549bf6cadaf4ca5abcfa136582b8d77b9c3abb9fe6000c95f901e4368e4d0d4a9160858a7e9027fa8d92520d18701983af1d5  granatier-24.05.0.tar.xz
+8d45b17c169ac80255be1be6e8ad00d7affe424947282c16d725c4b5b8a3115a4c1a01555fc845ca6081052019ed4c0b04e3bb1c81f52c27bd8093e1dbd03a36  granatier-24.05.2.tar.xz
 "

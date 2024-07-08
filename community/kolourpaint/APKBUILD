@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kolourpaint
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -48,5 +48,5 @@ package() {
 }
 
 sha512sums="
-5d18d712c716ae03b7dceb7295e0950f6b26ff1218f515c5cd9d13d002bc99f96a028257d8c9f86cc5dc6976c340e32aa25fe654351fc5439cfafa74099104dd  kolourpaint-24.05.0.tar.xz
+9133693c46a209486b896e8d007fd4733355eef201cb0067557b3d6a2d4bf2f8785d0bf7f27e431b51b20485f27f1c0c334a9abeaf2215bb4caf33c64fb22191  kolourpaint-24.05.2.tar.xz
 "

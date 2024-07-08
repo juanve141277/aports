@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=akonadi-contacts
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 pkgdesc="Libraries and daemons to implement Contact Management in Akonadi"
 # armhf blocked by extra-cmake-modules
@@ -62,5 +62,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-33b654e3c24795349c8f949d0a06f757935cbab82ff7cf952f33dc3ca244d33fc3edf951a3f65308f6381f9bcacda6ea67a2a62e9710f332215100e9d93162c3  akonadi-contacts-24.05.0.tar.xz
+a69fac52195e3385c81ffe055950799b590a04a743e1adb7771e1279a07c1bbfc9be37235e94ca1b5c5420a243eb246c7571839680f63b02b326f733f0f625ac  akonadi-contacts-24.05.2.tar.xz
 "

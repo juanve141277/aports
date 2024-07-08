@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=calendarsupport
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 pkgdesc="Library providing calendar support"
 # armhf blocked by extra-cmake-modules
@@ -57,5 +57,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-8d582ecbc5649200522eb04eecc91bba1ceb2e1a81acb444cf25a4a99d6cd543c40419afd4eca9d2a97237948f05ef073af9eba726dff34733d64d1ac010113f  calendarsupport-24.05.0.tar.xz
+7c7672556642339f1de4682192809149daab642f2f4338ed43a10597ebd1df11f0919b9e1ae839e2fc60499d2f4367cd4a999c8b038761cdfde54753a20a2368  calendarsupport-24.05.2.tar.xz
 "

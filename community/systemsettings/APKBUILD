@@ -4,11 +4,12 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=systemsettings
-pkgver=6.0.5
+pkgver=6.1.2
 pkgrel=0
 pkgdesc="Plasma system manager for hardware, software, and workspaces"
 # armhf blocked by qt6-qtdeclarative
-arch="all !armhf"
+# s390x blocked by plasma-workspace
+arch="all !armhf !s390x"
 url="https://kde.org/plasma-desktop/"
 license="GPL-2.0-or-later"
 depends="kirigami"
@@ -64,5 +65,5 @@ package() {
 }
 
 sha512sums="
-3912fc9f00c67c163bd71639dd8186df5eae83f5d560adddcb4bd95532d078a3b18488c66378c0686f0d4be2c01acdc70c3b6726030ef3dbf113262561897204  systemsettings-6.0.5.tar.xz
+92b0740fc91cf3f4ba6bb6a79698dd886487c64780dec380443e183fe155cb4f40c37879abd2313787e9e2022109671ec5dc0b373655b8ac2c0c75679f93692b  systemsettings-6.1.2.tar.xz
 "

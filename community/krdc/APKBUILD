@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=krdc
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -57,5 +57,5 @@ package() {
 }
 
 sha512sums="
-f3d5f610e8abbfcde3ed638f8b0c00fb72f8e074a8f293a23cc863a6b8f48abf396b1931004ef4d144fcdb4c3c0faf0f509e7ef219f1c06020cf71f0fdc690b4  krdc-24.05.0.tar.xz
+b071e27761d075eacb920e9ca69fb60d04357b165d0f7a0c580f94a213701c58aab03ca3041e4b4f7aea47be0d05fabec3565dff5679b23fc8ee2e027f9ead08  krdc-24.05.2.tar.xz
 "

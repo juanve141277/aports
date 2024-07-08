@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kamera
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -45,5 +45,5 @@ package() {
 }
 
 sha512sums="
-2b6260d9b97900a3557ced0bb4a84d323378c4fd1edc1fd897462860537493b61b8240cafa9df5405e9259f8d26a376a2011514df29550d4a17d65e3be3bcb2b  kamera-24.05.0.tar.xz
+e18be7a69d77bd1ead3e97a9a71038277464baf3390047ec5806d29daaa2751be214deb6e02c73085e64ef014a551e323e8422f4064a9fff5584ba6d129d6680  kamera-24.05.2.tar.xz
 "

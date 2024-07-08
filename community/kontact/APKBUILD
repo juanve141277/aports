@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kontact
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 # armv7, ppc64le, s390x and riscv64 blocked by qt6-qtwebengine
@@ -53,5 +53,5 @@ package() {
 }
 
 sha512sums="
-82d0a33ec86a19f81184e5a78526db2f9d06ec0cd859431e420906e2c0c0d1900fb4d9241c6b6dae5a843e9612e991d23b3fb55760c62cd65004808877e301a2  kontact-24.05.0.tar.xz
+ccaf0ac634caf6e918258c534b04528848d233f19bca188ed8273f15cbd65ed3f0219c76130ac5ef529b6ae9dec86e343390b0e0ddc94f23875176598517231f  kontact-24.05.2.tar.xz
 "

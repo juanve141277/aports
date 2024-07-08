@@ -4,8 +4,8 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=xdg-desktop-portal-kde
-pkgver=6.0.5
-pkgrel=1
+pkgver=6.1.2
+pkgrel=0
 pkgdesc="A backend implementation for xdg-desktop-portal that is using Qt/KDE"
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -65,5 +65,5 @@ package() {
 }
 
 sha512sums="
-f83af71b1441926d7688c97da9253bc49896b56927edb39bf1839a07461f7d3a507f69f79bce2bfe63b9eb5f7553e43e74ae78203ef9f3db56f806b191c21745  xdg-desktop-portal-kde-6.0.5.tar.xz
+4441663bd8666409e5677215c96573bc43a73bc0770b859a320dd2d065efb5a0e99dd64f7a69afc9f22ede10608d558f4c9fed506cda35f548006f7c46e9ffac  xdg-desktop-portal-kde-6.1.2.tar.xz
 "

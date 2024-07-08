@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kcolorchooser
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -39,5 +39,5 @@ package() {
 }
 
 sha512sums="
-ab77225bd61429ed36bfe4f8e1ad8cbfaa9e02e1e81f13f6ab2f1d450d95b1cf6fef11ef21861e56c6938986664910dc0d50b43f743f4ae1a1cec3380db83fc8  kcolorchooser-24.05.0.tar.xz
+d648257588aae74c27e6f5acb46f8d1a79609a8a5b2d2698e0c6d7695c1d79ad2f79138b5417a4ec4b9d32e5d30315334cc03b21264eb4aa34235d1626f2d41b  kcolorchooser-24.05.2.tar.xz
 "

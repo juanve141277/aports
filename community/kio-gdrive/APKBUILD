@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kio-gdrive
-pkgver=24.05.0
+pkgver=24.05.2
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 # ppc64le, s390x, riscv64 and armv7 blocked by qt6-qtwebengine -> libkgapi
@@ -52,5 +52,5 @@ package() {
 }
 
 sha512sums="
-64f28d74d86b5ab73c10233ecf4a97e858cc9291246fe5ed1f10e61f6fe0ae33e527c0262824ba115380d717dfd251ec3266facf8266856cbc09a34f7e3338c3  kio-gdrive-24.05.0.tar.xz
+c6da9037e58e679d03bcf7a2899448ed05e81ae7337ede43f76ba2589800731a80aa0bef21468790308cd36428d43f1cb0ef17221a875f5b25065f5b9e732a2b  kio-gdrive-24.05.2.tar.xz
 "

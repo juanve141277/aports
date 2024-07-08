@@ -1,7 +1,7 @@
 # Contributor: Nicolas Lorin <androw95220@gmail.com>
 # Maintainer: Nicolas Lorin <androw95220@gmail.com>
 pkgname=dnscontrol
-pkgver=4.11.0
+pkgver=4.12.2
 pkgrel=1
 pkgdesc="Synchronize your DNS to multiple providers from a simple DSL"
 url="https://stackexchange.github.io/dnscontrol/"
@@ -31,6 +31,6 @@ package() {
 }
 
 sha512sums="
-89e07d69f3bee9473bfc57b500e56ba3fa2fdc94a87783b0f1f2555a130c8e9aa1dc09b44983f04db3d77cee97b29e356402929374a73fabd1cef6802b2e9ef2  dnscontrol-4.11.0.tar.gz
+548d39ead930185ffcedad372cbfb4c6b583fa8813891e2b1f044a6f7d022b74a36b41861d86679f6920bf48bfa4741f531c5c885abd7bda102e9f5221a44129  dnscontrol-4.12.2.tar.gz
 5503f149662dcf4d8548bc7e60bf566b2c4e7580593a15cca8f344f37103f413b860f4cb25ed38a620cf650528f133e4dc4d51824993b4e314acba5308a225d4  dnsconfig.js
 "

@@ -1,7 +1,7 @@
 # Contributor: solidnerd <niclas@mietz.io>
 # Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=glab
-pkgver=1.41.0
+pkgver=1.43.0
 pkgrel=1
 pkgdesc="Open source GitLab CLI tool written in Go"
 url="https://gitlab.com/gitlab-org/cli"
@@ -51,5 +51,5 @@ package() {
 }
 
 sha512sums="
-66d996768b592aab6a43260812ccee6da84a314262adac1fa714cde539008182cd0fd54ac825d69729bef05ddd41249e25f40f7fc8376c23f4fc6abbc4f3b1a3  glab-1.41.0.tar.gz
+19ef8a14d98518c25ae6e6b6881fb85922d50876782b12cd4062609525057e6fccb22281f9f9e91b592f6d3802db08d22bead658ed212661ca1443386555ad03  glab-1.43.0.tar.gz
 "

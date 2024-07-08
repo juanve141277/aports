@@ -4,13 +4,14 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=libplasma
-pkgver=6.0.5
+pkgver=6.1.2
 pkgrel=0
 pkgdesc="Plasma library and runtime components based upon KDE Frameworks and Qt"
 # armhf blocked by qt6-qtdeclarative
 arch="all !armhf"
 url="https://community.kde.org/Frameworks"
 license="LGPL-2.1-or-later AND GPL-2.0-or-later"
+depends="kirigami"
 depends_dev="
 	karchive-dev
 	kcmutils-dev
@@ -70,7 +71,8 @@ build() {
 }
 
 check() {
-	xvfb-run -a ctest --test-dir build --output-on-failure -E "(plasma-dialogstate|dialognative|quickviewsharedengine)test"
+	# bug485688 requires working OpenGL
+	xvfb-run -a ctest --test-dir build --output-on-failure -E "(plasma-dialogstate|dialognative|quickviewsharedengine|bug485688)test"
 }
 
 package() {
@@ -78,5 +80,5 @@ package() {
 }
 
 sha512sums="
-40ef4d9100edf16bfba138570e85849715df8047e22cd5c6e7fc3334996ae5a8bb1f95b681b16d2e4ffc5aad93fb16bd444d1316f82205e4a36847648b0509ae  libplasma-6.0.5.tar.xz
+850b1c3b35e6e446172f5d0b545719e2e4d50c5d6b37102db86d21f2214c8aff34b0aaa8ddac52151b56459f07216dfbc177ede7bf2db0103fe3bdc3b774c9d9  libplasma-6.1.2.tar.xz
 "

@@ -1,7 +1,7 @@
 # Maintainer: Leonardo Arena <rnalrd@alpinelinux.org>
 pkgname=heplify
 pkgver=1.66.2
-pkgrel=3
+pkgrel=4
 pkgdesc="Multi-Protocol Go HEP Capture Agent made Simple"
 url="http://sipcapture.io"
 arch="all !riscv64 !ppc64le !loongarch64" # FTBFS, luajit
@@ -37,11 +37,6 @@ package() {
 	install -D -m755 heplify "$pkgdir"/usr/bin/$pkgname
 	install -D -m755 "$srcdir"/$pkgname.initd "$pkgdir"/etc/init.d/$pkgname
 	install -D -m644 "$srcdir"/$pkgname.confd "$pkgdir"/etc/conf.d/$pkgname
-}
-
-cleanup_srcdir() {
-	go clean -modcache
-	default_cleanup_srcdir
 }
 
 sha512sums="
