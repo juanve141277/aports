@@ -9,7 +9,7 @@ pkgname=mpv
 # the stable releases are just arbitrary git, so we can update more often.
 # it's the same stability policy regardless
 pkgver=0.39.0
-pkgrel=0
+pkgrel=1
 _gitrev=a0fba7be57f3822d967b04f0f6b6d6341e7516e7
 pkgdesc="Video player based on MPlayer/mplayer2"
 url="https://mpv.io/"
