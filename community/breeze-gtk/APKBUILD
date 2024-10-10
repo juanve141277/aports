@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=breeze-gtk
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="A GTK Theme Built to Match KDE's Breeze"
 # armhf blocked by extra-cmake-modules
@@ -26,7 +26,7 @@ case "$pkgver" in
 	*) _rel=stable;;
 esac
 _repo_url="https://invent.kde.org/plasma/breeze-gtk.git"
-source="https://download.kde.org/stable/plasma/$pkgver/breeze-gtk-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/breeze-gtk-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -G Ninja \
@@ -44,5 +44,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-8d23eb84733681b906747bf1870dbba4db74771079bb3852238cf5a2ef1feab30ed7090aadb7c79014659dde522ed0dd9c40b5b740810dd9a809e4ba77026dfe  breeze-gtk-6.1.2.tar.xz
+88ff17f2fa3c47b1d477b0a16d405fe497ad6cfca90f9b4ae81878e3818c5c7d87dd51419179b7c10883f207f6f98499566b0bf4954a77ceb1e4e2ebc78607c1  breeze-gtk-6.2.0.tar.xz
 "

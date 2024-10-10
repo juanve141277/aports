@@ -2,12 +2,11 @@
 # Maintainer: Galen Abell <galen@galenabell.com>
 pkgname=py3-sphinx-autodoc-typehints
 _pyname=sphinx-autodoc-typehints
-pkgver=2.2.2
+pkgver=2.4.3
 pkgrel=0
 pkgdesc="Type hints support for the Sphinx autodoc extension"
 url="https://github.com/tox-dev/sphinx-autodoc-typehints"
-# loongarch64: blocked by py3-sphobjinv
-arch="noarch !loongarch64"
+arch="noarch"
 license="MIT"
 options="net"
 depends="python3 py3-sphinx py3-typing-extensions"
@@ -38,5 +37,5 @@ package() {
 }
 
 sha512sums="
-7f11b2de666e35a3bac6d47b8a035b3c9ce9d33de1edf8df569888c1fbfab5180450c19f401cf4e1339e1dd2156aa189d4282d454df72008585aec2d817be87f  sphinx-autodoc-typehints-2.2.2.tar.gz
+fd66963b747920023e0c7893365db01b44023fbc5158d1da6e76d66255b3af60563eebe3c2341f9456ff584c0c9d765558c883efa42908c5f85caf1bed1f9483  sphinx-autodoc-typehints-2.4.3.tar.gz
 "

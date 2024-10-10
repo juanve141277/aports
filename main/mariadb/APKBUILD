@@ -7,8 +7,8 @@
 # Contributor: Jake Buchholz <tomalok@gmail.com>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=mariadb
-pkgver=11.4.2
-pkgrel=0
+pkgver=11.4.3
+pkgrel=1
 pkgdesc="A fast SQL database server"
 url="https://www.mariadb.org/"
 pkgusers="mysql"
@@ -250,7 +250,7 @@ build() {
 		-DENABLED_LOCAL_INFILE=ON \
 		-DINSTALL_INFODIR=share/info \
 		-DINSTALL_MANDIR=share/man \
-		-DINSTALL_PAMDIR=/lib/security \
+		-DINSTALL_PAMDIR=lib/security \
 		-DINSTALL_PLUGINDIR=lib/$pkgname/plugin \
 		-DINSTALL_SCRIPTDIR=bin \
 		-DINSTALL_INCLUDEDIR=include/mysql \
@@ -311,7 +311,7 @@ build() {
 
 check() {
 	# exclude test-connect which seems to be buggy. testsuite does not set port env var
-	ctest --test-dir build --output-on-failure -E '(test-connect|mf_iocache)' -j${JOBS:-2}
+	ctest --test-dir build --output-on-failure -E '(test-connect|mf_iocache)'
 }
 
 package() {
@@ -553,7 +553,7 @@ _plugin_rocksdb() {
 }
 
 sha512sums="
-02db06115e1f1f7c8a872b5cae4e299011813bc9f097e9d77756dfd68d4cb7fc91d6b94380d70910cb6994c0f71d60400a58c226fbce08dd9efc337ab028f6a6  mariadb-11.4.2.tar.gz
+0aef97265a48fdbeee3b802b52854c8ca2b34cd13c4ed33ded9e68e38ff132e8ae14254dda836a4e3804d6ae8810866e0af1c9c968cca0902f6d85742315fb34  mariadb-11.4.3.tar.gz
 c352969f6665b0ffa387f7b185a5dea7751f4b16c12c809627857b27321efa09159369d7dd5c852d6159a9f173cb895fb601f0c52a1fa6e3527899520030964c  mariadb.initd
 ec9068ee1da8276f04ac3654640cb6149e0f0a21ee77b133d7e5b82fa2ab2fd7971bce6ea3c5a5e094d8c6e2571f4ce43d7014b2767bb27e0a335005ced81968  gcc13.patch
 cccaa99917913f5f08204464e7fb9865e30760a1933ff240c0035271f831058d2ea4ada867da164309bfc91f6b564ec13bb290900d90c3697866971c7666f91b  lfs64.patch

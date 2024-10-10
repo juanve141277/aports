@@ -5,14 +5,14 @@
 # Contributor: ungleich <alpinelinux@ungleich.ch>
 # Maintainer: Mike Crute <mike@crute.us>
 pkgname=bind
-pkgver=9.18.27
+pkgver=9.18.29
 _ver=${pkgver%_p*}
 _p=${pkgver#*_p}
 _major=${pkgver%%.*}
 [ "$_p" != "$pkgver" ] && _ver="$_ver-P$_p"
 pkgrel=0
 pkgdesc="The ISC DNS server"
-url="https://www.isc.org/"
+url="https://www.isc.org/bind/"
 arch="all"
 license="MPL-2.0"
 # check: requires bind server
@@ -64,6 +64,11 @@ source="
 	"
 
 # secfixes:
+#   9.18.28-r0:
+#     - CVE-2024-0760
+#     - CVE-2024-1737
+#     - CVE-2024-1975
+#     - CVE-2024-4076
 #   9.18.24-r0:
 #     - CVE-2023-4408
 #     - CVE-2023-5517
@@ -290,7 +295,7 @@ _gpgfingerprints="
 	"
 
 sha512sums="
-d0c89821fef38e531d65b465adeb5946589775e6a4d5e2068e969f1106c961d3b202af19247b9e20f9fbde645be10d610478edf89ed0d83b39d38fb4353c693a  bind-9.18.27.tar.xz
+6c2676e2e2cb90f3bd73afb367813c54d1c961e12df1e12e41b9d0ee5a1d5cdf368d81410469753eaef37e43358b56796f078f3b2f20c3b247c4bef91d56c716  bind-9.18.29.tar.xz
 3d1d3e954aaee5e125f6b6f3cb660b51fc91d803df4cad43c47dbe97f19789cef20b5ca2834624668f0d761a5b81ac72db8959745d6eb293ca1154a1b390a007  named.initd
 127bdcc0b5079961f0951344bc3fad547450c81aee2149eac8c41a8c0c973ea0ffe3f956684c6fcb735a29c43d2ff48c153b6a71a0f15757819a72c492488ddf  named.confd
 d2f61d02d7829af51faf14fbe2bafe8bc90087e6b6697c6275a269ebbddcaa14a234fff5c41da793e945e8ff1de3de0858a40334e0d24289eab98df4bb721ac5  named.conf.authoritative

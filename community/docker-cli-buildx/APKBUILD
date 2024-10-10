@@ -1,9 +1,9 @@
 # Contributor: Jake Buchholz Göktürk <tomalok@gmail.com>
 # Maintainer: Jake Buchholz Göktürk <tomalok@gmail.com>
 pkgname=docker-cli-buildx
-pkgver=0.15.1
-pkgrel=1
-_commit=1c1dbb2e4cb5363110f42102744a08d034c2300d
+pkgver=0.17.1
+pkgrel=0
+_commit=257815a6fbaee88976808020bf04274388275ae8
 pkgdesc="A Docker CLI plugin for extended build capabilities"
 url="https://docs.docker.com/engine/reference/commandline/buildx_build"
 arch="all"
@@ -40,5 +40,5 @@ package() {
 }
 
 sha512sums="
-43b639ecb2276ee6fed90346afef0365b0ad0d31b1326ea0ce8b26731856ed2a3ae6e33a1bcec8150fe8919bee7293d25c006ccf97e7e5dcfddb7369eaca8323  buildx-0.15.1.tar.gz
+16840bdfc79d4931253d2193ea43d9c47bc65e7f3049cecc27260ae98bc994637634fe7fa7333c01cd540205cd5c8aa73e65bee09f315098c15030bb799d172d  buildx-0.17.1.tar.gz
 "

@@ -1,7 +1,7 @@
 # Contributor: Duncan Bellamy <dunk@denkimushi.com>
 # Maintainer: Duncan Bellamy <dunk@denkimushi.com>
 pkgname=dovecot-fts-xapian
-pkgver=1.7.13
+pkgver=1.7.16
 pkgrel=0
 pkgdesc="Dovecot xapian fts plugin"
 url="https://github.com/grosjo/fts-xapian"
@@ -34,5 +34,5 @@ package() {
 }
 
 sha512sums="
-1a6e82de34d96676e6954df873c536e14acb2dee61a9cfbfd8849d94e547813669becc0442b2677b3eed49a2c8fe62b62a8afb31ec5691dd444979cee0c7ab17  dovecot-fts-xapian-1.7.13-1.tar.gz
+bcce3029dfb323341c556d32460694ddb781422be52e9b4769fecda9ae8f6f618c7f7a8e27da94fb9ebfe174ade9779808662a043a81e6b2a6327d57e4289fa1  dovecot-fts-xapian-1.7.16-1.tar.gz
 "

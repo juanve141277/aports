@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kcalutils
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="The KDE calendar utility library"
 # armhf blocked by extra-cmake-modules
@@ -53,5 +53,5 @@ package() {
 }
 
 sha512sums="
-6a4fe1b6790afa571fc09227b6c6b185e39d479dbfc64f8071df99fdc05f5452d01305fed32e8bd36034aeb13246db4a4c94697a620649c0fa085ee8fb135660  kcalutils-24.05.2.tar.xz
+efab5576cfe5272b3f4ccd65610fb0bd785265daef9258519bbaccd6e6a10dbc9bb4083594c46a9da7e22bf45581abfc355dac99621d27ece8ebfc41b4b5efea  kcalutils-24.08.1.tar.xz
 "

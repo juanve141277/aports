@@ -1,7 +1,7 @@
 # Contributor: lauren n. liberda <lauren@selfisekai.rocks>
 # Maintainer:
 pkgname=py3-pycaption
-pkgver=2.2.10
+pkgver=2.2.15
 pkgrel=0
 pkgdesc="Python module to read/write popular video caption formats"
 url="https://github.com/pbs/pycaption"
@@ -41,5 +41,5 @@ package() {
 }
 
 sha512sums="
-9c09ac504b4d42d5dfcc9e1890205fa990380d91f884205dc718668ebcf846e784e6c1d4a7410ae7ebbbc76fb0fc8c3cbbfe00e10ac0d08bc24778265f7d43e6  pycaption-2.2.10.tar.gz
+f99b4526c0888e8991d09d3c964a062faa92a470a2d03d4a5ece0ca89e6e01bd246a7a3b042390582dedc074af8b1ad51f1aaacf3fcb592f699bd21c0cfc1c70  pycaption-2.2.15.tar.gz
 "

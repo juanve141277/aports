@@ -4,12 +4,15 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=kirigami
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="A QtQuick based components set"
 arch="all !armhf" # armhf blocked by qt6-qtdeclarative
 url="https://community.kde.org/Frameworks"
 license="LGPL-2.0-only"
+depends="
+	qt6-qtsvg
+	"
 depends_dev="
 	kconfig-dev
 	kcoreaddons-dev
@@ -45,5 +48,5 @@ package() {
 }
 
 sha512sums="
-e12e3a3cd9ec4afc54c72091a4e72af181ee9d9d7cbbc5e2a799a037626e1ea6bd721a61ef2f410a9ac0c3af07a5626fe7954118b523eb339157af5923d8c228  kirigami-6.3.0.tar.xz
+7e6eabb50b0154bee82becb25599536d0a5be74236a34d14217e1dfc91e1bae70b649ffe38500aabf7cdf812ece8f317f6f363cb15c94ef263269046c63ee269  kirigami-6.6.0.tar.xz
 "

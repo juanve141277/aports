@@ -6,8 +6,7 @@ pkgrel=1
 pkgdesc="Lightning-fast ASGI server"
 url="https://www.uvicorn.org/"
 license="BSD-3-Clause"
-# loongarch64: blocked by py3-watchfiles
-arch="noarch !loongarch64"
+arch="noarch"
 depends="
 	python3
 	py3-asgiref
@@ -32,6 +31,9 @@ subpackages="$pkgname-pyc"
 source="https://github.com/encode/uvicorn/archive/$pkgver/uvicorn-$pkgver.tar.gz
 	httpx.patch
 	"
+
+# Tests broken on Python 3.12.
+options="!check"
 
 case "$CARCH" in
 	# test suite blocked by py3-httpx

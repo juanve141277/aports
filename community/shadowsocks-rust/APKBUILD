@@ -1,6 +1,6 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=shadowsocks-rust
-pkgver=1.20.1
+pkgver=1.21.0
 pkgrel=0
 pkgdesc="Rust port of shadowsocks"
 url="https://github.com/shadowsocks/shadowsocks-rust"
@@ -40,6 +40,7 @@ prepare() {
 build() {
 	local features="
 		aead-cipher-2022
+		local-dns
 		local-http-native-tls
 		local-redir
 		local-socks4
@@ -119,5 +120,5 @@ ssurl() {
 }
 
 sha512sums="
-d5e7af78e64849363637fd8553036da80467c14025b799cc401d5c9f0e09f5c38e5467344e8066c35432adb964e479ee214e1a38de2127d8de34041dcd9f8a04  shadowsocks-rust-1.20.1.tar.gz
+bd1301aa8f3488195bbaa448fbe4933adb2f411de62bd8345fbfc24db85f2ea8bed9db57c87ea0cbb511722ddc9b6366a5cb8064a11bfb90d4d661cc80b68eb3  shadowsocks-rust-1.21.0.tar.gz
 "

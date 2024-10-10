@@ -4,21 +4,24 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kirigami-gallery
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
 url="https://kde.org/applications/development/org.kde.kirigami2.gallery"
 pkgdesc="Gallery application built using Kirigami"
 license="LGPL-2.0-or-later"
-depends="kirigami2"
+depends="
+	kirigami
+	kitemmodels
+	"
 makedepends="
 	extra-cmake-modules
-	kirigami2-dev
-	kitemmodels5-dev
-	qt5-qtbase-dev
-	qt5-qtsvg-dev
-	qt5-qttools-dev
+	kirigami-dev
+	kitemmodels-dev
+	qt6-qtbase-dev
+	qt6-qtsvg-dev
+	qt6-qttools-dev
 	samurai
 	"
 subpackages="$pkgname-lang"
@@ -42,5 +45,5 @@ package() {
 }
 
 sha512sums="
-65c5c667bbd49aed775c7bdcf59fceb9e588ffdddf9b660385b3d6fb89e0f3177e965fa1ec8d8d160ee7d758a30a4b3557ccf797f079d2c4dc5a87acaafd97f5  kirigami-gallery-24.05.2.tar.xz
+59261e61c32558a3537901887c8a67b81a46deddd5230b29696dd8051793b9b03186474ea4961a106940b9ce3bff4d37abdf3c5f4896b9a83b8f0c655bf5e842  kirigami-gallery-24.08.1.tar.xz
 "

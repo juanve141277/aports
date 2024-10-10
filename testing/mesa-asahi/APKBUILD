@@ -1,9 +1,9 @@
 # Maintainer: Milan P. Stanić <mps@arvanta.net>
 # this package is temporary for asahi linux
 pkgname=mesa-asahi
-_asahiver=20240527
+_asahiver=20241006
 _commit=asahi-$_asahiver
-pkgver=24.0.0_pre$_asahiver
+pkgver=24.3.0_pre$_asahiver
 pkgrel=0
 pkgdesc="Mesa DRI OpenGL library for Asahi linux"
 url="https://gitlab.freedesktop.org/asahi/mesa"
@@ -24,7 +24,7 @@ subpackages="
 	$pkgname-vulkan-swrast:_vulkan
 	$pkgname-rusticl
 	"
-_llvmver=17
+_llvmver=18
 depends_dev="
 	libdrm-dev
 	libxext-dev
@@ -35,7 +35,7 @@ depends_dev="
 makedepends="
 	$depends_dev
 	bison
-	clang17-dev
+	clang$_llvmver-dev
 	expat-dev
 	findutils
 	flex
@@ -57,6 +57,7 @@ makedepends="
 	py3-mako
 	py3-packaging
 	py3-ply
+	py3-yaml
 	python3
 	vulkan-loader-dev
 	wayland-dev
@@ -78,7 +79,7 @@ options="!check" # we skip tests intentionally
 builddir="$srcdir"/mesa-asahi-$_asahiver
 
 _dri_driverdir=/usr/lib/xorg/modules/dri
-_gallium_drivers="swrast,virgl,kmsro,asahi,svga,zink"
+_gallium_drivers="swrast,virgl,asahi,svga,zink"
 _vulkan_drivers="swrast"
 _vulkan_layers="device-select,overlay"
 	_rusticl=true
@@ -92,7 +93,7 @@ build() {
 	export CFLAGS="$CFLAGS -O2 -g1"
 	export CXXFLAGS="$CXXFLAGS -O2 -g1"
 	export CPPFLAGS="$CPPFLAGS -O2 -g1"
-	echo '24.0.0' > VERSION
+	echo '24.3.0' > VERSION
 	case "$CARCH" in
 	armhf|armv7)
 		# gnu2 tlsdesc is broken in binutils
@@ -119,7 +120,6 @@ build() {
 		-Dosmesa=true \
 		-Dgles1=enabled \
 		-Dgles2=enabled \
-		-Ddri3=enabled \
 		-Degl=enabled \
 		-Dgallium-extra-hud=true \
 		-Dgallium-nine=false \
@@ -338,5 +338,5 @@ _vulkan_layers() {
 }
 
 sha512sums="
-2cd7d61a3b35ecb9349da22ea513c89395993f13620c85c997e2a12a4646a69185ab3b2367d8a4e4d4c92a822ae4800cbc45ee9f248376caabd5598bfac97ff7  mesa-asahi-20240527.tar.gz
+e34b3c2177af5d9727342b26ae1a5fb46ff1e583790d3e322dd36cdf4cd801d1172f7c96bc795ddd211b8338441341e56bba74521729d319403c803af4356860  mesa-asahi-20241006.tar.gz
 "

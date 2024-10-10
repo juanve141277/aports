@@ -2,7 +2,7 @@
 
 for i in "$@"; do
 	if [ -e "$i"/modules.order ]; then
-		/sbin/depmod ${i#/lib/modules/}
+		/sbin/depmod "${i#*/lib/modules/}"
 	else
 		#clean up on uninstall
 		rm -f "$i"/modules.alias \
@@ -14,7 +14,8 @@ for i in "$@"; do
 			"$i"/modules.builtin.bin \
 			"$i"/modules.dep.bin \
 			"$i"/modules.softdep \
-			"$i"/modules.symbols.bin
+			"$i"/modules.symbols.bin \
+			"$i"/modules.weakdep
 		rmdir "$i" 2>/dev/null || :
 	fi
 done

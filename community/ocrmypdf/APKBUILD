@@ -1,7 +1,7 @@
 # Contributor: Carlo Landmeter <clandmeter@alpinelinux.org>
 # Maintainer: Carlo Landmeter <clandmeter@alpinelinux.org>
 pkgname=ocrmypdf
-pkgver=16.4.1
+pkgver=16.4.3
 pkgrel=0
 pkgdesc="Add OCR text layer to scanned PDF files"
 url="https://github.com/ocrmypdf/OCRmyPDF"
@@ -62,5 +62,5 @@ package() {
 }
 
 sha512sums="
-09a211724a50f3fc3d8c6d3ebdf1f6bfbf56f00b29705f0dba8bc13eca64710c0d6ada7fcf2e7ddd65cf6b04d9339ebaccb32ef4781e7c1dab576118d52f2193  ocrmypdf-16.4.1.tar.gz
+4b2aeb37ab877ae4528dc6f7a0bc66bcb7a19b15bf75a8e71eb520f72d04a5d570b76c2c7c5a9192d4e9c669fc1e4f97bad05a1751e94634e33637f3640188c1  ocrmypdf-16.4.3.tar.gz
 "

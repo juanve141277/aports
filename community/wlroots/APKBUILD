@@ -1,7 +1,7 @@
 # Contributor: Henrik Riomar <henrik.riomar@gmail.com>
 # Maintainer: Michał Polański <michal@polanski.me>
 pkgname=wlroots
-pkgver=0.17.3
+pkgver=0.18.1
 pkgrel=0
 pkgdesc="Modular Wayland compositor library"
 url="https://gitlab.freedesktop.org/wlroots/wlroots"
@@ -30,6 +30,11 @@ makedepends="
 	xkeyboard-config-dev
 	xwayland-dev
 	"
+# wlroots >= 0.18.0 does no longer ship a libwlroots.so symlink in the -dev
+# subpackage. Hence, abuild's dependency tracing fails to identify that the
+# -dev subpackage depends on the origin package and we need to add that
+# manually. Otherwise, the wlroots shared object is not installed with -dev.
+depends_dev="$pkgname=$pkgver-r$pkgrel"
 subpackages="$pkgname-dbg $pkgname-dev"
 source="https://gitlab.freedesktop.org/wlroots/wlroots/-/archive/$pkgver/wlroots-$pkgver.tar.gz"
 options="!check" # no test suite
@@ -47,5 +52,5 @@ package() {
 }
 
 sha512sums="
-48be2b762912225258ab925552d552589c258e413f6c5c518c63be0e09891607c06bf09547f1fb5fdecb74ae1ef0fd5947b17a3bdc396e0e7ffbce2256e6edf4  wlroots-0.17.3.tar.gz
+e906046d46fc3a64bd76caa73c5d455bf6ccc7806cff1bea5526f8c9950d69703af1d14ce01fa953d7077e71262abf58f3c58da42002f75b7f9db594fab7ad5e  wlroots-0.18.1.tar.gz
 "

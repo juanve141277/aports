@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kjumpingcube
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="A simple dice driven tactical game"
 # armhf blocked by extra-cmake-modules
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-a215c66907b1fc316d6e9eb4d8c58db1e1e0f8d10cdfefc4350a1b810192be62c1d3a320beed522321b31c28763d2432f0b52db1def6b4cd1d2663c19d6567e6  kjumpingcube-24.05.2.tar.xz
+62513229d840b4a7dcf98859405c86ffa06365715d34bb88a418647fcb65743c6b30fd0e0cb9cb384ff2fcda59450b4c9943537c7c87795a0bcf5504e4416c3e  kjumpingcube-24.08.1.tar.xz
 "

@@ -1,10 +1,10 @@
 # Contributor: Hoang Nguyen <folliekazetani@protonmail.com>
 # Maintainer: omni <omni+alpine@hack.org>
 pkgname=passt
-pkgver=2024.06.24
-_commit=1ee2eca
+pkgver=2024.09.06
+_commit=6b38f07
 _tag=${pkgver//./_}.$_commit
-pkgrel=0
+pkgrel=1
 pkgdesc="Plug A Simple Socket Transport"
 url="https://passt.top/"
 arch="all"
@@ -13,11 +13,16 @@ makedepends="coreutils-fmt linux-headers"
 subpackages="$pkgname-doc"
 source="https://passt.top/passt/snapshot/passt-$_tag.tar.gz"
 builddir="$srcdir/$pkgname-$_tag"
-# complicated test setup, requires qemu and a lot of VM images
-options="!check"
 
 build() {
-	make
+	make VERSION="$_tag"
+}
+
+check() {
+	# complicated test setup, requires qemu and a lot of VM images
+	# let's just at least do this
+	./passt --version
+	./pasta --version
 }
 
 package() {
@@ -26,5 +31,5 @@ package() {
 }
 
 sha512sums="
-b54b5e04fe3757a41a3391674df6ceb6c707bab5b9ae9f66068a5895812b349376a02c3d142d584403f6443440bfa8faa66042443e3d4e019c5de70ad22379df  passt-2024_06_24.1ee2eca.tar.gz
+e8a6997127092d6b5d20ba0be926f092ca55106e3854f8bf717e20d6a6c215d5f93494402856a9a7a82f461df1b901f167de3c1014fe8202c821f9bccaa11482  passt-2024_09_06.6b38f07.tar.gz
 "

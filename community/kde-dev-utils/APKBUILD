@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kde-dev-utils
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -41,5 +41,5 @@ package() {
 }
 
 sha512sums="
-136f9692ba703de38bb1bec6b8a199638d7110a5fa0ffaf1ba1151a6488dcf9e0d371a299cf4f59408c6c1de400f63f44b893f96b1581ec4c0a82926205eea6d  kde-dev-utils-24.05.2.tar.xz
+ca50a4c172fc51937788cd9d1e6f3864d8ed081b635dd1f06d6faabd44fb618d0507d0b79c30cce664d0deadb5a5256b24da0f6bcd4db607b3cc4032aa8af21d  kde-dev-utils-24.08.1.tar.xz
 "

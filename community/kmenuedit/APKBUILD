@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=kmenuedit
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="KDE menu editor"
 # armhf blocked by qt6-qtdeclarative
@@ -32,7 +32,7 @@ case "$pkgver" in
 esac
 subpackages="$pkgname-doc $pkgname-lang"
 _repo_url="https://invent.kde.org/plasma/kmenuedit.git"
-source="https://download.kde.org/stable/plasma/$pkgver/kmenuedit-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/kmenuedit-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -G Ninja \
@@ -51,5 +51,5 @@ package() {
 }
 
 sha512sums="
-2c6bfa08c45b7f80776ed3d515ebf5fb0f54ca981d44ad7c6d9ee760bd0bebefee77f2cffa2f55ec306106e293956b8e8386b933d56de7a3b841f2263eab6a60  kmenuedit-6.1.2.tar.xz
+a29d56c68e884eb1bfb0f945f91846c5416a7863ee3c91b5b3206036ce75fcb692f5aaecb44b685a244abdf695d85aab9e1b8c923a00649a893d8d50ce01e874  kmenuedit-6.2.0.tar.xz
 "

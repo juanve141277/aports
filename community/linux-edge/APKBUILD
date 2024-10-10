@@ -4,7 +4,7 @@ _flavor=edge
 pkgname=linux-${_flavor}
 # NOTE: this kernel is intended for testing
 # please resist urge to upgrade it blindly
-pkgver=6.9.8
+pkgver=6.11.2
 case $pkgver in
 	*.*.*)	_kernver=${pkgver%.*};;
 	*.*) _kernver=$pkgver;;
@@ -14,8 +14,18 @@ pkgdesc="Linux latest stable kernel"
 url="https://www.kernel.org"
 depends="initramfs-generator"
 _depends_dev="perl gmp-dev elfutils-dev flex bison"
-makedepends="$_depends_dev sed installkernel bc linux-headers linux-firmware-any
-	openssl-dev diffutils findutils xz"
+makedepends="$_depends_dev
+	bc
+	diffutils
+	findutils
+	installkernel
+	linux-headers
+	linux-firmware-any
+	openssl-dev
+	python3
+	sed
+	xz"
+
 options="!strip !check" # no tests
 _config=${config:-config-edge.${CARCH}}
 
@@ -30,12 +40,13 @@ esac
 source="$source
 	config-edge.aarch64
 	config-edge.armv7
+	config-edge.loongarch64
 	config-edge.x86_64
 	config-edge.riscv64
 	"
 
 builddir="$srcdir/linux-${_kernver}"
-arch="armv7 aarch64 x86_64 riscv64"
+arch="armv7 aarch64 loongarch64 x86_64 riscv64"
 license="GPL-2.0"
 
 _flavors=
@@ -57,6 +68,7 @@ case "$_carch" in
 aarch64*) _carch="arm64" ;;
 arm*) _carch="arm" ;;
 riscv64) _carch="riscv" ;;
+loongarch64) _carch="loongarch" ;;
 esac
 
 prepare() {
@@ -151,6 +163,19 @@ _package() {
 
 	install -D -m644 include/config/kernel.release \
 		"$_outdir"/usr/share/kernel/$_buildflavor/kernel.release
+
+	case "$CARCH" in
+	loongarch64)
+		mv  "$_outdir"/boot/vmlinuz-$_abi_release \
+			"$_outdir"/boot/vmlinuz-$_buildflavor
+
+		mv  "$_outdir"/boot/config-$_abi_release \
+			"$_outdir"/boot/config-$_buildflavor
+
+		mv  "$_outdir"/boot/System.map-$_abi_release \
+			"$_outdir"/boot/System.map-$_buildflavor
+		;;
+	esac
 }
 
 # main flavor installs in $pkgdir
@@ -215,7 +240,7 @@ _dev() {
 	install -Dt "$dir/drivers/iio/common/hid-sensors" -m644 drivers/iio/common/hid-sensors/*.h
 
 	echo "Installing KConfig files..."
-	find . -name 'Kconfig*' -exec install -Dm644 {} "$builddir/{}" \;
+	find . -name 'Kconfig*' -exec install -Dm644 {} "$dir/{}" \;
 
 	echo "Removing unneeded architectures..."
 	local arch
@@ -264,10 +289,11 @@ _doc() {
 }
 
 sha512sums="
-fed3b4cd1fbfb4d94618587c1934273d2ecc8b6e42a3d586ff8a5f24980be930f2ef803aa2923ca3bfa5e4e619f967f3af315368f24fa76f610b10443624a579  linux-6.9.tar.xz
-47d01743166cfad02788627c16948418bfd90951df5545ac88bee9a3b6e461101cef2eac50aa9c85e5669128e3dec35dfef8611b574cc671abdced0af22b7424  patch-6.9.8.xz
-7eee7c33fef8d161d1a8014abfde2b229ef6e3e09305ad54236f0bf6c2ef734e5bec90323c50cb7b6eed31e4c610b3d5539b3dce1ca159a65a52e00aa9636328  config-edge.aarch64
-a55a17a0a223324ef1871de2bbd84572322db1b221c5ffc24f1d334e0dc5ce247cb15f5a113ba3b7bc40b7a34cd6f558975b1caeb78ae4fd8169fb23839c9fe6  config-edge.armv7
-e1fcb954a4c694671df7f24519c065e86465849d6f3a331d0ffa0ffd25ca654629ea9d47fdc8af427d75c893de2c0846b0aab00342fb29d1c152ca08d3af50a5  config-edge.x86_64
-fb3002a8eaa3f3d91b3645c3f44d42bddd29853c67e9ef6aca210142370149ad16ee0bcd4c4cfcf68a808a87af61fe2cf18194ed0cf73a0d9a16491abec74202  config-edge.riscv64
+329c1f94008742e3f0c2ce7e591a16316d1b2cb9ea4596d4f45604097e07b7aa2f64afa40630a07f321a858455c77aa32ba57b271932ddcf4dc27863f9081cea  linux-6.11.tar.xz
+a75a5b8b08d3c4f90329d0c18c1b3f08d8eca81c07bfb1966a34a84b2743ebdcabda39d7189b7681ee6e60dbf4d2ac996d3f6bc13a14eb4fea3b4eca9b4ea56a  patch-6.11.2.xz
+86bcda1759132224915d1153f2214963e248856c7639f2a1e20d80f04857cb774213991435a299f1dd9878f45e9f00b57a2110a2e08003401ddb31364558d56a  config-edge.aarch64
+94d618e2f4a63b66395995ea874c780ae7a047a1a6083062c07dbdbe9f914d638b8d8af02510ef0dc49387e03ddff873480c189ecbee522492c61ed6d015010d  config-edge.armv7
+87b7666b4627787c70e5d1658f2246ecb2b034d2f53dd9006226326fcc07e82a8de026d9c7732ac2f8db629474fe7bfe112db20c43ec76dd44505214cd2c7193  config-edge.loongarch64
+8c0af46553de65c8675f2ad01cb2d5f7d1d751e159fcb576e1f24d0bd09b16a117dc2ccb131ad84db04b8b25b4f2a92902a689f9be9d21a5f5a0558ab861ffe2  config-edge.x86_64
+f87a6d07d7e44bb84937710173cbda06521ea08818b258334eb3b5aedf8d134ab1ddd965cf0eb9bfbc7b9df5bf45db250fce6ab1a3f51d2268278ac3bb9f687b  config-edge.riscv64
 "

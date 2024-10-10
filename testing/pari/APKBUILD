@@ -1,11 +1,11 @@
 # Contributor: Alex Yam <alex@alexyam.com>
-# Maintainer: Alex Yam <alex@alexyam.com>
+# Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=pari
-pkgver=2.15.4
+pkgver=2.17.0
 pkgrel=0
-pkgdesc="computer algebra system designed for fast computations in number theory"
+pkgdesc="Computer algebra system designed for fast computations in number theory"
 url="https://pari.math.u-bordeaux.fr/"
-arch="all !x86 !armv7 !armhf" # x86/armv7/armhf failed test matsnf-sta and matsnf-dyn
+arch="all"
 license="GPL-2.0-or-later"
 depends_dev="$pkgname=$pkgver-r$pkgrel"
 makedepends="gmp-dev readline-dev perl"
@@ -34,6 +34,8 @@ package() {
 }
 
 _lib() {
+	pkgdesc="$pkgdesc (libraries)"
+
 	# symlink is backwards so it doesn't move otherwise
 	amove usr/lib/libpari*
 }
@@ -46,5 +48,5 @@ doc() {
 }
 
 sha512sums="
-2b9f0c1fe7198406df8e6ceb3fcdc8bfb75f5c7ebfb963f023a1eebfff0bcc26e3b690941e188d6b9f8dfb6cddf4ce4c00f2cc320ebe47d42ae7596c774ed6cc  pari-2.15.4.tar.gz
+8e16cc5f338e305d6daec74b7346676f58b247dabe819fc72fbd141c912df3fdd18f32f20842256a4ff56004d6979d73257fd567bc77b03874c6fa4500aac3f4  pari-2.17.0.tar.gz
 "

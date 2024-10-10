@@ -1,7 +1,7 @@
 # Contributor: Carlo Landmeter <clandmeter@alpinelinux.org>
 # Maintainer: Carlo Landmeter <clandmeter@alpinelinux.org>
 pkgname=c-ares
-pkgver=1.32.0
+pkgver=1.34.1
 pkgrel=0
 pkgdesc="Asynchronous DNS/names resolver library"
 url="https://c-ares.org/"
@@ -44,5 +44,5 @@ utils() {
 }
 
 sha512sums="
-15b9dc967f66a355095f68ef84238776f6ed826fc9077702ffbb6b136be1befadcb9da1f07956079efe593434c1e912993f6e93e948291668b806be50f03136c  c-ares-1.32.0.tar.gz
+193a4b304dd81dcaf9854ae26662868187521eddd3514a7ba32b2f4f45dc158081bf5829b07e36436e2f16344120e83fe1b9369a11d701ad053824d0b03371bb  c-ares-1.34.1.tar.gz
 "

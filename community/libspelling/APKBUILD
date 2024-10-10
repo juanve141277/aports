@@ -1,0 +1,43 @@
+# Contributor: fossdd <fossdd@pwned.life>
+# Maintainer: team/gnome <fossdd@pwned.life>
+pkgname=libspelling
+pkgver=0.4.2
+pkgrel=0
+pkgdesc="Spellcheck library for GTK 4"
+url="https://gitlab.gnome.org/GNOME/libspelling"
+arch="all"
+license="LGPL-2.1-or-later"
+makedepends="
+	enchant2-dev
+	gi-docgen
+	glib-dev
+	gobject-introspection-dev
+	gtk4.0-dev
+	gtksourceview5-dev
+	meson
+	vala
+	"
+checkdepends="enchant2-data"
+subpackages="$pkgname-doc $pkgname-dev"
+source="https://download.gnome.org/sources/libspelling/${pkgver%.*}/libspelling-$pkgver.tar.xz"
+options="!check" # tests fail
+
+build() {
+	abuild-meson \
+		-Db_lto=true \
+		-Dsysprof=false \
+		. output
+	meson compile -C output
+}
+
+check() {
+	meson test --no-rebuild --print-errorlogs -C output
+}
+
+package() {
+	DESTDIR="$pkgdir" meson install --no-rebuild -C output
+}
+
+sha512sums="
+4a2f7565e9adadd5236d7fad281b090d615fad56c1fc6484a5de251057e8eb2e1ba371d2c1121400acd99e09d2aaf9a33ca82990a640b0db40e22ba341b7bf29  libspelling-0.4.2.tar.xz
+"

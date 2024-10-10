@@ -1,7 +1,7 @@
 # Contributor: Ivan Tham <pickfire@riseup.net>
 # Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=opencc
-pkgver=1.1.7
+pkgver=1.1.9
 pkgrel=0
 pkgdesc="Open Chinese Convert"
 url="https://opencc.byvoid.com/"
@@ -55,5 +55,5 @@ package() {
 }
 
 sha512sums="
-26e4b12238f853b0fa91f9f0d9af7985bf04a0763185cc3b50b69ba99a2d80091b8c3160176d0d4cd348fbf1a680bfd80dc740dc60c938a256dc2dac8ef49f15  OpenCC-ver.1.1.7.tar.gz
+713cf00931d7616994eb455eef3bc893096b5cd6d42b346aa1130591752d9612891ea3ed035bd7bd4ec7df1c90425e86375f5b3337fac11663c656c79a8f33e9  OpenCC-ver.1.1.9.tar.gz
 "

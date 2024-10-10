@@ -1,7 +1,8 @@
 # Contributor: lauren n. liberda <lauren@selfisekai.rocks>
-# Maintainer: lauren n. liberda <lauren@selfisekai.rocks>
+# Contributor: Antoine Martin (ayakael) <dev@ayakael.net>
+# Maintainer: Antoine Martin (ayakael) <dev@ayakael.net>
 pkgname=signal-desktop
-pkgver=7.14.0
+pkgver=7.28.0
 pkgrel=0
 pkgdesc="A messaging app for simple private communication with friends"
 url="https://github.com/signalapp/Signal-Desktop/"
@@ -42,6 +43,7 @@ makedepends="
 	libsecret-dev
 	libvpx-dev
 	libwebp-dev
+	libxml2-dev
 	lld
 	llvm-dev
 	mesa-dev
@@ -62,25 +64,17 @@ makedepends="
 	"
 options="net !check"
 
-# follow signal-desktop package.json -> @signalapp/libsignal-client
-_libsignalver=0.51.1
-
-# follow signal-desktop package.json -> @signalapp/ringrtc
-_ringrtcver=2.44.0
-
-# follow ringrtc (on version above) -> config/version.properties -> webrtc.version
-# downloading tarball generated with abuild snapshot (with gclient dependencies fetched)
-_webrtcver=6261l
-
-# follow @signalapp/better-sqlite3 (on version in package.json) -> deps/download.js -> TOKENIZER_VERSION
-# last bsqlite version: 8.7.1
+# use _check_depends to validate this
+ _libsignalver=0.58.0
+_ringrtcver=2.48.1
+_webrtcver=6613c
 _stokenizerver=0.2.1
 
 source="
 	https://github.com/signalapp/Signal-Desktop/archive/refs/tags/v$pkgver/Signal-Desktop-$pkgver.tar.gz
 	https://github.com/signalapp/libsignal/archive/refs/tags/v$_libsignalver/libsignal-$_libsignalver.tar.gz
 	https://github.com/signalapp/ringrtc/archive/refs/tags/v$_ringrtcver/ringrtc-$_ringrtcver.tar.gz
-	https://ab-sn.lnl.gay/webrtc-$_webrtcver.tar.zst
+	https://ayakael.net/api/packages/mirrors/generic/webrtc/$_webrtcver/webrtc-$_webrtcver.tar.zst
 	https://github.com/signalapp/Signal-FTS5-Extension/archive/refs/tags/v$_stokenizerver/stokenizer-$_stokenizerver.tar.gz
 
 	bettersqlite-use-system-sqlcipher.patch
@@ -89,7 +83,7 @@ source="
 	signal-update-links.patch
 	signal-show-window-please.patch
 	ringrtc-webrtc-renamed.patch
-	webrtc-shared-like-my-wife.patch
+	webrtc-shared-libs.patch
 	webrtc-compiler.patch
 	webrtc-gcc13.patch
 
@@ -116,6 +110,25 @@ export CARGO_PROFILE_RELEASE_STRIP="symbols"
 #export RUSTFLAGS="$RUSTFLAGS -C linker=clang"
 
 export YARN_CACHE_FOLDER="$srcdir/.yarn"
+
+_check_depends() {
+	# _libsignalver: follow signal-desktop package.json -> @signalapp/libsignal-client
+	# _ringrtcver: follow signal-desktop package.json -> @signalapp/ringrtc
+	# _webrtcver: follow ringrtc (on version above) -> config/version.properties -> webrtc.version
+	#     downloading tarball generated with abuild snapshot (with gclient dependencies fetched)
+	# _stokenizerver: follow @signalapp/better-sqlite3 (on version in package.json) -> deps/download.js -> TOKENIZER_VERSION
+
+	local _libsignalver=$(curl --silent https://raw.githubusercontent.com/signalapp/Signal-Desktop/v$pkgver/package-lock.json | grep "@signalapp/libsignal-client\": \"" | awk '{print $2}' | tr -d ',' | tr -d '"' | head -n 1)
+	local _ringrtcver=$(curl --silent https://raw.githubusercontent.com/signalapp/Signal-Desktop/v$pkgver/package-lock.json | grep "@signalapp/ringrtc\": \"" | awk '{print $2}' | tr -d ',' | tr -d '"' | head -n 1)
+	local _bsqlitever=$(curl --silent https://raw.githubusercontent.com/signalapp/Signal-Desktop/v$pkgver/package-lock.json | grep "@signalapp/better-sqlite3\": \"" | awk '{print $2}' | tr -d ',' | tr -d '"' | head -n 1)
+	local _webrtcver=$(curl --silent https://raw.githubusercontent.com/signalapp/ringrtc/v$_ringrtcver/config/version.properties | awk -F '=' '{if($1 == "webrtc.version"){print $2}}' | head -n 1)
+	local _stokenizerver=$(curl --silent https://raw.githubusercontent.com/signalapp/better-sqlite3/v$_bsqlitever/deps/download.js | grep "const TOKENIZER_VERSION" | awk '{print $4}' | tr -d "'" | tr -d ';' |  head -n 1)
+
+	echo _libsignalver=$_libsignalver
+	echo _ringrtcver=$_ringrtcver
+	echo _webrtcver=$_webrtcver
+	echo _stokenizerver=$_stokenizerver
+}
 
 # webrtc only, the other dependencies are fine with tarballs
 _distbucket="sakamoto/lnl-aports-snapshots/"
@@ -194,8 +207,7 @@ prepare() {
 	done
 
 	msg "Installing signal-desktop JS dependencies"
-	echo 'ignore-engines true' > .yarnrc
-	yarn --ignore-scripts --frozen-lockfile
+	npm ci --ignore-scripts
 
 	(
 		cd "$srcdir"/webrtc-$_webrtcver
@@ -238,6 +250,7 @@ prepare() {
 				\! -path "*third_party/$_lib/google/*" \
 				\! -path './base/third_party/icu/*' \
 				\! -path './third_party/libxml/*' \
+				\! -path './third_party/re2/*' \
 				\! -path './third_party/pdfium/third_party/freetype/include/pstables.h' \
 				\! -path './third_party/harfbuzz-ng/utils/hb_scoped.h' \
 				\! -path './third_party/crashpad/crashpad/third_party/zlib/zlib_crashpad.h' \
@@ -282,7 +295,7 @@ prepare() {
 		cd "$srcdir"/ringrtc-$_ringrtcver/src/node
 
 		msg "Installing ringrtc js dependencies"
-		yarn --frozen-lockfile --ignore-scripts
+		npm ci --ignore-scripts
 	)
 
 	(
@@ -358,10 +371,10 @@ build() {
 	(
 		cd "$srcdir"/ringrtc-$_ringrtcver/src/node
 		msg "Building ringrtc JS glue code"
-		yarn build
+		npm run build
 
 		msg "Cleaning dev dependencies for ringrtc"
-		yarn --ignore-scripts --frozen-lockfile --production
+		npm prune --ignore-scripts --omit=dev
 	)
 
 	# module on npm intentionally unbuildable: https://github.com/signalapp/libsignal/issues/464#issuecomment-1160665052
@@ -369,17 +382,17 @@ build() {
 		cd "$srcdir"/libsignal-$_libsignalver/node
 
 		msg "Building libsignal"
-		yarn node-gyp configure --nodedir=/usr/include/electron/node_headers --build-from-source
-		yarn node-gyp build --nodedir=/usr/include/electron/node_headers --build-from-source
+		node-gyp configure --nodedir=/usr/include/electron/node_headers --build-from-source
+		node-gyp build --nodedir=/usr/include/electron/node_headers --build-from-source
 
 		mkdir -p prebuilds/linux-$chromium_arch
 		mv build/Release/libsignal_client_linux_$chromium_arch.node prebuilds/linux-$chromium_arch/node.napi.node
 
 		msg "Building libsignal glue code"
-		yarn tsc
+		npm run tsc
 
 		msg "Cleaning dev dependencies for libsignal"
-		yarn --ignore-scripts --frozen-lockfile --production
+		npm prune -ignore-scripts --omit=dev
 	)
 
 	(
@@ -391,8 +404,8 @@ build() {
 	)
 
 	# from package.json postinstall
-	yarn build:acknowledgments
-	yarn patch-package
+	npm run build:acknowledgments
+	npm exec patch-package
 	rm -rf node_modules/dtrace-provider
 
 	# get esbuild installed (needed for next step)
@@ -402,20 +415,10 @@ build() {
 	NODE_ENV=production \
 	SIGNAL_ENV=production \
 	NODE_OPTIONS=--openssl-legacy-provider \
-	yarn build:dev
+	npm run build:dev
 
 	# purge non-production deps
-	yarn install --ignore-scripts --frozen-lockfile --production
-
-	# XXX: the previous step undoes the patches. and removes the patch applier.
-	# please force me to just implement packaging without dev modules in tasje. -lnl
-	for x in patches/*.patch; do
-		# some of these patches are made for devDependencies
-		if [ -d "$(grep -Eo 'node_modules/(@[a-z\d_-]+/)?[a-z\d_-]+/' "$x" | head -n1)" ]; then
-			msg "$x"
-			patch -Np1 -i ./"$x"
-		fi
-	done
+	npm prune --ignore-scripts --omit=dev
 
 	# use our libsignal
 	rm -rf node_modules/@signalapp/libsignal-client/
@@ -450,7 +453,7 @@ build() {
 
 check() {
 	# tests run against downloaded build of electron for glibc, probably can be patched
-	yarn test
+	npm run test
 }
 
 package() {
@@ -471,18 +474,18 @@ package() {
 }
 
 sha512sums="
-44374149f9e0e6ebad0e8f1e6bef3fd7b5d0d8d8f28b15e25b83270164eae2175e6932fccb3de505422e656f2b55bbcbb16e488f31ba47f1c0a0e220f22085fd  Signal-Desktop-7.14.0.tar.gz
-6fb2084cff88aa18019e7117cf06ff5c29e63c1de6a31caf38c1e3f07225919ca86085c46a99b13973b3626e833fc2bb28d2134a62a1cb707e38ddae3efb295a  libsignal-0.51.1.tar.gz
-097fe40bff8165f0e0f55790556d8b08d3ed8e4fa71dfa23be5e2cd88e5deaee4ae1029e64a75b72ac942cbd414a678e6950863523709294ebe6f7c02d86fae1  ringrtc-2.44.0.tar.gz
-dc2acaf14b01821ae04d5fe578d37c09cda73191b76e94cce8c94558f944c61c95b092abf2c71a6eed1ae90ffc6990c5f258a957471e0e3981853efdb3fce18a  webrtc-6261l.tar.zst
+fa557adb65bce33d7c5823c39603ceda8c4f5743d078153f967f94eb423ff0f30eac3a7252fcfdee56b45b5f27f73a86614732171bd9bb474f9f48615daca6f0  Signal-Desktop-7.28.0.tar.gz
+6fb62213d8177ac5abe83ea71a18ea4b1c7b323983c41087166658fe9c47c1fd39e5323ca6acefe3db2a9a9376b6f385b5f2c006154da3ab705741d848b28943  libsignal-0.58.0.tar.gz
+0190f5a08a9107c818a4770fe37c8b56bd11a99b5514da27cf0941e03b5681fb710b31d9474d05bcf2ac4035ef8703b6767c1780e25edff02ed982d73d8a8e42  ringrtc-2.48.1.tar.gz
+fe04fcf13f55b124f03ce9d516b1c53fc4f20c6a016819c62eeaa0500eda92c5a0c0d7dc5d1e360a27691dfd404c254e91bed9fb25d0fc40a27795c1b674a82e  webrtc-6613c.tar.zst
 84a1f2fc29262a12842e94698d124a85b823128e72a493b0be8ea92fbb72c5c268499f4a6827cdedaae06ec73cce4039a39fe5c5d536cbef330e59ba0183da28  stokenizer-0.2.1.tar.gz
 be5b4e823543b79175a12314f10c6326d9f0d59f470136962daed4665887006acc05b48b40dc1b67747396d8f6f7d23be298c1e110ccdd35ff9b09d5e6b80bab  bettersqlite-use-system-sqlcipher.patch
-fb7c5c193eb9256ca71b260dd58eaef180f8201b2b7660d6ba1c598213cdbadda5dd56823b8ecca739267fa9eeadaec9443cc678738f496725011492ebca7438  libsignal-auditable.patch
+2e5fadff725f1d62e7134c8929c672ec88cae602b065480f1b799d34160daa0cb1ad0f5511e60676f81464ae8752c3bec7b3d7bc5a432533be004b4d20ac32c2  libsignal-auditable.patch
 152435231cdcf52a17a9e24aadf95d77511258e818172941ba074a73a90a541f0136feb58868674f2bcb19191a6d12933fe6cd5baf3ee99e508915c72523163b  signal-disable-updates.patch
 d50eb5724502df9ea4d795db8cfc27af767c25168d7db2af512e615be7cc2ca290210a9ae78e1abb153c0198677e858ad3d74926c958099d0319295e7d9e7f1d  signal-update-links.patch
-646d303fe58cae3f0896ae0275a66695b902fae6ddde7c568cc9798157dee9f45ceff907bc951fadc4c511d512a73d114b4e4f7c8914e2311c63929d29e1621a  signal-show-window-please.patch
+bfc8acdd13aa48d29c7657311733cc9d33c4899782efbd1ef6d25ad1698be4de7cc67e829324bc0309715d69ae37ea9f782cf54887317e817213e110d73d68e7  signal-show-window-please.patch
 b11fdd930943ca327650e4738ed85cd6b5eea779455a5895bccebba98e449bafc6b0f09bcf4545f2b2e16644355664e9768dd6d4d62f87619207c430367f72c5  ringrtc-webrtc-renamed.patch
-9d92389637cdda83a0a7039fa6c52516d7bc491d0b1e42d5374b9d1f4fa7b9c930642f2dca896da17a2dc3344fa1bb97434c8dddd0539a4fedfd0dec809fc875  webrtc-shared-like-my-wife.patch
+0888673ba687747beda61cd50efbc25095f4a3d26f1dd58bf003e3a0bf1d302c3f2ebd1deecf630fbf04aedb7b8cd409e9efda4d1e6fda63234c9a9b9755bff4  webrtc-shared-libs.patch
 e07ae8544988d402aaf0fbd95ea36a64c94c59566c561132578aa6dcf8ff11a34058530e64dc204e5cadc2482f1401e74b32384a144e5e08017c663d0cf7c2fc  webrtc-compiler.patch
 88515d8b8cc82355c9f9b0f44fac83b7ff149b13e9fb102fd46036ec5234cfb2385fa5ad58a0520ee604b93dc4ddd6ae18a7005978ef207841645724ef7a9749  webrtc-gcc13.patch
 87534e7b5ad7365509eab75629e6bd1a9ed61ee92f7e358405a0abaf0df57de14623fb3894eb082f8785422e5c087e1c50f9e2e5cafbb2529591fd7bf447f7f5  signal-desktop

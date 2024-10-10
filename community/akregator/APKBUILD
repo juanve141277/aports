@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=akregator
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 # armv7, ppc64le, s390x and riscv64 blocked by qt6-qtwebengine
@@ -62,5 +62,5 @@ package() {
 }
 
 sha512sums="
-3036e9b17eb57b3dec1160abe756856b98d9f402a661b0d8823b3a9fd000bad15d8a826dc85cf8d944855747b9042dc58cc6c55756c434f96d3bb296d492380d  akregator-24.05.2.tar.xz
+391bdbe5bcdca5a52a169d6d8df4e8121d500925803417802a1448ae103e6e1401ef76d9a62d0bbaf5b0d611f8d7b654e53fcbc691ee3593ebf1ac514f87674f  akregator-24.08.1.tar.xz
 "

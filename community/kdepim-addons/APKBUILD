@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kdepim-addons
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 # armv7, ppc64le, s390x and riscv64 blocked by qt6-qtwebengine
@@ -90,5 +90,5 @@ package() {
 }
 
 sha512sums="
-4087ab37f85d36f483dc98f56068710935f41ed152d0364148db3b07a5df4333a06ba215e29b1326ac9cad8add3723185a683c8089f18505a42e786d0efe66b1  kdepim-addons-24.05.2.tar.xz
+7f325fe8d54416dd7d11817130b848d34054f7b230d0061c48e7c65dda7e40e2a5babb0484720e5efaa87ff88a30690c44617e370baa2a955a45b4da6264e55c  kdepim-addons-24.08.1.tar.xz
 "

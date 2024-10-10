@@ -4,14 +4,15 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=ki18n
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Advanced internationalization framework"
-# armhf blocked by qt6-qtdeclarative
-arch="all !armhf"
+arch="all"
 url="https://community.kde.org/Frameworks"
 license="LGPL-2.0-or-later AND (LGPL-2.1-only OR LGPL-3.0-or-later)"
+depends="iso-codes-lang"
 depends_dev="
+	iso-codes-dev
 	qt6-qtbase-dev
 	qt6-qtdeclarative-dev
 	"
@@ -37,8 +38,8 @@ build() {
 }
 
 check() {
-	# kcountrytest, kcountrysubdivisiontest, kcatalogtest and ktimezone are broken
-	xvfb-run ctest --test-dir build --output-on-failure -E "(kcountry|kcountrysubdivision|kcatalog|ktimezone)test"
+	# kcatalogtest and ktimezonetest are broken
+	xvfb-run ctest --test-dir build --output-on-failure -E "(kcatalog|ktimezone)test"
 }
 
 package() {
@@ -46,5 +47,5 @@ package() {
 }
 
 sha512sums="
-8fedb0b2aa1126f6186b2898a7d2f031cdf6e4d3b25842bac948d86f578217002335c4bbdcb35a5f97feea1fc40cf880ee307eae1c05695c43b4fd0f5f49b579  ki18n-6.3.0.tar.xz
+cf0a061c90be48342819f4004928230d00bff7f5188e98e56087188323a47eb0f1eeacce90b39543e7891e8eba884b3fdf8b553db3f64322744428d84a5a9692  ki18n-6.6.0.tar.xz
 "

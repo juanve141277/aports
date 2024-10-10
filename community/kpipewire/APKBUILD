@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=kpipewire
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="Components relating to pipewire use in Plasma"
 # armhf blocked by extra-cmake-modules
@@ -40,7 +40,7 @@ case "$pkgver" in
 esac
 subpackages="$pkgname-dev $pkgname-lang"
 _repo_url="https://invent.kde.org/plasma/kpipewire.git"
-source="https://download.kde.org/stable/plasma/$pkgver/kpipewire-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/kpipewire-$pkgver.tar.xz"
 # Tests require running pipewire
 options="!check"
 
@@ -61,5 +61,5 @@ package() {
 }
 
 sha512sums="
-a2d48cc2afcae4c687f1808c8128c11dd3f326ffe5e0a0721d0eee5e744957ce725b21d6a121090a51fcf0945012fb82e5ba3d1972e1b827daa2a67b7dfb6cd6  kpipewire-6.1.2.tar.xz
+35fed2b2f27dfe54051127607cc486bb513899087c062a50596bf6b75633f850cb0f2273623d972d9f2889af5a0d570018e11d45e36fedfcb36fdd7444300afe  kpipewire-6.2.0.tar.xz
 "

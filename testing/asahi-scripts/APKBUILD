@@ -1,10 +1,10 @@
 # Maintainer: Milan P. Stanić <mps@arvanta.net>
 pkgname=asahi-scripts
-pkgver=20230821
-pkgrel=1
+pkgver=20240822
+pkgrel=0
 pkgdesc='Asahi Linux maintenance scripts'
 arch='aarch64'
-url='http://asahilinux.org'
+url='https://asahilinux.org'
 license='MIT'
 source="${pkgname}-${pkgver}.tar.gz::https://github.com/AsahiLinux/${pkgname}/archive/refs/tags/${pkgver}.tar.gz"
 #install=asahi-scripts.install
@@ -24,5 +24,5 @@ package() {
 		"$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
 sha512sums="
-90e25f476f6b128742650c4809537ae45666071e611ea47484c1c1e05ac6681ae8e0bf7b6d26ea95ccc292666c8810c0c377a416b31e7d6b22e437fbc1ef23a3  asahi-scripts-20230821.tar.gz
+6b99abe8df63b928285d6af54ba745bf9ae7a53f3208c77b90158fa076d34feb091275343039b61320fc043b6021170ad63f0e6df933e6a0a3fbfe146f78caf5  asahi-scripts-20240822.tar.gz
 "

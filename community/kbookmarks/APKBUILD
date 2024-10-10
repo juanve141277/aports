@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=kbookmarks
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Support for bookmarks and the XBEL format"
 # armhf blocked by extra-cmake-modules
@@ -49,5 +49,5 @@ package() {
 }
 
 sha512sums="
-ac1e67786917e5dc15b3f3df83ff6d67a88f5519810d91ba16c2d4be13b86ac58ec5578e6a08a65ff507fac2d9477eb4d7d81b57afa10ab6636206f7ad9077ae  kbookmarks-6.3.0.tar.xz
+b195a0dcd191dbca5a714ed51704b76ffa63757e37206b5716346f26a901764e282632224e0753bec9eea863c2897fedd6b664ba87af6fef243e32bd7a03dfbc  kbookmarks-6.6.0.tar.xz
 "

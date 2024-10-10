@@ -1,7 +1,7 @@
 # Contributor: Sodface <sod@sodface.com>
 # Maintainer: Sodface <sod@sodface.com>
 pkgname=lowdown
-pkgver=1.1.0
+pkgver=1.1.2
 pkgrel=0
 pkgdesc="Simple markdown translator"
 url="https://kristaps.bsd.lv/lowdown/"
@@ -26,5 +26,5 @@ package() {
 }
 
 sha512sums="
-1290164f3ed9cbedaaa891a0ccbaedd2d2bb58467e8476ddcaacc098c89aa9ceae357b1c47cf208adebf51b4e3bc1f586a7bdeb6fc3d86e4aeca170e442108ba  lowdown-1.1.0.tar.gz
+287422e4da4c53a2b0e088fe068184e76694d2f20fd6980c8639c101474c87a195ff11c2c5f4d725dbaa87d6d27d531e3a29b4f1a65220cee2ab58a8d154bc2c  lowdown-1.1.2.tar.gz
 "

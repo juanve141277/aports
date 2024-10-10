@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kalarm
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="Personal alarm scheduler"
 url="https://kontact.kde.org/"
@@ -58,6 +58,7 @@ makedepends="
 	qgpgme
 	qt6-qtbase-dev
 	samurai
+	vlc-dev
 	"
 subpackages="$pkgname-doc $pkgname-lang"
 _repo_url="https://invent.kde.org/pim/kalarm.git"
@@ -80,5 +81,5 @@ package() {
 }
 
 sha512sums="
-1e0f41c03c96a569073f2834e6fd16ef1eb8b9b39f80c738abdb8dee3c7ccab056c012ef07dd0534981f53a1fa7102dd3b52a229453eef8f194b7db109b5d321  kalarm-24.05.2.tar.xz
+80efc63507362d76e8c81fa1ef81d4a2c9c9e72a2cd968ca08614367f063400820160c9ae6fcf2765e70e18ff00862d55d4065c588a2042762398645e5fd51cb  kalarm-24.08.1.tar.xz
 "

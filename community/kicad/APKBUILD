@@ -1,7 +1,7 @@
 # Maintainer: Marian Buschsieweke <marian.buschsieweke@posteo.net>
 # Contributor: Marian Buschsieweke <marian.buschsieweke@posteo.net>
 pkgname=kicad
-pkgver=8.0.3
+pkgver=8.0.5
 pkgrel=0
 pkgdesc="Cross Platform and Open Source Electronics Design Automation Suite"
 url="https://www.kicad.org/"
@@ -38,7 +38,7 @@ depends="
 	py3-cairosvg
 	"
 subpackages="
-	$pkgname-doc
+	$pkgname-demos
 	"
 source="
 	https://gitlab.com/kicad/code/kicad/-/archive/$pkgver/kicad-$pkgver.tar.gz
@@ -96,12 +96,12 @@ package() {
 	chrpath -d "$pkgdir/$sitedir"/_pcbnew.so
 }
 
-doc() {
-	default_doc
+demos() {
+	pkgdesc="Demos for KiCad"
 
 	amove usr/share/kicad/demos
 }
 
 sha512sums="
-2dcb3917f2d72f498f502ccb4fb66e809a482f37a38bfc0e47460a82e5e151a4846b378bc113b9803948b6ce3f9e8f110f25eadc3e977ba8005a2d2c8a088309  kicad-8.0.3.tar.gz
+a92ce6003a19ba82168b71450d810cd45d198366317fb347cfd717f3ae07a895381a40578decdd6b19f924b50b7e82acbdef7ff5ee8e9ceb10cdfe88345b5318  kicad-8.0.5.tar.gz
 "

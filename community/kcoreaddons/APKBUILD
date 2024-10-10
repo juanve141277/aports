@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=kcoreaddons
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Addons to QtCore"
 arch="all !armhf" # armhf blocked by extra-cmake-modules
@@ -42,7 +42,7 @@ check() {
 		x86_64) disabled_tests="$disabled_tests|kfileutilstest" ;; # Only fails on builders
 	esac
 
-	xvfb-run ctest --test-dir build --output-on-failure -E "($disabled_tests)"
+	xvfb-run -a ctest --test-dir build --output-on-failure -E "($disabled_tests)"
 }
 
 package() {
@@ -58,5 +58,5 @@ icons() {
 }
 
 sha512sums="
-7f264711c01b8340abd083cea604e16944190debe1c3a56c3e9f45de1a841b67ffae27ffd21b59d89fc4366b7cc4a3cbf803a696a376835e79ce0088742d50b2  kcoreaddons-6.3.0.tar.xz
+9bb39e3d7a6d999ef5a5cd13dbb078f93bca2f6dc47dc07c25820e1666d03d166809dfe6fca6e87d831c1d1815e59b2582f6bc4e4a0a327221a1643c65afcd40  kcoreaddons-6.6.0.tar.xz
 "

@@ -2,16 +2,13 @@
 # Contributor: Celeste <cielesti@protonmail.com>
 # Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=perl-ryu
+pkgver=4.001
+pkgrel=0
 #_pkgreal is used by apkbuild-cpan to find modules at MetaCpan
 _pkgreal=Ryu
-pkgver=3.005
-pkgrel=0
 pkgdesc="Stream and data flow handling for async code"
 url="https://metacpan.org/release/Ryu/"
-# armhf, armv7, x86: Invalid type 'q' in pack at Buffer.pm line 202
-# According to https://perldoc.perl.org/functions/pack Quads are
-# probably available only if Perl is compiled with -Duse64bitint
-arch="noarch !armhf !armv7 !x86"
+arch="noarch"
 license="GPL-1.0-or-later OR Artistic-1.0-Perl"
 depends="
 	perl perl-curry perl-future perl-future-queue
@@ -54,5 +51,5 @@ doc() {
 }
 
 sha512sums="
-1886ffea40bf42a228eaa5d43ef1dbcb56a4f70973fa3426a40b819dd708fab26cffc0aefb6242d724c1a323cb70f20541688fc264e777cdc99820088a2eea2f  Ryu-3.005.tar.gz
+0e376861cd5a5f47d4bede19738ee1d1189dcbec5f8adb12d9b4bd5cfb7464c1d5b51a6dd50df2236382637e383894e9f2f28df07bd5886d02128b12977debbc  Ryu-4.001.tar.gz
 "

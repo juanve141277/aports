@@ -1,8 +1,8 @@
 # Contributor: Galen Abell <galen@galenabell.com>
 # Maintainer: Galen Abell <galen@galenabell.com>
 pkgname=actionlint
-pkgver=1.7.1
-pkgrel=2
+pkgver=1.7.3
+pkgrel=0
 pkgdesc="Static checker for GitHub Actions workflow files"
 url="https://github.com/rhysd/actionlint"
 arch="all"
@@ -34,5 +34,5 @@ package() {
 }
 
 sha512sums="
-66bbbc1559996df7469d9f62e0c400e07292d18593e5ff2d6a6b191655767ae060e0cd999fba426693430e35d3ce7635261160c0b8ad735e6b879a9d67aa063b  actionlint-1.7.1.tar.gz
+e4352881422c78889e237bd280a1432397ae1959ca7257c770207cc5ec405cb47cf7137496c904d98e36a793cc04e0d485e17447db9319bd1d298951fe1ff6a1  actionlint-1.7.3.tar.gz
 "

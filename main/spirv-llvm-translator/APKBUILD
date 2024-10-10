@@ -2,7 +2,7 @@
 # Maintainer: Simon Zeni <simon@bl4ckb0ne.ca>
 pkgname=spirv-llvm-translator
 _pkgname=SPIRV-LLVM-Translator
-pkgver=17.0.0
+pkgver=18.1.3
 pkgrel=0
 pkgdesc="Library for bi-directional translation between SPIR-V and LLVM IR"
 url="https://github.com/KhronosGroup/SPIRV-LLVM-Translator"
@@ -37,7 +37,7 @@ esac
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
-		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+		cmake_crossopts="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
 	CC=clang \
 	CXX=clang++ \
@@ -48,7 +48,7 @@ build() {
 		-DLLVM_SPIRV_INCLUDE_TESTS=1 \
 		-DLLVM_EXTERNAL_LIT=/usr/lib/llvm$_llvmver/bin/lit \
 		-DLLVM_EXTERNAL_SPIRV_HEADERS_SOURCE_DIR=/usr/include/spirv \
-		$CMAKE_CROSSOPTS
+		$cmake_crossopts
 	cmake --build build
 }
 
@@ -61,5 +61,5 @@ package() {
 }
 
 sha512sums="
-ee54e597c678755cb48d677f81184d66616c7be934b570e04f0106e64c15f1cab124177b757f08a7713fa7fce981c74d61304d4554e6d198e6c14c53abf1e81c  SPIRV-LLVM-Translator-17.0.0.tar.gz
+b47f4ddd2f404aaaa23e7eabe1450e7cc622809fcb0fb8679647b0f06e6340d36fc63286120580277db59e5a95ad61f086d61072adeeb060a5964436dca97186  SPIRV-LLVM-Translator-18.1.3.tar.gz
 "

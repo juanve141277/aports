@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=breeze
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="Artwork, styles and assets for the Breeze visual style for the Plasma Desktop"
 # armhf blocked by qt6-qtdeclarative
@@ -48,7 +48,7 @@ case "$pkgver" in
 esac
 subpackages="$pkgname-dev $pkgname-lang"
 _repo_url="https://invent.kde.org/plasma/breeze.git"
-source="https://download.kde.org/stable/plasma/$pkgver/breeze-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/breeze-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -G Ninja \
@@ -66,5 +66,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-cedcdeb06a001faeb585460ca489090c877a081c9999324d7f7847bdcc7197f22ca60a94de5a9950990429b8eadb66859c99f706462503673313fb3d50e550fc  breeze-6.1.2.tar.xz
+2a93102c55687ecb050b4406e372de19f1a21e62400b01a2723ab10b8ebb66a835f8f51e4de888799451f8d45c6813ce574c99d9c2caa4f8401afd1da98645e1  breeze-6.2.0.tar.xz
 "

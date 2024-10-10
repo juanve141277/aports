@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=kdav
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="A DAV protocol implementation with KJobs"
 url="https://community.kde.org/Frameworks"
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-4f5adcdd2e72b7bef566df4935d1101f2de058b8bbf50a22eb1be8aad80e90cec80342f584d575d38aab0aea829ed9b9ce981179a53e6a2687aa539e94d02f0d  kdav-6.3.0.tar.xz
+4e7675de60462380d3ea739d0a5c0fc7a8b7a3d0c40fc8511f416757e804c016f966dcb115e3ed13cf5762adf46eb889d20ee95ff2527143cd380cfde916ba50  kdav-6.6.0.tar.xz
 "

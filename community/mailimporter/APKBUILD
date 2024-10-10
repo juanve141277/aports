@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=mailimporter
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="KDE PIM library providing support for mail applications"
 # armhf blocked by extra-cmake-modules
@@ -55,5 +55,5 @@ package() {
 }
 
 sha512sums="
-1e61921de94ea9d374ac039ac3cfe41841b9928a2f68a527c7ba5656b0a9f550a0fcddc15b3640ab608ef0b0c01ed04e93f4cbbf38680c19d183a8250f14b88b  mailimporter-24.05.2.tar.xz
+8327685942fd085c128b9f7db218ec04c13d6668754575e9ee1a129bb5c099ad310e4a816a4d8085f31469c357051dc62062cbdf5cb0b2bc82788d3bc0676c5c  mailimporter-24.08.1.tar.xz
 "

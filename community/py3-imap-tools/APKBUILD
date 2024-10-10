@@ -2,8 +2,8 @@
 # Maintainer: Antoine Martin (ayakael) <dev@ayakael.net>
 pkgname=py3-imap-tools
 _pyname="imap-tools"
-pkgver=1.6.0
-pkgrel=1
+pkgver=1.7.2
+pkgrel=0
 arch="noarch"
 pkgdesc="Work with email and mailbox by IMAP"
 url="https://pypi.python.org/project/imap-tools"
@@ -30,5 +30,5 @@ package() {
 }
 
 sha512sums="
-f5e0f9f5091dc4167a2a40838cf359cbd79bf129cd2fe082cc9cf88c5f4072ed8d9f11b97fe2423ea8a703a5a6a690cfe5f27cab43381741aa50b2dd5e272369  py3-imap-tools-1.6.0.tar.gz
+ed4626faa434af960cf0f5b2ed62260e94c8a656c5767df857297c80fbff30e2a57efd3027683cc278e01a50be311ab803096aa7ef5808348afdef826729391c  py3-imap-tools-1.7.2.tar.gz
 "

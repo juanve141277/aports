@@ -1,5 +1,5 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
-# Maintainer: team/gnome <ablocorrea@hotmail.com>
+# Maintainer: team/gnome <pabloyoyoista@postmarketos.org>
 pkgname=yelp
 pkgver=42.2
 pkgrel=3
@@ -26,6 +26,10 @@ source="https://download.gnome.org/sources/yelp/${pkgver%.*}/yelp-$pkgver.tar.xz
 
 prepare() {
 	default_prepare
+
+	# update config.sub to recognize loongarch64-alpine-linux-musl
+	update_config_sub
+
 	sed 's|/usr/bin/sh|/bin/sh|' \
 		-i build-aux/compile \
 		-i build-aux/missing \

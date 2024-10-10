@@ -3,8 +3,8 @@
 # Contributor: Iztok Fister, Jr. <iztok@iztok-jr-fister.eu>
 pkgname=py3-fastavro
 _pkgname=fastavro
-pkgver=1.9.4
-pkgrel=2
+pkgver=1.9.7
+pkgrel=0
 pkgdesc="Fast Avro for Python"
 # Tests for optional zstd and snappy codecs require
 # unpackaged python modules 'zstandard' and 'python-snappy'
@@ -38,5 +38,5 @@ package() {
 }
 
 sha512sums="
-88a9d7dbf4c8870dda4c7c8265649c6c4e405d6cf5e10b39029e4ec1cd762237daae6d5b9a317886f21b71625fd73c401c7518168282b1f2d7b9c02fbb825931  py3-fastavro-1.9.4.tar.gz
+106b94fe069166f80d74434f562ce0d6a2fdf99d337b1d9ebdd15088ef5092e6aed478fbf9f2df8f2fffc3ed6642230e91ac1c0e6514511848371a1a42182ee5  py3-fastavro-1.9.7.tar.gz
 "

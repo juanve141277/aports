@@ -4,7 +4,7 @@
 pkgname=perl-datetime-format-flexible
 #_pkgreal is used by apkbuild-cpan to find modules at MetaCpan
 _pkgreal=DateTime-Format-Flexible
-pkgver=0.34
+pkgver=0.35
 pkgrel=0
 pkgdesc="Flexibly parse strings and turn them into DateTime objects"
 url="https://metacpan.org/release/DateTime-Format-Flexible/"
@@ -38,5 +38,5 @@ package() {
 }
 
 sha512sums="
-2b2d730aaa9c8f6152f57493b8a0b2f9600b06dcdf2776bd1cb3fbf26c3b5ab31351a32fccb5072ed7410b558354fb3f9e3e8fa5af99da846fc623ae25e1f763  DateTime-Format-Flexible-0.34.tar.gz
+eb967f2ee9565b620ebda4ddbfa56ebd58ac0db206bf578e4a5addd4f7ef8e3fb00dbcb50d1176b91216cd6f54328552d6839b2cce2524c01f70f8b8a6db09d4  DateTime-Format-Flexible-0.35.tar.gz
 "

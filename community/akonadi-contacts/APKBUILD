@@ -4,12 +4,11 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=akonadi-contacts
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="Libraries and daemons to implement Contact Management in Akonadi"
-# armhf blocked by extra-cmake-modules
 # s390x, riscv64 and loongarch64 blocked by akonadi
-# ppc64le blocked by qt6-qtwebengine -> akonadi
+# ppc64le, armhf blocked by qt6-qtwebengine -> akonadi
 arch="all !armhf !s390x !riscv64 !ppc64le !loongarch64"
 url="https://community.kde.org/KDE_PIM"
 license="LGPL-2.0-or-later AND GPL-2.0-or-later AND BSD-3-Clause"
@@ -62,5 +61,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-a69fac52195e3385c81ffe055950799b590a04a743e1adb7771e1279a07c1bbfc9be37235e94ca1b5c5420a243eb246c7571839680f63b02b326f733f0f625ac  akonadi-contacts-24.05.2.tar.xz
+fc171091fec818b40cd9b092c0ddba54a38eb03595a6c1df3d7690c5171938e90c7d46eebe5f01ab19034fd666f651704ba3499f51908d69f4d3ca9a873fecd7  akonadi-contacts-24.08.1.tar.xz
 "

@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=ktextwidgets
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Advanced text editing widgets"
 # armhf blocked by extra-cmake-modules
@@ -51,5 +51,5 @@ package() {
 }
 
 sha512sums="
-f7c999b7aa8787b7a2f6673a2b1f01d42177e9d35638deddeeda2716505130ab812b8e56cec3bc54b6a7e4b3b6cb6a789d9dd9f0c3eeef0dd222780c7e979f25  ktextwidgets-6.3.0.tar.xz
+31595cf27b67625e45cfd2d85951c51b4ed8d5db706ec694751a4ce72262c912c4bc55f55fde4508ca3a816806251fb90fcc0dd6d613b0773bc298abf3e2333c  ktextwidgets-6.6.0.tar.xz
 "

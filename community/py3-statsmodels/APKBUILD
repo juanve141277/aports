@@ -1,7 +1,7 @@
 # Contributor: Iztok Fister, Jr. <iztok@iztok-jr-fister.eu>
 # Maintainer: Iztok Fister, Jr. <iztok@iztok-jr-fister.eu>
 pkgname=py3-statsmodels
-pkgver=0.14.2
+pkgver=0.14.4
 pkgrel=0
 pkgdesc="Statistical modeling and econometrics in Python"
 url="https://www.statsmodels.org/"
@@ -29,6 +29,12 @@ builddir="$srcdir/statsmodels-$pkgver"
 options="!check"
 
 build() {
+	# LTO metadata is included in some libraries, which causes linking problems.
+	export CFLAGS="$CFLAGS -fno-lto"
+
+	# Force rebuilding of cython sources.
+	find . -name *.c -delete
+
 	python3 setup.py build
 }
 
@@ -46,5 +52,5 @@ package() {
 }
 
 sha512sums="
-0a38482bccac61081ff0c8de3b9fcf81689ec15437c53d79a8949df058e0ac8a4e93136a50a37a06577108dc29f1a51e0d00e041ee7e8f9dff93b6e8cf1f0f16  py3-statsmodels-0.14.2.tar.gz
+db3bd19b8b47af453ad6fbd24449a621895e4237bbc8b7813810306748c32a3fbf005387a0e1e8db550c9c4a59666bdd50aeb49e24f0ecb86619bc90f166f5f9  py3-statsmodels-0.14.4.tar.gz
 "

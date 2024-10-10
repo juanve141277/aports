@@ -2,7 +2,7 @@
 # Maintainer: Andy Postnikov <apostnikov@gmail.com>
 pkgname=php84-pecl-mongodb
 _extname=mongodb
-pkgver=1.19.3
+pkgver=1.20.0
 pkgrel=0
 pkgdesc="PHP 8.4 MongoDB driver - PECL"
 url="https://pecl.php.net/package/mongodb"
@@ -37,5 +37,5 @@ package() {
 }
 
 sha512sums="
-f61a7ac35eff79b9d3a6c4424c85bc5d3375cf863959823bd036e5a1a87ccd193cb8e22a7e25dd9bad9033c8fae27b70286f85b1011356d4456b321f5c6e6bd8  php-pecl-mongodb-1.19.3.tgz
+715b40616c9c61294dc2947ddbc1b2bf2ecac02654fcbcdec5394acf1e44365f1a96f15d3459b57e50fa2f125f44d406d7bdb6306c13b9ffa892686c4cdc3cee  php-pecl-mongodb-1.20.0.tgz
 "

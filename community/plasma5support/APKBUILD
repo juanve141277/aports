@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=plasma5support
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=1
 pkgdesc="Support components for porting from KF5/Qt5 to KF6/Qt6"
 # armhf blocked by extra-cmake-modules
@@ -34,9 +34,9 @@ case "$pkgver" in
 esac
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 _repo_url="https://invent.kde.org/plasma/plasma5support.git"
-source="https://download.kde.org/stable/plasma/$pkgver/plasma5support-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/plasma5support-$pkgver.tar.xz"
 
-replaces="plasma-workspace<=6.0.5.1-r0"
+replaces="plasma-workspace<=6.1.5-r1"
 
 build() {
 	cmake -B build -G Ninja \
@@ -57,10 +57,10 @@ package() {
 }
 
 lang() {
-	replaces="plasma-workspace-lang<=6.0.5.1-r0"
+	replaces="plasma-workspace-lang<=6.1.5-r1"
 
 	default_lang
 }
 sha512sums="
-2c05f8e39f1d10fcf1b353659b80fe724d141b5a241d72c940c64e71f1249bceb8590ae72932b543f6baa80ab64998e558cdc831d3302c12abf85c840f35126a  plasma5support-6.1.2.tar.xz
+d48ea9d4ecd7898e3d7c4b0663f2a297cf3b8a021a2fdc4580e5562fc4aae7b8fea009f51cf79c3b7f7347119f8dcdf933cce2bc75cb1f310cf93abbd197cd32  plasma5support-6.2.0.tar.xz
 "

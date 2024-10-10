@@ -1,7 +1,7 @@
 # Contributor: S.M Mukarram Nainar <theone@sm2n.ca>
 # Maintainer: team/rust <alpine@ptrcnull.me>
 pkgname=rust-analyzer
-pkgver=2024.07.01
+pkgver=2024.10.07
 _pkgver=${pkgver//./-}
 pkgrel=0
 pkgdesc="Rust compiler front-end for IDEs"
@@ -58,5 +58,5 @@ package() {
 }
 
 sha512sums="
-6ab0273ac7bf4f1bf02f916fad82a88d21554d1751d0e0ba0298cc3a9d991ccf6c9abcdb6e460978f47afed6d0d2b957469f4e5869b53eca7c7f2a0de625e7bd  rust-analyzer-2024.07.01.tar.gz
+46d586ab695a83651576e758ef376cfa2eb4107fcb7009c26f56aeebd28e6a7b1020413369d8e791eb3a6f8b857173e4cda795fa663ef7c2aff521d54fa7dd4f  rust-analyzer-2024.10.07.tar.gz
 "

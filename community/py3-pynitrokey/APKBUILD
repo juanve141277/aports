@@ -1,7 +1,7 @@
 # Contributor: Bart Ribbers <bribbers@disroot.org>
 # Maintainer: Bart Ribbers <bribbers@disroot.org>
 pkgname=py3-pynitrokey
-pkgver=0.4.47
+pkgver=0.6.0
 pkgrel=0
 pkgdesc="Python Library for Nitrokey devices"
 url="https://github.com/Nitrokey/pynitrokey"
@@ -60,5 +60,5 @@ package() {
 }
 
 sha512sums="
-22e4003b26338b7cf181777d873f8037f7315f8e51b4945f54e7703e0563872bcfaf9b905e676f7055e2faa087bfcd01fcd18579288be56609ea812f6501e08e  pynitrokey-0.4.47.tar.gz
+fa66bb89b44521ac712a27619bb3be453b98d7a0cc41219c50f9ddcea108383003dc64f7ea4875bb2d7e9b00ff3b4f82ba81d4643690f910dfd25d06f03222ef  pynitrokey-0.6.0.tar.gz
 "

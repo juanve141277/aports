@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=qqc2-desktop-style
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="A style for Qt Quick Controls 2 to make it follow your desktop theme"
 # armhf blocked by qt6-qtdeclarative
@@ -12,7 +12,6 @@ arch="all !armhf"
 url="https://community.kde.org/Frameworks"
 license="LGPL-3.0-only AND (GPL-2.0-only OR GPL-3.0-only)"
 depends="
-	kirigami
 	sonnet
 	"
 depends_dev="
@@ -26,6 +25,7 @@ makedepends="$depends_dev
 	extra-cmake-modules
 	samurai
 	"
+install_if="kirigami"
 checkdepends="xvfb-run"
 subpackages="$pkgname-dev"
 _repo_url="https://invent.kde.org/frameworks/qqc2-desktop-style.git"
@@ -49,5 +49,5 @@ package() {
 }
 
 sha512sums="
-6f6ff75930a50dae1c7d5b9126277600f221aa96dc88c2642e45fca6741567c346af9d8c682096f083852f25f237cdd0ba29c6d94304784a4791ac466ea77d28  qqc2-desktop-style-6.3.0.tar.xz
+2b48f438a613d90b7033d1ff3b903408c480dfa57ceada81af15e109e06eb3d7ca78364652278ea5bc2f08961e156818165f1b658229b0c53844e2ebc1e17fea  qqc2-desktop-style-6.6.0.tar.xz
 "

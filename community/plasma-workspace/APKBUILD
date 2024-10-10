@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=plasma-workspace
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="KDE Plasma Workspace"
 # armhf blocked by extra-cmake-modules
@@ -27,6 +27,7 @@ depends="
 	plasma-integration
 	qt6-qttools
 	tzdata
+	xdg-desktop-portal-gtk
 	"
 depends_dev="
 	baloo-dev
@@ -83,6 +84,7 @@ depends_dev="
 	plasma5support-dev
 	prison-dev
 	qcoro-dev
+	qt6-qtpositioning-dev
 	qt6-qtwayland-dev
 	wayland-dev
 	wayland-protocols
@@ -110,9 +112,12 @@ subpackages="
 	$pkgname-doc
 	$pkgname-lang
 	$pkgname-zsh-completion
+	$pkgname-x11
 	"
 _repo_url="https://invent.kde.org/plasma/plasma-workspace.git"
-source="https://download.kde.org/stable/plasma/$pkgver/plasma-workspace-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/plasma-workspace-$pkgver.tar.xz"
+
+replaces="xdg-desktop-portal-kde<=6.1.5-r0"
 
 # secfixes:
 #   6.0.5.1:
@@ -127,6 +132,12 @@ build() {
 		-DCMAKE_INSTALL_LIBDIR=lib \
 		-DPLASMA_X11_DEFAULT_SESSION=OFF \
 		-DINSTALL_SDDM_WAYLAND_SESSION=OFF # Fails to get permissions to take control over tty
+
+	# workaround for:
+	# https://invent.kde.org/plasma/plasma-workspace/-/issues/132
+	ninja -C build shell/qwayland-plasma-shell.h
+	ninja -C build shell/wayland-plasma-shell-client-protocol.h
+
 	cmake --build build
 }
 
@@ -163,10 +174,18 @@ package() {
 	rm -r "$pkgdir"/usr/lib/systemd
 
 	if [ -d "$pkgdir"/home ]; then
-		rm -r "$pkgdir"/home
+		rm -r "${pkgdir:?}"/home
 	fi
 }
 
+x11() {
+	pkgdesc="X11 desktop launcher for $pkgname"
+	depends="xorg-server"
+	install_if="$pkgname=$pkgver-r$pkgrel xorg-server"
+
+	amove usr/bin/startplasma-x11 usr/share/xsessions/plasmax11.desktop
+}
+
 sha512sums="
-c37818ca6a733b48012fde4b230cbd2e90e9bd7c3b2611f0f6ab1bdfb5b1cf8e9b9d3ab79b95ea8c892889b17bf2bdceacd06acd11d508e91cffa6feed963c17  plasma-workspace-6.1.2.tar.xz
+96a2a6e24f4ceb2a2732265089cf1b3a1699dd535cc30d6367252420f93265e5a4286f3641e290c462509c5126500ee9618dffb3182e6d0af689ba4c4ef7701e  plasma-workspace-6.2.0.tar.xz
 "

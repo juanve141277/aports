@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=plasma-pa
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="Plasma applet for audio volume management using PulseAudio"
 # armhf blocked by qt6-qtdeclarative
@@ -43,7 +43,7 @@ case "$pkgver" in
 esac
 subpackages="$pkgname-doc $pkgname-lang"
 _repo_url="https://invent.kde.org/plasma/plasma-pa.git"
-source="https://download.kde.org/stable/plasma/$pkgver/plasma-pa-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/plasma-pa-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -G Ninja \
@@ -64,5 +64,5 @@ package() {
 }
 
 sha512sums="
-4071d1eec1a9b791537cbe1757712839545bb1f41c5fcca93fefb1fd39c45270572b74f0ca1a4d9b1a8feb47e9719da24832ed91b8635917892ae2d68b5e13c4  plasma-pa-6.1.2.tar.xz
+7f84bceed92bdb335533cfc246717dee3df95db02d6ad767609b46cbf203a63eb9e639f02d8efc92684f448d9d9edcd1d379feb6ae73c2dec4609e057a3b356d  plasma-pa-6.2.0.tar.xz
 "

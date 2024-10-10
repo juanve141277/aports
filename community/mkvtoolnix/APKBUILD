@@ -2,7 +2,7 @@
 # Contributor: Carlo Landmeter <clandmeter@alpinelinux.org>
 # Maintainer: Francesco Colista <fcolista@alpinelinux.org>
 pkgname=mkvtoolnix
-pkgver=85.0
+pkgver=87.0
 pkgrel=0
 pkgdesc="Set of tools to create, edit and inspect Matroska files"
 url="https://mkvtoolnix.download/index.html"
@@ -67,5 +67,5 @@ gui() {
 }
 
 sha512sums="
-3e0a065d73473322886e8e6d1f00650e912dd61fdb14b39ea733ca9bc180eab98966f310cbed74f31c5326eb52c1e9700d0cf643da0d50e9b401f247c4cdec64  mkvtoolnix-85.0.tar.xz
+fb8469e4852bbf544e1009ea8b502aff18d455eb35bb050bf5b10a9dfcf6d9b6106151ccc4dd9f75a60c7c992643711f899dcb1ad5915517abafc16cfe073c60  mkvtoolnix-87.0.tar.xz
 "

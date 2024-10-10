@@ -1,8 +1,8 @@
 # Contributor: Carlo Landmeter <clandmeter@alpinelinux.org>
 # Maintainer: Simon Rupf <simon@rupf.net>
 pkgname=xterm
-pkgver=392
-pkgrel=1
+pkgver=394
+pkgrel=0
 pkgdesc="X Terminal Emulator"
 options="!check" # Requires vttest
 url="https://invisible-island.net/xterm"
@@ -64,5 +64,5 @@ package() {
 }
 
 sha512sums="
-41d19b3b8429ed193e37a926a62fe92083bf1b6675de6deac6b0ba408a0022f3592452378ac3b38d69c74312c61fbeff0e3255061bef7b810faa99ba1e09ed08  xterm-392.tgz
+46989632c94506b4e86690eeebf07524a88f2850ea5fb48d0d7505d2d2241ec6ba6c3cf09baec8a5dce5531a1ef23560b1e4456fbf1dae1077e15ab69bf18e04  xterm-394.tgz
 "

@@ -1,7 +1,7 @@
 # Contributor: Sodface <sod@sodface.com>
 # Maintainer: Sodface <sod@sodface.com>
 pkgname=odio-edit
-pkgver=24.1.1
+pkgver=24.10.1
 pkgrel=0
 pkgdesc="Lightweight audio wave editor"
 url="https://tari.in/www/software/odio-edit/"
@@ -23,13 +23,12 @@ makedepends="
 	gtk+3.0-dev
 	intltool
 	libodiosacd-dev
-	samurai
 	"
 options="!check" # no test suite
 source="$pkgname-$pkgver.tar.gz::https://github.com/tari01/odio-edit/archive/refs/tags/$pkgver.tar.gz"
 
 build() {
-	cmake -B build -G Ninja \
+	cmake -B build \
 		-DCMAKE_BUILD_TYPE=Release \
 		-DCMAKE_INSTALL_PREFIX=/usr
 	cmake --build build
@@ -40,5 +39,5 @@ package() {
 }
 
 sha512sums="
-6775d524d3bd5f91142ce3b9cd8dd906591fd06ce44ddfa6aab4313301ba95d239b50147a1dd5c238b805daf9a67dbecef08193d541a365ab91145d8663e1a8b  odio-edit-24.1.1.tar.gz
+db33a6a2e510ff7d6697c4828756e689d34ea3421e08eed5b3376d9a14beeac16e34f3d6eae19cbacdd05ea1283cc6907937f682edb850e9da18eb7f12763b4a  odio-edit-24.10.1.tar.gz
 "

@@ -25,7 +25,7 @@
 # json      | https://wiki.php.net/rfc/always_enable_json
 
 pkgname=php83
-pkgver=8.3.9
+pkgver=8.3.12
 pkgrel=0
 _apiver=20230831
 _suffix=${pkgname#php}
@@ -105,6 +105,7 @@ source="php-$pkgver.tar.xz::https://php.net/distributions/php-$pkgver.tar.xz
 	$pkgname-fpm.logrotate
 	$pkgname-module.conf
 	disabled-tests.list
+	disabled-tests.loongarch64.list
 	disabled-tests.x86.list
 	disabled-tests.ppc64le.list
 	disabled-tests.s390x.list
@@ -621,11 +622,12 @@ _extensions_by_load_order() {
 }
 
 sha512sums="
-f6291b71cf2c66f9effc2a8a7b0365364481cd5532551161194376893074f1f20dc7e9dbd628727e3b07460ac63b6d38bf4871bf4976e2b3b290f230b0111360  php-8.3.9.tar.xz
+2c4b440fa52950c75934559e977f39a179d1ad9edf8a17fe1b9ff89b58fbcafffb1bc1d59b6df46a9631554f0255c9271d906238c59287c799d195459be3e6a3  php-8.3.12.tar.xz
 39be7f05f71656107f730818d6abcb4065e550e5b2e2c7021b3490d329c967064012dbeb63ee790ecb65a8e0f7a0f59148de2c692d7879d773acee21fe412bee  php83-fpm.initd
 1b177644e92be37b28ccc3f8a583aeaf636293d45517d6225c0d6e1c7639d33f734e5f671b5e703b8be00c936422de4a1845039b0eff0e60df5e70cde13186b7  php83-fpm.logrotate
 283716161585c68b41be2540312414f028dfee9fcd63fde34662379dd3f05709136e9bd2dc1ba843e8832fdde643eba202d024623d1d46300f9fbf3bebdbf0d2  php83-module.conf
 75ae7d7a930911f0f3ce67833db8321e0e7a73a7d1b7e45204cb55813bbd96650fdbe49858d78a5b378b4fd09f738559b7d787aa24ce13d96039eceaa33bc89a  disabled-tests.list
+34b98b9a63865f6306049b95be4ae208b507aa9792207f8277e764c3da4eb15f1a55460cdf76c9959960530d4cf60dca35f6eb8c0c83c230c17a38b1df660a5b  disabled-tests.loongarch64.list
 f47bbf2a424b950dba80b87fb12240cd216918820d457c062c4158034a07b52b9ae3425c008a16ec243a5244872a24e28a309a543f07f6f4d06c41ae9b78f631  disabled-tests.x86.list
 30cba10c11f800d23e013c7f92cadb7e2a9ac5e89e5466445c77761369e7f3b8daba7ae64e23967329139b01f37f187acd2f1f1e3dfb0bca2e900a7d7e1afd07  disabled-tests.ppc64le.list
 5bac2df0d2dc3e147f7452e1f23aaf057b9da918d8bf6118b2fd037e10959b268a83753cc7b669154e4a02c92e3c02250891baa2033901a7fcdce7f9062a9dea  disabled-tests.s390x.list

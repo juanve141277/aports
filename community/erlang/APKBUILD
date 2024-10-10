@@ -9,7 +9,7 @@
 # catch up with.  If in doubt, do a test rebuild of community/elixir.
 
 pkgname=erlang
-pkgver=26.2.5.1
+pkgver=26.2.5.4
 pkgrel=0
 pkgdesc="General-purpose programming language and runtime environment"
 url="https://www.erlang.org/"
@@ -180,5 +180,5 @@ verifydeps() {
 }
 
 sha512sums="
-562cb0e65869b0dd989776e92657782562b19b6a232c21f1755aac6e32f48a5eb8231b28051cb0937dbf2211264584db9f1d87274987c2cd3433835b92248b02  otp_src_26.2.5.1.tar.gz
+276b0ed0ba24b0846a566eb637bef3c9ceaca6a766d369adfa427e8dc9df36fd3d02d6c9a48a336f139e477ae3cbcf4d918a689fd4d11a696afe61bfe215ec32  otp_src_26.2.5.4.tar.gz
 "

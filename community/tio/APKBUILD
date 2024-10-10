@@ -1,7 +1,7 @@
 # Contributor: Sodface <sod@sodface.com>
 # Maintainer: Sodface <sod@sodface.com>
 pkgname=tio
-pkgver=3.5
+pkgver=3.7
 pkgrel=0
 pkgdesc="Simple TTY Terminal I/O Application"
 url="https://github.com/tio/tio"
@@ -28,5 +28,5 @@ package() {
 }
 
 sha512sums="
-060d94b9a643ac3aea71003bd5e5a3f3a145c0c5532d5308d30375abf7b64e39a0e80011af89cd01df945c981941506fefa5c48c72783e5f4f02a77c5ba3bc02  tio-3.5.tar.xz
+da4f410ced28efaccaa8fd6a28514831421bd252b91690c8669844b964cdc5039d60b2c7f9dde6468a8475cd12db9f8a49bdfe0c1301f3515d04f75d78a09b76  tio-3.7.tar.xz
 "

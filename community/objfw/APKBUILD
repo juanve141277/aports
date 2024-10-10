@@ -1,7 +1,7 @@
 # Contributor: Jonathan Schleifer <js@nil.im>
 # Maintainer: Jonathan Schleifer <js@nil.im>
 pkgname=objfw
-pkgver=1.1.5
+pkgver=1.1.7
 pkgrel=0
 pkgdesc="Portable, lightweight framework for the Objective-C language"
 url="https://objfw.nil.im/"
@@ -106,5 +106,5 @@ _ofhttp() {
 }
 
 sha512sums="
-0d1d07869499d00292de8a49236fcf451e81fada5f473ba0015467ed3abc0f0a4298ae3fcd29bea8cb3151cc702ed3115358edff6864d8d21f527a1eac42416c  objfw-1.1.5.tar.gz
+e6795aa7f78c5806d9db7f69fdb6272933edb4c0fe8692182918e5aac31b3c51370706275b33f3c5f27194f5274ce688454d36c93d89949d117c4c0f0b564856  objfw-1.1.7.tar.gz
 "

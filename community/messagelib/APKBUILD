@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=messagelib
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="KDE PIM messaging library"
 # armhf blocked by extra-cmake-modules
@@ -116,5 +116,5 @@ package() {
 }
 
 sha512sums="
-a41a72728132e73665b68f216d6dd7cf9fef8e3f6e06ef972a3245dea3857e2b065ee55da308f9c7bf61938dd5bfe41933bc58e8827123cefd240eccc08d510b  messagelib-24.05.2.tar.xz
+df92ccbb9031f3db319f3d174bb30375231f2982d78bd783b0e7e6e856dc7710af1a52ccbeed07095541a1d41df740f44ac7127477f3196128e02b7fe81a3ff1  messagelib-24.08.1.tar.xz
 "

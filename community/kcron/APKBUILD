@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kcron
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-8a16c00ece7d0208e21dbd449a993d67cfec4935fee456409dc69cd6f2f64dfcddb740faa58947b9c74914396611effc2fea84e3ed81d63a44e18e75816be7c2  kcron-24.05.2.tar.xz
+bd8ec7b2aa115869e1f309a966ccd68214c8f767a455b2d0fbe3548599fa08f339f139c20aeb2148bd3d5a9c390e8fb5252f5a85a22ae011fb2cd818768477dd  kcron-24.08.1.tar.xz
 "

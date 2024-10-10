@@ -1,7 +1,7 @@
 # Contributor: Antoine Martin (ayakael) <dev@ayakael.net>
 # Maintainer: Antoine Martin (ayakael) <dev@ayakael.net>
 pkgname=py3-recipe-scrapers
-pkgver=14.57.0
+pkgver=15.1.0
 pkgrel=0
 #_pkgreal is used by apkbuild-pypi to find modules at PyPI
 _pkgreal=recipe-scrapers
@@ -9,8 +9,8 @@ pkgdesc="Python package, scraping recipes from all over the internet"
 url="https://pypi.python.org/project/recipe-scrapers"
 arch="noarch"
 license="MIT"
-depends="py3-beautifulsoup4 py3-extruct py3-isodate py3-requests"
-checkdepends="py3-pytest py3-responses"
+depends="py3-beautifulsoup4 py3-extruct py3-isodate"
+checkdepends="py3-pytest"
 makedepends="py3-setuptools py3-gpep517 py3-wheel"
 source="$pkgname-$pkgver.tar.gz::https://github.com/hhursev/recipe-scrapers/archive/refs/tags/$pkgver.tar.gz"
 builddir="$srcdir/$_pkgreal-$pkgver"
@@ -34,5 +34,5 @@ package() {
 }
 
 sha512sums="
-539df20010fb68ea3af09e7b8212d9763bc1b14fd7ff42fe74e04c3b181d34766a3ba14f6d8925954f798f5fe54751935ac13ca95f7efd166308b6d6d7895b8b  py3-recipe-scrapers-14.57.0.tar.gz
+ffcfd3e32f4834a3d8b2e54e70c7cb13787ffd0e0c151816bd865811a030715c16d1167aa6187d6ec28d973280dcaee644bbfe289b4e22b280b61b46c8374ddd  py3-recipe-scrapers-15.1.0.tar.gz
 "

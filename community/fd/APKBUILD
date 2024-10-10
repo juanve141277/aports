@@ -1,7 +1,7 @@
 # Contributor: Leo <thinkabit.ukim@gmail.com>
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
 pkgname=fd
-pkgver=10.0.0
+pkgver=10.2.0
 pkgrel=0
 pkgdesc="Simple, fast, user-friendly alternative to find"
 url="https://github.com/sharkdp/fd"
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-d025db852874eabe992a73ad8642d1f293d29a3b3cb89ec783a809ea1c81d1b039de6efe037a0a51be5abfa4379fdaf118c1fce8d304bb938bd09dbe4c335103  fd-10.0.0.tar.gz
+db7a41d0dd448d73a88f7920b0d67d5d99864fef0a7d64a91523a55af9fd745e6520df8aee808f4131a07acd34730571d94a20e1e6aa1336c6f3caaab593d4ab  fd-10.2.0.tar.gz
 "

@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=modemmanager-qt
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Qt wrapper for ModemManager DBus API"
 # armhf blocked by extra-cmake-modules
@@ -45,5 +45,5 @@ package() {
 }
 
 sha512sums="
-ee1b6253d5d9d30d60e4c4464f4e39197262c0fb9dcc2ca3af8320bc0d2e4d0d2ff3ba07c1dd88b90c34164b77641765a6a03e9cb0fae9362e5361f14fcf17e3  modemmanager-qt-6.3.0.tar.xz
+acde2e09bb276a83ab7435f59ce5021cb358d1e7fc5be7dcfb30c5345686b96ae63f7073f70643adf671c808d2bbc61e01e86d1c7c2f394e721f29868c9d3caa  modemmanager-qt-6.6.0.tar.xz
 "

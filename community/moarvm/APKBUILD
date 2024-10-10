@@ -1,7 +1,7 @@
 # Contributor: Curt Tilmes <Curt.Tilmes@nasa.gov>
 # Maintainer: Curt Tilmes <Curt.Tilmes@nasa.gov>
 pkgname=moarvm
-pkgver=2024.05
+pkgver=2024.09
 pkgrel=0
 pkgdesc="VM with adaptive optimization and JIT compilation, built for Rakudo"
 url="https://moarvm.org/"
@@ -10,9 +10,7 @@ license="Artistic-2.0"
 depends_dev="$pkgname=$pkgver-r$pkgrel perl zstd-dev libffi-dev libuv-dev"
 makedepends="$depends_dev"
 subpackages="$pkgname-dev $pkgname-doc"
-source="$pkgname-$pkgver.tar.gz::https://github.com/MoarVM/MoarVM/releases/download/$pkgver/MoarVM-$pkgver.tar.gz
-	coerce-invalid-array-access.patch
-	"
+source="$pkgname-$pkgver.tar.gz::https://github.com/MoarVM/MoarVM/releases/download/$pkgver/MoarVM-$pkgver.tar.gz"
 builddir="$srcdir/MoarVM-$pkgver"
 options="!check" # No tests
 
@@ -20,7 +18,7 @@ build() {
 	unset CPPFLAGS CFLAGS
 	perl Configure.pl --prefix=/usr --has-libffi \
 		--has-libuv --no-mimalloc --debug
-	make -j"$JOBS"
+	make
 }
 
 package() {
@@ -39,6 +37,5 @@ dev() {
 }
 
 sha512sums="
-703c1418ebf587bf16173e5711f41d8079ea605731505f5699590d3b355e3a54921a7cbab1bd22a2253ba4c79ef4b92f9989646b065239fb9e8450c352fd4f2e  moarvm-2024.05.tar.gz
-9e09248466fbce339c660a435bf4fffa0b4024544340df8f604ee9faa6f25c9adcb6fe3c81329572592eb6ddac3a07d78e4955cb3b3acd7f43c3907f4d55ad90  coerce-invalid-array-access.patch
+ff3b3db60a726e5dfdca617dc5ea4393b84e2317a6ca8079a7cebb7737a5cf614850097cc73b5d7d3edf8c9f7ff0ffb375ec73b67d591d31f90aca1d2bb5f079  moarvm-2024.09.tar.gz
 "

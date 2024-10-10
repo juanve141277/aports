@@ -5,6 +5,7 @@ stages:
 variables:
   GIT_STRATEGY: clone
   GIT_DEPTH: "500"
+  REGISTRY: registry.alpinelinux.org
 
 # only rune pipelines for merge requests or when tags are pushed  (for triggers)
 workflow:
@@ -14,7 +15,7 @@ workflow:
 
 lint:
   stage: verify
-  image: alpinelinux/apkbuild-lint-tools:latest
+  image: $REGISTRY/alpine/infra/docker/apkbuild-lint-tools:latest
   interruptible: true
   script:
     - lint
@@ -27,7 +28,8 @@ lint:
 
 .build:
   stage: verify
-  image: alpinelinux/alpine-gitlab-ci:latest
+  image:
+    name: $REGISTRY/alpine/infra/docker/alpine-gitlab-ci:latest
   interruptible: true
   script:
     - build.sh
@@ -53,8 +55,9 @@ build-x86_64:
 build-x86:
   extends: .build
   image:
-    name: alpinelinux/alpine-gitlab-ci:latest-x86
     entrypoint: ["linux32", "sh", "-c"]
+    docker:
+      platform: linux/i386
   artifacts:
     name: MR${CI_MERGE_REQUEST_ID}_x86
   tags:
@@ -92,8 +95,9 @@ build-aarch64:
 build-armv7:
   extends: .build
   image:
-    name: alpinelinux/alpine-gitlab-ci:latest-armv7
     entrypoint: ["linux32", "sh", "-c"]
+    docker:
+      platform: linux/arm/v7
   artifacts:
     name: MR${CI_MERGE_REQUEST_ID}_armv7
   tags:
@@ -104,8 +108,9 @@ build-armv7:
 build-armhf:
   extends: .build
   image:
-    name: alpinelinux/alpine-gitlab-ci:latest-armhf
     entrypoint: ["linux32", "sh", "-c"]
+    docker:
+      platform: linux/arm/v6
   artifacts:
     name: MR${CI_MERGE_REQUEST_ID}_armhf
   tags:
@@ -121,6 +126,16 @@ build-riscv64:
     - docker-alpine
     - ci-build
     - riscv64
+
+build-loongarch64:
+  extends: .build
+  artifacts:
+    name: MR${CI_MERGE_REQUEST_ID}_loongarch64
+  tags:
+    - docker-alpine
+    - ci-build
+    - loongarch64
+  allow_failure: true
 
 trigger_build_image:
   stage: trigger

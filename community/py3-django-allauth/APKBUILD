@@ -2,7 +2,7 @@
 # Maintainer: Antoine Martin (ayakael) <dev@ayakael.net>
 pkgname=py3-django-allauth
 _pyname="django-allauth"
-pkgver=0.63.3
+pkgver=65.0.2
 pkgrel=0
 arch="noarch"
 pkgdesc="Integrated set of Django applications addressing SSO"
@@ -18,6 +18,7 @@ depends="
 	py3-requests-oauthlib
 	py3-jwt
 	py3-cryptography
+	py3-fido2
 	"
 makedepends="
 	py3-setuptools
@@ -41,7 +42,17 @@ build() {
 check() {
 	python3 -m venv --clear --without-pip --system-site-packages .testenv
 	.testenv/bin/python3 -m installer .dist/*.whl
-	.testenv/bin/python3 -m pytest -v
+
+	case "$CARCH" in
+	loongarch64)
+		.testenv/bin/python3 -m pytest -v \
+			--deselect allauth/socialaccount/providers/openid/tests.py::OpenIDTests::test_login \
+			--deselect allauth/socialaccount/providers/openid/tests.py::OpenIDTests::test_login_with_extra_attributes
+		;;
+	*)
+		.testenv/bin/python3 -m pytest -v
+		;;
+	esac
 }
 
 package() {
@@ -49,5 +60,5 @@ package() {
 }
 
 sha512sums="
-54159efe7510a74d8b8c661217669d2ff08135ab5ec54fa5b09a29092e782fd615a2a65dbfa493b3817bcf9fbe77425dfab8e6c0d7a9098abb9ebd80860156e7  py3-django-allauth-0.63.3.tar.gz
+b19b1928dfdad245b0a878c4b49a637f165616aef25b14b2a0e5fc6d8b0aba64fc794f636d544fe166351f098b4b886e0a3d87b0e1de520a9320f2cc68a91c05  py3-django-allauth-65.0.2.tar.gz
 "

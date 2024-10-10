@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=khealthcertificate
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="Handling of digital vaccination, test and recovery certificates"
 url="https://invent.kde.org/pim/khealthcertificate"
@@ -42,5 +42,5 @@ package() {
 }
 
 sha512sums="
-9a483a03dee79adeefe5af8f875f92f7adf661efb45b9b663d3c9cb6a5a5e1373c1d15a55d3cb4a30cca6e756500ec4a858cf0d9821aa87ef6f1473e0dfbd1ac  khealthcertificate-24.05.2.tar.xz
+167233a1897a34616c21d61daa016324909b4d38ed4132344fbda0c09081dae0c7ca36cc9f53948b6a066744d72ea810a4e3cc9ebe0f897070f2c643cc33f92c  khealthcertificate-24.08.1.tar.xz
 "

@@ -1,15 +1,14 @@
 # Contributor: xcko <xcko@airmail.cc>
-# Maintainer: xcko <xcko@airmail.cc>
+# Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=mpop
-pkgver=1.4.19
-pkgrel=0
-pkgdesc="retrieves mail from pop3 mailboxes"
-url="https://marlam.de/mpop"
+pkgver=1.4.20
+pkgrel=1
+pkgdesc="Retrieve mail from POP3 mailboxes"
+url="https://marlam.de/mpop/"
 arch="all"
 license="GPL-3.0-or-later"
-options="!check" # no test suite
 makedepends="gettext-dev gnutls-dev libsecret-dev libidn2-dev"
-subpackages="$pkgname-doc $pkgname-lang $pkgname-vim:vim:noarch"
+subpackages="$pkgname-doc $pkgname-lang $pkgname-vim::noarch"
 source="https://marlam.de/mpop/releases/mpop-$pkgver.tar.xz"
 
 build() {
@@ -23,17 +22,23 @@ build() {
 	make
 }
 
+check() {
+	make check
+}
+
 package() {
 	make DESTDIR="$pkgdir" install
+
+	install -Dvm644 scripts/vim/mpop.vim \
+		-t "$pkgdir"/usr/share/vim/vimfiles/syntax/
 }
 
 vim() {
 	pkgdesc="Vim syntax for $pkgname"
 
-	install -Dm644 "$builddir"/scripts/vim/$pkgname.vim \
-		"$subpkgdir"/usr/share/vim/vimfiles/syntax/$pkgname.vim
+	amove usr/share/vim/vimfiles/syntax/mpop.vim
 }
 
 sha512sums="
-5ed4d499747098239189e6de71df7aa753fb9ad4c840bca189f4c699ec36e25a6ed9902a776f7957aea810277156754c901e0de8f35fb06803bc3665760d3fea  mpop-1.4.19.tar.xz
+6786b3b524b87451aa3d7d816bd7bc0dd2ca6e8a7b43b0ed8e959eb42649f933086a3c2018efb8162aedc2cc2d135806f8a64e9de0b437f188cefbb1488b28a9  mpop-1.4.20.tar.xz
 "

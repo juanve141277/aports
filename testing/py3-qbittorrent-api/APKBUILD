@@ -1,12 +1,11 @@
 # Contributor: Fabricio Silva <hi@fabricio.dev>
 # Maintainer: Fabricio Silva <hi@fabricio.dev>
 pkgname=py3-qbittorrent-api
-pkgver=2024.5.62
+pkgver=2024.9.67
 pkgrel=0
 pkgdesc="Python client implementation for qBittorrent's Web API"
 url="https://github.com/rmartin16/qbittorrent-api"
-# loongarch64: blocked by py3-sphinx-autodoc-typehints
-arch="noarch !loongarch64"
+arch="noarch"
 license="MIT"
 depends="
 	py3-requests
@@ -37,11 +36,12 @@ build() {
 package() {
 	python3 -m installer -d "$pkgdir" \
 		.dist/*.whl
-	install -Dm644 docs/build/qbittorrent-api.1 -t "$pkgdir"/usr/share/man/man1
+	install -Dm644 docs/build/qbittorrent-api.1 \
+		-t "$pkgdir"/usr/share/man/man1
 
 	rm -rf "$pkgdir"/usr/lib/python3*/site-packages/tests
 }
 
 sha512sums="
-7c51e7aba75a15a9233633191833c6c78e680763adc8fca32726ef8cf1c717a9934bc9b779016766874cee034ebb3668b11f8aa95d3d45306f07ded17ca6f375  py3-qbittorrent-api-2024.5.62.tar.gz
+cc1fe101461df180e077a46cb98a2e939b80cf4858e810ddf36845d6006d493a0b9300cf06041187b59052062f5d2020cecf41fcec52db29091c5c89680822fb  py3-qbittorrent-api-2024.9.67.tar.gz
 "

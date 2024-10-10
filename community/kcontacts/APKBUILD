@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=kcontacts
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Address book API for KDE"
 arch="all !armhf" # armhf blocked by extra-cmake-modules
@@ -53,5 +53,5 @@ package() {
 }
 
 sha512sums="
-3f5711935abb8df6d9f896dd2c6cdf4061da921152c60ae411e0be8a037d2e9a7d0d985368bf5fb220642e5db9ea56285ff3d93cabcf578423ff4b8ace657bd4  kcontacts-6.3.0.tar.xz
+73f4b119d1a382d2d943d43bab3de8e95bfe9a9a550d0c78f3369b54fec8b254780ee0df0aa429e6ed5254d38e27e217c63f8c81c344e8aa6124827147a397dc  kcontacts-6.6.0.tar.xz
 "

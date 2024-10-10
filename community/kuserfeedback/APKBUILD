@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=kuserfeedback
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Framework for collecting user feedback for applications via telemetry and surveys"
 url="https://kde.org/products/frameworks/"
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-c645a38725e6d442118ab88d3a926f981abf847e8a02040aec76e9611aca544c3267b744c8af92af86ce1ccfa15ddf12d2e405ecf832e442c48c3a7fd9721846  kuserfeedback-6.3.0.tar.xz
+2522e5792798d6aca614977f42859ec2e5a32fdf8480116bf99f5039791e666965d5578e790a302d49a255461729a384f5278867a096b48f22d15730a2667a7f  kuserfeedback-6.6.0.tar.xz
 "

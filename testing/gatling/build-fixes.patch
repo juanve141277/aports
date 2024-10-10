@@ -1,12 +1,21 @@
-diff --git a/ssl.c b/ssl.c
-index 0d19539..ee5f300 100644
---- a/ssl.c
-+++ b/ssl.c
-@@ -11,6 +11,7 @@
- #include <ctype.h>
+--- gatling-0.16-origin/tryalloca.c
++++ gatling-0.16/tryalloca.c
+@@ -5,7 +5,7 @@
+ #include <malloc.h>
+ #endif
+ 
+-main() {
++int main() {
+   char* c=alloca(23);
+   return c!=NULL;
+ }
+--- gatling-0.16-origin/ssl.c
++++ gatling-0.16/ssl.c
+@@ -12,6 +12,7 @@
  #include <sys/time.h>
  #include <sys/stat.h>
-+#include <alloca.h>
  #include "dirfd.h"
++#include "havealloca.h"
  
  static int library_inited;
+ 

@@ -4,14 +4,19 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=kde-gtk-config
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="GTK2 and GTK3 Configurator for KDE"
 # armhf blocked by qt6-qtdeclarative
-arch="all !armhf"
+# s390x blocked by xsettingsd
+arch="all !armhf !s390x"
 url="https://invent.kde.org/plasma/kde-gtk-config"
 license="GPL-2.0 AND LGPL-2.1-only OR LGPL-3.0-only"
-depends="gsettings-desktop-schemas"
+depends="
+	gsettings-desktop-schemas
+	xdg-desktop-portal-gtk
+	xsettingsd
+	"
 makedepends="
 	extra-cmake-modules
 	gsettings-desktop-schemas-dev
@@ -36,7 +41,7 @@ case "$pkgver" in
 	*) _rel=stable;;
 esac
 _repo_url="https://invent.kde.org/plasma/kde-gtk-config.git"
-source="https://download.kde.org/stable/plasma/$pkgver/kde-gtk-config-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/kde-gtk-config-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -G Ninja \
@@ -55,5 +60,5 @@ package() {
 }
 
 sha512sums="
-3daaa1d0409a64b79c2a6155cafea115d1526abfb8d2690877e9d79a27de2913c836fbf6adfca4e8c1fd027c36ce9da92529558585b54473dfca0a6c4185746a  kde-gtk-config-6.1.2.tar.xz
+965f568e2c27177b17e2d98623a018291009da4d05d8f4699b2698e028ec5802c730c5a6c12eed134845b6c1edef2dc1df533e75fd17d2fe3d2ff04efaebe6bf  kde-gtk-config-6.2.0.tar.xz
 "

@@ -1,7 +1,7 @@
 # Contributor: Jakob Meier <comcloudway@ccw.icu>
 # Maintainer: Jakob Meier <comcloudway@ccw.icu>
 pkgname=g4music
-pkgver=3.7.1
+pkgver=3.9.2
 pkgrel=0
 pkgdesc="Fast fluent lightweight music player written in GTK4, with a beautiful and adaptive user interface"
 url="https://gitlab.gnome.org/neithern/g4music"
@@ -36,5 +36,5 @@ package() {
 }
 
 sha512sums="
-1e883ca8d18af944a98796522f6431da7ecb4b3f824b1dcba13f1d20bd81e2453ad06b9362e80062a2598ac4563fd140c72e62cc5d7f87a8d0cf6c97e0fdddbd  g4music-v3.7.1.tar.gz
+b6a8195508367493888beadb47a5ccc900b82d881cb3747e5802381a6a0cd536acf249cf019c4d4745ca3e7621b1932dee2ba954af3708a856dc75ea7b07d824  g4music-v3.9.2.tar.gz
 "

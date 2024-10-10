@@ -2,9 +2,9 @@
 # Contributor: Jakub Jirutka <jakub@jirutka.cz>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=lxc
-pkgver=6.0.0
+pkgver=6.0.2
 _pkgver=${pkgver/_rc/.rc}
-pkgrel=4
+pkgrel=8
 pkgdesc="Userspace interface for the Linux kernel containment features"
 url="https://linuxcontainers.org/lxc/"
 arch="all"
@@ -38,6 +38,7 @@ subpackages="
 	"
 source="https://linuxcontainers.org/downloads/lxc/lxc-$_pkgver.tar.gz
 	lxc-top-cgroupv2.patch
+	lxc-info-cgroups-v2.patch
 	lxc.initd
 	lxc.confd
 	"
@@ -83,11 +84,6 @@ package() {
 
 	# Remove useless config for SysVinit.
 	rm -r "$pkgdir"/etc/default
-
-	# they install this to libdir, but the other things are in /usr/lib
-	# so we can't change it
-	mkdir -p "$pkgdir"/lib
-	mv "$pkgdir"/usr/lib/security "$pkgdir"/lib
 }
 
 lvm() {
@@ -134,7 +130,7 @@ templates_oci() {
 pam() {
 	pkgdesc="PAM module for LXC"
 
-	amove lib/security
+	amove usr/lib/security
 }
 
 dev() {
@@ -175,8 +171,9 @@ _user_nic() {
 }
 
 sha512sums="
-acff2fc70cf2c65af37b70a21239482c3d845c408f7132558b54980e4400c23670c63178a3a3dfb239f047f529004df93cd829d728852a8c8647ce6babf7857f  lxc-6.0.0.tar.gz
-e7b7a443a71804f21e6225bed98310ccf2cad1a5bc2b9ad397e7d79fcfab6216e10ce02e249fbc0e6df2cfbe13e03320d9690db502027ae008a6f48218b81d17  lxc-top-cgroupv2.patch
+52841b5f48eeb4b2b63e0437e3abc38cec6a801778eb2fab264c78d7ee3be957bd45aa839c9fcd281396464fa0af84bb2fc8bf4bfadc9509fae3b4dc52b44da5  lxc-6.0.2.tar.gz
+d24a1226f37f575de5d85a850d74fa5a59623e1ec9fc8be30bacf1c874426213be3b6c4aa70a35d7df93fb2a95a573290768b92d0256c09d91fc629c8dc930e8  lxc-top-cgroupv2.patch
+43299891779b0c8737b811e16d356e211d797d003af85d97ab969b3d47212e6c33ff5fbd36579534be9e84a2caa3cca8fd39f11a37cc54ec3e2344423e348499  lxc-info-cgroups-v2.patch
 db71783366277a68a5c8116604cf845da4780fe4aebdb5820ae2c4fe028cfe52a9c94246db362476f2f195be6a9c2b835edbe521423f116fc66eb50023d6daab  lxc.initd
 91de43db5369a9e10102933514d674e9c875218a1ff2910dd882e5b9c308f9e430deacb13d1d7e0b2ed1ef682d0bb035aa6f8a6738f54fa2ca3a05acce04e467  lxc.confd
 "

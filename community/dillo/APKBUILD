@@ -1,8 +1,8 @@
 # Contributor: ScrumpyJack <scrumpyjack@st.ilet.to>
 # Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=dillo
-pkgver=3.1.1_git20240612
-_gitrev=5db6c990b93262ab78879bc7c8221a97eb8626cd
+pkgver=3.1.1_git20241001
+_gitrev=e7fee996f1b634aa5ef0a0a20f0be239c83602b8
 pkgrel=0
 pkgdesc="Fast and small graphical web browser"
 url="https://github.com/dillo-browser/dillo"
@@ -91,5 +91,5 @@ doc() {
 }
 
 sha512sums="
-eb687d96a0fa272e08603c7aa2d8f3fb73dec37456fcd259617dc066371ce6ea5566c852650d55e6c43f91366f4dc29acbf49cc74a112ef28124f782a39f3528  dillo-browser-5db6c990b93262ab78879bc7c8221a97eb8626cd.tar.gz
+050ea76faae20471ee882b9d14cbae9cb262a34123d554a660ac40a8e70231293960902c752b7b2b68fbf02b52c96c9526b7bdfbce535e9be0d4c0e9bcd8f315  dillo-browser-e7fee996f1b634aa5ef0a0a20f0be239c83602b8.tar.gz
 "

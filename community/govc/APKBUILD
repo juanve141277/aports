@@ -1,8 +1,8 @@
 # Contributor: Patrycja Rosa <alpine@ptrcnull.me>
 # Maintainer: Patrycja Rosa <alpine@ptrcnull.me>
 pkgname=govc
-pkgver=0.38.0
-pkgrel=1
+pkgver=0.44.0
+pkgrel=0
 pkgdesc="vSphere CLI built on top of govmomi"
 url="https://github.com/vmware/govmomi/blob/main/govc/README.md"
 arch="all"
@@ -27,5 +27,5 @@ package() {
 }
 
 sha512sums="
-3cbff476fb31ed53ff601cee70f0dfdc8e414abc5abd7789fb9324157c9b3204f6412965ea83932ca167a3d34e8d296d003a730528cfe753ce87b6426b8aa908  govc-0.38.0.tar.gz
+cb7573b67d61d41deab66faca3038610227ea53e4af6274b394e799a0844f4ad8dca3ad4f65abb6e06aa95594ed3af2d01367ceab77d486ab5510806f4503972  govc-0.44.0.tar.gz
 "

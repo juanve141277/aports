@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=print-manager
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 # armhf blocked by qt6-qtdeclarative
 arch="all !armhf"
@@ -33,7 +33,11 @@ makedepends="
 	"
 subpackages="$pkgname-lang"
 _repo_url="https://invent.kde.org/utilities/print-manager.git"
-source="https://download.kde.org/stable/plasma/$pkgver/print-manager-$pkgver.tar.xz"
+case "$pkgver" in
+	*.90*) _rel=unstable;;
+	*) _rel=stable;;
+esac
+source="https://download.kde.org/$_rel/plasma/$pkgver/print-manager-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -G Ninja \
@@ -52,5 +56,5 @@ package() {
 }
 
 sha512sums="
-dbfd0c7a11e410fc84617bb0c0cd5b648e737765021cf11692b841b1076b47391e39e133213d961783daa83ab87f13b5356c01d7493c9fa480d94fd6eeef4ea7  print-manager-6.1.2.tar.xz
+13b5029f1041a09eb6348a6ad4ae9cb8102794d759970d10f31b80141d2f1ee6e6b2a1dd52dd09ba3e9114630b7c8373d279747658a4fd2eaf583aa332f3d485  print-manager-6.2.0.tar.xz
 "

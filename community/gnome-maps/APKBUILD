@@ -1,13 +1,12 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
-# Maintainer: team/gnome <ablocorrea@hotmail.com>
+# Maintainer: team/gnome <pabloyoyoista@postmarketos.org>
 pkgname=gnome-maps
-pkgver=46.11
+pkgver=47.0
 pkgrel=0
 pkgdesc="simple map client"
 url="https://wiki.gnome.org/Apps/Maps"
 # armhf, s390x, riscv64: limited by gjs
-# loongarch64: blocked by gfbgraph
-arch="all !armhf !s390x !riscv64 !loongarch64"
+arch="all !armhf !s390x !riscv64"
 license="GPL-2.0-or-later"
 depends="
 	geoclue
@@ -56,5 +55,5 @@ package() {
 }
 
 sha512sums="
-c34f4535af6db93eca7ed7b7be0778bbfdae53aba1a32ec4882a84d82eeff6d82a365ef4ac18b3f55a829e044d680869827c5b897ddeb12b16a17d08f50f9ba1  gnome-maps-46.11.tar.xz
+e98081d6f3b077fa708d95e7a9e03a7e685e5d74671134620a1ebff2d1d5b421029b1d555c29976b81ff45a345d4c1e834202c6b6d61d71ee099e0dbcc929b9c  gnome-maps-47.0.tar.xz
 "

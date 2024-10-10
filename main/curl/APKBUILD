@@ -8,13 +8,13 @@
 # this aport from arch=all WILL be reverted.
 
 pkgname=curl
-pkgver=8.8.0
+pkgver=8.10.1
 pkgrel=0
 pkgdesc="URL retrival utility and library"
 url="https://curl.se/"
 arch="all"
 license="curl"
-depends="ca-certificates"
+depends="ca-certificates-bundle"
 depends_dev="
 	brotli-dev
 	c-ares-dev
@@ -35,6 +35,13 @@ options="net" # Required for running tests
 [ -n "$BOOTSTRAP" ] && options="$options !check" # remove python3 dependency
 
 # secfixes:
+#   8.10.0-r0:
+#     - CVE-2024-8096
+#   8.9.1-r0:
+#     - CVE-2024-7264
+#   8.9.0-r0:
+#     - CVE-2024-6197
+#     - CVE-2024-6874
 #   8.7.1-r0:
 #     - CVE-2024-2004
 #     - CVE-2024-2379
@@ -198,6 +205,7 @@ build() {
 		--with-libidn2 \
 		--with-nghttp2 \
 		--with-openssl \
+		--with-ca-bundle=/etc/ssl/cert.pem \
 		--with-zsh-functions-dir \
 		--with-fish-functions-dir \
 		--disable-ldap \
@@ -237,5 +245,5 @@ libcurl() {
 }
 
 sha512sums="
-9d2c0d3a0d8f6c31ba4fabe48f801910f886fde43dc198dc4213708d6967ed5e040a1bb7348aa1cb126577ee508a3ec36fe65256d027d861d6ffb70f6383967a  curl-8.8.0.tar.xz
+f1c7a12492dcfb8ba08be69b96a83ce9074592cbaa6b95c72b3c16fc58ad35e9f9deec7b72baca7d360d013b0b1c7ea38bd4edae464903ac67aa3c76238d8c6c  curl-8.10.1.tar.xz
 "

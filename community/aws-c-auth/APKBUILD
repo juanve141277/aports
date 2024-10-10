@@ -1,8 +1,8 @@
 # Contributor: Holger Jaekel <holger.jaekel@gmx.de>
 # Maintainer: fossdd <fossdd@pwned.life>
 pkgname=aws-c-auth
-pkgver=0.7.22
-pkgrel=1
+pkgver=0.7.31
+pkgrel=0
 pkgdesc="C99 library implementation of AWS client-side authentication: standard credentials providers and signing"
 url="https://github.com/awslabs/aws-c-auth"
 # s390x: aws-c-common
@@ -55,5 +55,5 @@ dev() {
 }
 
 sha512sums="
-c207e104f2fbb28277c41a37b7f95b279a4a6d76c76a23ee57f7f4e6215637b5ec873b3d012153080a59cf2641748894c0b9ddbf93e3dd9307d779c9c1f960d3  aws-c-auth-0.7.22.tar.gz
+1847b7790590cf079785c4fb98fbcde9988cbc68254d18904a8676802bf96168e7038799642d4b67b834c6c772b7a35c6e7f7d35b93438cb9c0ceac9130e31ad  aws-c-auth-0.7.31.tar.gz
 "

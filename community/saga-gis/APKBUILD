@@ -1,8 +1,8 @@
 # Contributor: Holger Jaekel <holger.jaekel@gmx.de>
 # Maintainer: Holger Jaekel <holger.jaekel@gmx.de>
 pkgname=saga-gis
-pkgver=9.4.0
-pkgrel=2
+pkgver=9.5.1
+pkgrel=0
 pkgdesc="System for Automated Geoscientific Analyses"
 url="https://saga-gis.sourceforge.io/en/index.html"
 arch="all"
@@ -27,7 +27,7 @@ _makedepends_optional="
 	swig
 	vigra-dev
 	"
-# opencv not on s390 and riscv64 and ppc64le
+# opencv not on s390, riscv64, loongarch64 and ppc64le
 # openmp not on armhf and s390x
 case "$CARCH" in
 	s390x)
@@ -35,7 +35,7 @@ case "$CARCH" in
 	armhf)
 		_makedepends_optional="$_makedepends_optional opencv-dev"
 		;;
-	riscv64|ppc64le)
+	riscv64|ppc64le|loongarch64)
 		_makedepends_optional="$_makedepends_optional openmp-dev"
 		;;
 	*)
@@ -90,5 +90,5 @@ py3() {
 }
 
 sha512sums="
-248e0848f63f3ec025d0b61cb2c0cfc505fd471a89a42b6e0dbcc1fb362d2392f50b0e8140ab840c66765ae4e0d2f2a945ab7a9eef548a8fd6a93aba506405f5  saga-9.4.0.tar.gz
+9c642f01d5eca18ffcb92f9af724babbd5c730db415085dfb42bbcb4649362fa9ee832c28889a4810a6007e880350e4cfef1ffbcf8667a55c52f3295e5a0f283  saga-9.5.1.tar.gz
 "

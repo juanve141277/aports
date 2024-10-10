@@ -1,7 +1,7 @@
 # Contributor: Holger Jaekel <holger.jaekel@gmx.de>
 # Maintainer: fossdd <fossdd@pwned.life>
 pkgname=aws-c-s3
-pkgver=0.5.10
+pkgver=0.6.6
 pkgrel=0
 pkgdesc="AWS C99 library implementation for communicating with the S3 service"
 url="https://github.com/awslabs/aws-c-s3"
@@ -44,7 +44,7 @@ build() {
 }
 
 check() {
-	ctest --test-dir build --output-on-failure -j${JOBS:-2}
+	ctest --test-dir build --output-on-failure
 }
 
 package() {
@@ -57,5 +57,5 @@ dev() {
 }
 
 sha512sums="
-005ecf914eba3d3a207cdead30c6e642cf1d02552c569b6f66ef46d3c0b999788f75b0c4c9a61c0dd53e01eef75c22cff19d4fed920bb6e59a20cc355b4f99e1  aws-c-s3-0.5.10.tar.gz
+20e364b50fdbf9cc0c9c515ccf15410c5771c545d585274db97e77f0459b05b3d7af82863a926d373d93590276020778345744db7e7ca575e686cd9bc627f8e2  aws-c-s3-0.6.6.tar.gz
 "

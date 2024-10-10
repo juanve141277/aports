@@ -1,7 +1,7 @@
 # Contributor: Celeste <cielesti@protonmail.com>
 # Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=jujutsu
-pkgver=0.19.0
+pkgver=0.22.0
 pkgrel=0
 pkgdesc="Git-compatible distributed version control system"
 url="https://github.com/martinvonz/jj"
@@ -12,7 +12,6 @@ license="Apache-2.0"
 makedepends="
 	cargo
 	cargo-auditable
-	libgit2-dev
 	libssh-dev
 	openssl-dev
 	zstd-dev
@@ -27,7 +26,6 @@ subpackages="
 source="https://github.com/martinvonz/jj/archive/v$pkgver/jujutsu-$pkgver.tar.gz"
 builddir="$srcdir/jj-$pkgver"
 
-export LIBGIT2_NO_VENDOR=1
 export LIBSSH2_SYS_USE_PKG_CONFIG=1
 export ZSTD_SYS_USE_PKG_CONFIG=1
 
@@ -74,5 +72,5 @@ package() {
 }
 
 sha512sums="
-f026f7c492e2ff7b520de2ab22073edeac25fa913d747ce65b904ec8cddc89d053b078d786b2d35c68473d2697bc01dcd79d297891a3f40e30429a5abfe7d7b3  jujutsu-0.19.0.tar.gz
+ff56d1c51b11bcf705556b1b136fc8c5e79befa43bd0148f1a6820d0e17f56d65e5799b3a8a05b6b439173eb0b3474418f78614b8087051c1b3b28849dd823a5  jujutsu-0.22.0.tar.gz
 "

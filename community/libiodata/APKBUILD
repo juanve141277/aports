@@ -2,7 +2,7 @@
 # Maintainer: Bart Ribbers <bribbers@disroot.org>
 pkgname=libiodata
 pkgver=0.19.11_git2
-pkgrel=1
+pkgrel=2
 pkgdesc="A library for reading and writing simple structured data"
 url="https://github.com/sailfishos/libiodata"
 arch="all"
@@ -16,10 +16,11 @@ makedepends="
 subpackages="$pkgname-dev"
 source="https://github.com/sailfishos/libiodata/archive/${pkgver/_/+}/libiodata-${pkgver/_/+}.tar.gz"
 builddir="$srcdir/$pkgname-${pkgver/_/-}"
+options="!check"
 
 build() {
 	qmake-qt5
-	make -j1 # Multi-threaded builds are broken
+	IODATA_VERSION="$pkgver" make -j1 # Multi-threaded builds are broken
 }
 
 package() {

@@ -2,9 +2,9 @@
 # Maintainer: team/kde <bribbers@disroot.org>
 
 # The group tag is just to easily find this APKBUILD by some scripts for automation
-# group=kde-mobile
+# group=kde-plasma
 pkgname=spacebar
-pkgver=24.05.0
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="Collection of stuff for running IM on Plasma Mobile"
 url="https://invent.kde.org/plasma-mobile/spacebar"
@@ -32,7 +32,7 @@ makedepends="
 	samurai
 	"
 _repo_url="https://invent.kde.org/plasma-mobile/spacebar.git"
-source="https://download.kde.org/stable/spacebar/spacebar-$pkgver.tar.xz"
+source="https://download.kde.org/stable/plasma/$pkgver/spacebar-$pkgver.tar.xz"
 subpackages="$pkgname-lang"
 options="!check" # No tests
 
@@ -49,5 +49,5 @@ package() {
 }
 
 sha512sums="
-8809bd7c5fe6b86040ce0c9ecdb2bb6eb97c99170c19ec71081ddaf58bc8ddf1971c5edccc15bbd6148ca38b82bb9341d146ce4762fe38217ab3a82da7079da8  spacebar-24.05.0.tar.xz
+912ce438f6b557b0ce82dcd2d12cb9f0ce9f2f3d33f83a56532c835027b0db9c84c9e22e3c7e09f75314927421184b5551d5cc6bb32fb5f98573bc9386670717  spacebar-6.2.0.tar.xz
 "

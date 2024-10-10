@@ -4,13 +4,13 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=qt6
 pkgname=qt6-qtwebview
-pkgver=6.6.3
+pkgver=6.7.2
 pkgrel=0
 pkgdesc="Provides a way to display web content in a QML application"
 url="https://qt.io/"
 # s390x blocked by qt6-qtdeclarative
-# ppc64le, riscv64, armhf and loongarch64 blocked by qt6-qtwebengine
-arch="all !s390x !ppc64le !riscv64 !armhf !loongarch64"
+# ppc64le, riscv64, and armhf blocked by qt6-qtwebengine
+arch="all !s390x !ppc64le !riscv64 !armhf"
 license="LGPL-2.1-only AND LGPL-3.0-only AND GPL-3.0-only AND Qt-GPL-exception-1.0"
 depends_dev="
 	qt6-qtbase-dev
@@ -57,5 +57,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-ea35725f666930fa7e5d83457ad7eb30c635cd2aa469111592850307b62888140077ed7e6c659ff1523c1d048fb1c90c506694133a5048d0daa189f9b01fb356  qtwebview-everywhere-src-6.6.3.tar.xz
+9cae6f415941049c975a86f99afbb62f3177285a15d182655b9fbab5b3d9ff19d7fb0b646c243db75f382fd971f5b89bf29659c150294e9c4e7ced2921b77c2d  qtwebview-everywhere-src-6.7.2.tar.xz
 "

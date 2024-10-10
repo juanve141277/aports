@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=breeze-grub
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="Breeze theme for GRUB"
 arch="noarch !s390x !armhf" # armhf blocked by extra-cmake-modules
@@ -22,7 +22,7 @@ case "$pkgver" in
 	*) _rel=stable;;
 esac
 _repo_url="https://invent.kde.org/plasma/breeze-grub.git"
-source="https://download.kde.org/stable/plasma/$pkgver/breeze-grub-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/breeze-grub-$pkgver.tar.xz"
 # No test suite available
 options="!check"
 
@@ -35,5 +35,5 @@ package() {
 	cp -r breeze "$pkgdir"/usr/share/grub/themes
 }
 sha512sums="
-5111789c4b73075214fed05140b0353161beed20b7b5da624cf157ce2bdc039b9c89fa7a64ee80acca0e42dabfff7503c6f667d1238db33be1cbcd4d9df5d283  breeze-grub-6.1.2.tar.xz
+9e008ee4727c750900ec6b6c4806511bd15459aac41603c2e35ff86a0b4b5db6e9febd82041c297a1b7123fdd7c1110d55983cfb6b651867d8c0e6dda9b7c3b3  breeze-grub-6.2.0.tar.xz
 "

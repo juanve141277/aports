@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=sonnet
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Spelling framework for Qt"
 # armhf blocked by extra-cmake-modules
@@ -39,7 +39,7 @@ build() {
 
 check() {
 	# sonnet-test_autodetect fails to detect a speller backend
-	xvfb-run ctest --test-dir build --output-on-failure -E "sonnet-test_autodetect"
+	xvfb-run -a ctest --test-dir build --output-on-failure -E "sonnet-test_autodetect"
 }
 
 package() {
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-6d80a047db12fe2ef8de17f40beb4174370faf7923de9380084f89a3ec800f622c54a66d3f95cd3ec13748fe083b37d4c6bbb825cd8ef1fd02ec0f5caf466a99  sonnet-6.3.0.tar.xz
+4139545217d656c856cb6346e1cb7c07892ba0e68f034563e979ae36e42f5ee7e52b168eaa8b8a557be8b21869bf44833bbbacc04960f422082e3f7dce244735  sonnet-6.6.0.tar.xz
 "

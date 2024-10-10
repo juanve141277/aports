@@ -1,7 +1,7 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
-# Maintainer: team/gnome <ablocorrea@hotmail.com>
+# Maintainer: team/gnome <pabloyoyoista@postmarketos.org>
 pkgname=gnome-keyring
-pkgver=46.1
+pkgver=46.2
 pkgrel=1
 pkgdesc="GNOME keyring"
 url="https://wiki.gnome.org//Projects/GnomeKeyring"
@@ -38,12 +38,12 @@ source="https://download.gnome.org/sources/gnome-keyring/${pkgver%.*}/gnome-keyr
 
 build() {
 	export LDFLAGS="$LDFLAGS -lintl"
+	autoreconf -vfi
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
 		--sysconfdir=/etc \
-		--with-pam-dir=/lib/security \
 		--with-libcap-ng=no
 	make
 }
@@ -58,6 +58,6 @@ package() {
 }
 
 sha512sums="
-82d9685a87b43c6aa1f377114af389675836df4b5c26d43d6843f1dfac6ae0eb771a4ac67f71e5a2f5b88cbdbb5300d63bfcfd8087ee60463a9579d242c6b884  gnome-keyring-46.1.tar.xz
+4229ca0606bdd1b84a3c737288df7f1fc1f8715734e3001964babd882201c3d818deabb3a7662dbf9b67316f03b234de84da3128fb991a500ef8305c2f962ba2  gnome-keyring-46.2.tar.xz
 53e04eade3579fe5d65d11d6cde6c5fdffc9f73a3a7f372b1f4dbc7437212e753123c12854d3a5a7a22f3beb1b00604eec0371615ceb0f7024cb38cf35e33065  0001-build-Use-p11_module_configs-as-default-pkcs11-confi.patch
 "

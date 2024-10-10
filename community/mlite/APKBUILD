@@ -1,7 +1,7 @@
 # Contributor: Bart Ribbers <bribbers@disroot.org>
 # Maintainer: Bart Ribbers <bribbers@disroot.org>
 pkgname=mlite
-pkgver=0.4.1
+pkgver=0.4.5
 pkgrel=0
 pkgdesc="Useful classes originating from MeeGo Touch"
 url="https://github.com/sailfishos/mlite"
@@ -12,12 +12,18 @@ makedepends="$depends_dev
 	qt5-qtbase-dev
 	qt5-qttools-dev
 	"
+checkdepends="xvfb-run"
 subpackages="$pkgname-dev"
 source="https://github.com/sailfishos/mlite/archive/$pkgver/mlite-$pkgver.tar.gz"
+options="!check" # Requires an impossible to replicate on CI environment
 
 build() {
 	qmake-qt5
 	make
+}
+
+check() {
+	xvfb-run make check
 }
 
 package() {
@@ -27,5 +33,5 @@ package() {
 	rm -r "$pkgdir/opt"
 }
 sha512sums="
-7263629e1bb0d44e3a86ecb9fb8b44d1482027638be0c060ffde470f9170d08b645e1411208377ecf9f5d7cc608599fafeb6df66c8cb235e059786c13ef51a9f  mlite-0.4.1.tar.gz
+c42b24cae0e29e3fff337827c0a47285a019e73d7339d44f627ce9f419394e35417cbfc8185f49fe05680c7762822ee56329422b67ea27fdd45f2d0e0f4aecfc  mlite-0.4.5.tar.gz
 "

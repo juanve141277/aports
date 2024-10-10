@@ -6,7 +6,11 @@ TARGET_ARCH="$1"
 SUDO_APK=abuild-apk
 
 # optional cross build packages
-: ${KERNEL_PKG=linux-firmware linux-lts}
+#: ${KERNEL_PKG=linux-firmware linux-lts}
+#: ${COMPILER_PKG=libffi brotli libev c-ares cunit nghttp2 libidn2 libpsl curl libssh2 libxml2 pax-utils llvm15 community/ghc llvm18 rust community/go}
+# FIXME: Maybe subdivide into ghc, rust, and go stuff
+: ${MKINITFS=libcap-ng sqlite ncurses util-linux libaio lvm2 popt xz json-c argon2 cryptsetup kmod lddtree mkinitfs}
+#: ${OPENSSH=libedit openssh}
 
 if [ -z "$TARGET_ARCH" ]; then
 	program=$(basename $0)
@@ -66,7 +70,7 @@ if [ ! -d "$CBUILDROOT" ]; then
 	mkdir -p "$CBUILDROOT/etc/apk/keys"
 	# /etc/apk/keys and ~/.abuild/ can contain files with the same names.
 	# if that is the case, cp will abort copying and fail. Then on the next
-	# run of the bootstrap script, 1) the keys are not in the sysroot and 
+	# run of the bootstrap script, 1) the keys are not in the sysroot and
 	# 2) the apk database is not initialized the sysroot
 	# Thus it's unusable at that point and needs to be deleted manually.
 	cp -a /etc/apk/keys/* "$CBUILDROOT/etc/apk/keys"
@@ -92,8 +96,13 @@ if ! CHOST=$TARGET_ARCH BOOTSTRAP=nolibc APKBUILD=$(apkbuildname musl) abuild up
 	CHOST=$TARGET_ARCH BOOTSTRAP=nolibc APKBUILD=$(apkbuildname musl) abuild -r
 fi
 
-# Full cross GCC
+# Build libucontext without docs and pkgconfig file as a dependency for gcc-gdc
+EXTRADEPENDS_BUILD="gcc-pass2-$TARGET_ARCH" \
 EXTRADEPENDS_TARGET="musl musl-dev" \
+CHOST=$TARGET_ARCH BOOTSTRAP=nobase APKBUILD=$(apkbuildname libucontext) abuild -r
+
+# Full cross GCC
+EXTRADEPENDS_TARGET="musl musl-dev libucontext-dev" \
 CTARGET=$TARGET_ARCH BOOTSTRAP=nobase APKBUILD=$(apkbuildname gcc) abuild -r
 
 # Cross build-base
@@ -121,13 +130,10 @@ for PKG in fortify-headers linux-headers musl pkgconf zlib \
 	   apk-tools file \
 	   libcap openrc alpine-conf alpine-baselayout alpine-keys alpine-base patch build-base \
 	   attr acl fakeroot tar \
-	   lzip abuild ncurses libedit openssh \
-	   libcap-ng util-linux libaio lvm2 popt xz \
-	   json-c argon2 cryptsetup kmod lddtree mkinitfs \
-	   libffi \
-	   brotli libev c-ares cunit nghttp2 libidn2 libpsl curl \
-	   libssh2 \
-	   libxml2 pax-utils llvm14 community/ghc llvm17 rust community/go \
+	   lzip abuild \
+	   $OPENSSH \
+	   $MKINITFS \
+	   $COMPILER_PKG \
 	   $KERNEL_PKG ; do
 
 	if [ "$NEEDS_LIBATOMIC" = "yes" ]; then

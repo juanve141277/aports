@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=ksystemstats
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="A plugin based system monitoring daemon"
 # armhf blocked by extra-cmake-modules
@@ -32,7 +32,7 @@ case "$pkgver" in
 esac
 subpackages="$pkgname-lang"
 _repo_url="https://invent.kde.org/plasma/ksystemstats.git"
-source="https://download.kde.org/stable/plasma/$pkgver/ksystemstats-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/ksystemstats-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -G Ninja \
@@ -54,5 +54,5 @@ package() {
 }
 
 sha512sums="
-c75e26dc185903d06ade07010d9463faf7c041178f3d47474ab266a34ae5f3e15baf6cc55a5dd08232e7193bc9277376955b60ec39b0b97b5486cedebdccbdc0  ksystemstats-6.1.2.tar.xz
+56f9a648a041d9ae96f5eab05c2e40f26a5b6de61d6e251300a02e15128e8e52db0bc0dac9feadb9616f8c024066d68f00aa30aa388a2c1f1520e9d6c0b343cd  ksystemstats-6.2.0.tar.xz
 "

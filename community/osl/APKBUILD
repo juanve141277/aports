@@ -1,16 +1,15 @@
 # Contributor: Damian Kurek <starfire24680@gmail.com>
 # Maintainer: Leon Marz <main@lmarz.org>
 pkgname=osl
-pkgver=1.12.14.0
-pkgrel=3
+pkgver=1.13.11.0
+pkgrel=0
 pkgdesc="Advanced shading language for production GI renderers"
-options="!check" # All tests fail
-url="https://opensource.imageworks.com/osl.html"
-# riscv64 and s390x blocked by openimageio
-# loongarch64: blocked by llvm15
-arch="all !riscv64 !s390x !loongarch64"
+url="https://github.com/AcademySoftwareFoundation/OpenShadingLanguage"
+# armhf armv7 x86: only supports 64-bit
+# s390x: blocked by openimageio
+arch="all !armhf !armv7 !s390x !x86"
 license="BSD-3-Clause"
-_llvmver=15
+_llvmver=18
 makedepends="cmake
 	bison
 	boost-dev
@@ -30,44 +29,38 @@ makedepends="cmake
 	samurai
 	zlib-dev
 	"
+checkdepends="
+	font-droid
+	py3-openimageio
+	"
 subpackages="
 	$pkgname-libs
 	$pkgname-dev
 	$pkgname-doc
-	$pkgname-python
+	py3-$pkgname:python
 	openimageio-plugin-osl:_osl
 	"
-source="$pkgname-$pkgver.tar.gz::https://github.com/imageworks/OpenShadingLanguage/archive/v$pkgver.tar.gz
-	armv7-neon.patch.noauto
+source="$pkgname-$pkgver.tar.gz::https://github.com/AcademySoftwareFoundation/OpenShadingLanguage/archive/v$pkgver.tar.gz
+	fix-install.patch
 	"
 builddir="$srcdir/OpenShadingLanguage-$pkgver"
 
-prepare() {
-	default_prepare
-
-	case "$CARCH" in
-	armv7)
-		patch -Np1 < "$srcdir"/armv7-neon.patch.noauto
-		;;
-	esac
-}
+# aarch64|loongarch64: incomplete required cpu features for target are not specified
+# riscv64: Hard-float 'd' ABI can't be used for a target that doesn't support the D instruction set extension (ignoring target-abi)
+case $CARCH in
+	aarch64|loongarch64|riscv64) options="$options !check" ;;
+esac
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
 
-	case "$CARCH" in
-	armv7)
-		export CXXFLAGS="$CXXFLAGS -DOIIO_NO_NEON"
-		;;
-	esac
-
 	cmake -B build -G Ninja -Wno-dev \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib \
 		-DCMAKE_BUILD_TYPE=Release \
-		-DCMAKE_CXX_STANDARD=14 \
+		-DCMAKE_CXX_STANDARD=17 \
 		-DCMAKE_SKIP_RPATH=ON \
 		-DLLVM_ROOT="/usr/lib/llvm$_llvmver" \
 		-DLLVM_BC_GENERATOR="/usr/bin/clang++-$_llvmver" \
@@ -75,14 +68,20 @@ build() {
 		-DLLVM_LINK_TOOL="/usr/lib/llvm$_llvmver/bin/llvm-link" \
 		-DLLVM_STATIC=OFF \
 		-DOSL_BUILD_TESTS="$(want_check && echo ON || echo OFF)" \
+		-DUSE_PARTIO=OFF \
 		$CMAKE_CROSSOPTS
 	cmake --build build
 }
 
 check() {
+	local exclude=
+	case $CARCH in
+		ppc64le) exclude="|render*|blackbody*" ;;
+	esac
 	cd build
-	# Broken tests
-	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+	OIIO_LIBRARY_PATH=$builddir/build/lib \
+	PYTHONPATH=$builddir/build/lib/python/site-packages \
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest -E "example-deformer$exclude"
 }
 
 package() {
@@ -91,7 +90,8 @@ package() {
 
 python() {
 	pkgdesc="Python3 bindings for OSL"
-	depends=""
+	depends="py3-openimageio"
+	provides="$pkgname-python=$pkgver-r$pkgrel"
 	amove usr/lib/python3*
 }
 
@@ -109,6 +109,6 @@ _osl() {
 }
 
 sha512sums="
-51641e58fb0bba042853e3976c104decc788f1b1d3ec2e33a3f5504b11b05950dc38766ffb066b0f76edc4e0a8829d6b7dd408d9288b74d69380395b1d991bd5  osl-1.12.14.0.tar.gz
-6083b35af111ae357cf73d364df3043bcd67430481961cc4ceed2d0055691b4dddc58bc945dd0d122ed0bf54b4577a9d1dad58da41af0472befec3a12606b11d  armv7-neon.patch.noauto
+1ab1f3fd7b0a4e40afd2775ccc74229ca257e9c32e9d4ddf054daa456c17a0e65842cde6f8ffa469bc0fb2dc71f60a993545d446e9615b5ca5e90f7537785571  osl-1.13.11.0.tar.gz
+6e640dc2b6814968306bc11aed89055dd87e1668544128c3665afbc6f5c2e0c3b7a30c24e85467ec1679da815dadb878a6825a9e01dd50af2570b3e548115bfb  fix-install.patch
 "

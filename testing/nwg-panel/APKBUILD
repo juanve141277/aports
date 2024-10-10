@@ -1,7 +1,7 @@
 # Contributor: Robin Candau <robincandau@protonmail.com>
 # Maintainer: Robin Candau <robincandau@protonmail.com>
 pkgname=nwg-panel
-pkgver=0.9.34
+pkgver=0.9.41
 pkgrel=0
 pkgdesc="GTK3-based panel for sway and Hyprland Wayland compositors"
 url="https://github.com/nwg-piotr/nwg-panel"
@@ -29,5 +29,5 @@ package() {
 }
 
 sha512sums="
-b34bdfda19b47e61abf57df44ac4ec71ea897e35a7e957ff42ffb761854db2b770216641936f6859bc801c3f2ee37f9e9f0a959bff2d42559b450c51ab39cdb6  nwg-panel-0.9.34.tar.gz
+813c1a78847e11040de6140f8f7a55ee8368fb168a06f3bf286098f64e8db572212dfa29c63a7e98abeaffab592c70094b120388e7494ff72665719b09177aab  nwg-panel-0.9.41.tar.gz
 "

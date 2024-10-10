@@ -5,17 +5,13 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=extra-cmake-modules
-pkgver=6.3.0
-pkgrel=0
+pkgver=6.6.0
+pkgrel=1
 pkgdesc="Extra CMake modules"
 url="https://invent.kde.org/frameworks/extra-cmake-modules"
 arch="noarch"
 license="BSD-3-Clause"
-depends="
-	cmake
-	qt5-qttools-dev
-	qt6-qttools-dev
-	"
+depends="cmake"
 makedepends="
 	py3-sphinx
 	samurai
@@ -48,5 +44,5 @@ package() {
 }
 
 sha512sums="
-53a44ca9087825cefd0cb1c5e7bfa77c3668dd6d42fb09e4ef9f533314a40ae47e0e2d4e9949deb755754901815bb3f49fdc75afde2f6d90e691a3d1652d8898  extra-cmake-modules-6.3.0.tar.xz
+2b1a8cf668323386adb33304ca0a78ca7926dbfb51cdc399872d5270e3a79befbb43d0718d0cc862201b6236c9c7005d551ce8704d3972c0ed9485fe0ac19317  extra-cmake-modules-6.6.0.tar.xz
 "

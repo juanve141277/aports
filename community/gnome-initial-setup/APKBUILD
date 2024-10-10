@@ -1,7 +1,7 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
-# Maintainer: team/gnome <ablocorrea@hotmail.com>
+# Maintainer: team/gnome <pabloyoyoista@postmarketos.org>
 pkgname=gnome-initial-setup
-pkgver=46.2
+pkgver=47.0
 pkgrel=0
 pkgdesc="A simple, easy,and safe way to prepare a new system"
 url="https://gitlab.gnome.org/GNOME/gnome-initial-setup"
@@ -53,5 +53,5 @@ package() {
 }
 
 sha512sums="
-4cc3cdce2aa72dc4bfe4d7319276f7b6463a4cf864b78dec01ab79a3b2513e8785c486e56a51fe2e0af6531d02119737e0f407b19e356fd6d0613caf6c6bd94b  gnome-initial-setup-46.2.tar.xz
+4a9f5cdd7d38b507fdcf3df0d7e5ff5570018f168cb08f389ef788c34b96532976b0578f5520151b2cc124e4f924657bbf2e0ea4a987b5fce2750b260aca03f4  gnome-initial-setup-47.0.tar.xz
 "

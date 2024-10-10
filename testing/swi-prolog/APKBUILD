@@ -1,6 +1,6 @@
 # Maintainer: Paul Bredbury <brebs@sent.com>
 pkgname=swi-prolog
-pkgver=9.2.5
+pkgver=9.2.7
 pkgrel=0
 pkgdesc="Versatile implementation of the Prolog programming language"
 url="https://www.swi-prolog.org"
@@ -87,5 +87,5 @@ pyc() {
 }
 
 sha512sums="
-dad30915d12ac359887eacc3069133f2ce8d689b5da27bce062344793289871fd1f6818c4f80d11dc4733200cb595b20ace2a5b1bae1026aba3daa4603f095c0  swipl-9.2.5.tar.gz
+fc58fa342905caaefc444145a72db4ec4996c0545965f76076a12dcb8e094b0e8ba6a9dec97851e5fc8ac81989f2b793d642bfe7869d7f452c7689202fca4b9a  swipl-9.2.7.tar.gz
 "

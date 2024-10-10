@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=bluez-qt
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 arch="all !armhf" # armhf blocked by qt6-qtdeclarative
 pkgdesc="Qt wrapper for Bluez 5 DBus API"
@@ -45,5 +45,5 @@ package() {
 }
 
 sha512sums="
-24216e483ec936067b1aecb1f69949a9ca0706bc1be6cca2656c3e7fe803475a89b8493ddfb713bec523e9937fb66bb4340140f328c2279e79d664ad37a89dbd  bluez-qt-6.3.0.tar.xz
+7f1234530744899954d048a2127ac970c3cb1176988b2d5aedb03675bcafd8bafa10dc15a58eb3c8c7307419c61a552c9abed4228a7d76ab144529270e63f42a  bluez-qt-6.6.0.tar.xz
 "

@@ -3,12 +3,12 @@
 
 # when changing _ver we *must* bump _rel
 _name=zfs
-_ver=2.2.4
-_rel=4
+_ver=2.2.6
+_rel=0
 # when changing _kver/_krel make sure _rel=0
 _flavor=${FLAVOR:-rpi}
 _kpkg=linux-$_flavor
-_kver=6.6.35
+_kver=6.6.50
 _krel=0
 
 _kpkgver="$_kver-r$_krel"
@@ -38,9 +38,7 @@ depends_dev="glib-dev e2fsprogs-dev util-linux-dev libtirpc-dev
 makedepends="$depends_dev linux-headers xz"
 install_if="zfs $_kpkg=$_kpkgver"
 subpackages="$pkgname-dev"
-source="https://github.com/openzfs/zfs/releases/download/zfs-$_ver/zfs-$_ver.tar.gz
-	aarch64-disable-neon.patch
-	"
+source="https://github.com/openzfs/zfs/releases/download/zfs-$_ver/zfs-$_ver.tar.gz"
 builddir="$srcdir/$_name-$_ver"
 options="!check"
 
@@ -113,6 +111,5 @@ dev() {
 }
 
 sha512sums="
-1d17e30573d594fb5c9ea77cde104616dca362fed7530296816d1b55173594f66170fcfb23ab57c27074f85b79d3eb557b4ee9a1c420e507b2434a7902d8dcc1  zfs-2.2.4.tar.gz
-18966558e213b7516d3359884ced72618956db401cac32306662fa6304d3e31a28b030adcc8678704a30e6bbdee28120b2c6125e8285afacbb11a1645b39695a  aarch64-disable-neon.patch
+c217a3397b67d7239bc30bc492d58fff96bb29c9cf73e390d1787a4fb787cb297557e594a926453fed11faaab80363d40853af271f8ee18ce9a317dfde4c6745  zfs-2.2.6.tar.gz
 "

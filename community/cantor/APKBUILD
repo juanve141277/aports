@@ -4,16 +4,17 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=cantor
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 # ppc64le, s390x, riscv64 and loongarch64 blocked by qt5-qtwebengine
 arch="all !armhf !s390x !riscv64 !ppc64le !loongarch64"
 url="https://edu.kde.org/cantor/"
-pkgdesc="KDE Frontend to Mathematical Software "
+pkgdesc="KDE Frontend to Mathematical Software"
 license="GPL-2.0-or-later"
 makedepends="
 	analitza-dev
+	discount-dev
 	extra-cmake-modules
 	karchive5-dev
 	kcompletion5-dev
@@ -61,5 +62,5 @@ package() {
 }
 
 sha512sums="
-de5631ce3723a4853d8cb1a6d3a9eb9ccdd50218d653b4afb9a5b8fdf19e46dc219b921c214f9b99be180e2c800e96382c7897bf9d6175043b6d464b8073137a  cantor-24.05.2.tar.xz
+8479b044118229445a8183b4c56428279a7616fe7f283c3fec5278b5c8bf97df456012acdbaefe6304a0e838a01377c8c75ea28def09b88eb3a6de3933ad9248  cantor-24.08.1.tar.xz
 "

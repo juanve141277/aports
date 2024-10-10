@@ -1,13 +1,15 @@
 # Contributor: Kevin Daudt <kdaudt@alpinelinux.org>
 # Maintainer: Kevin Daudt <kdaudt@alpinelinux.org>
 pkgname=nfpm
-pkgver=2.37.1
-pkgrel=3
+pkgver=2.40.0
+pkgrel=0
 pkgdesc="a simple apk, Deb and RPM packager without external dependencies"
 url="https://nfpm.goreleaser.com/"
 arch="all !riscv64"
 license="MIT"
+options="net" # net for go
 makedepends="go"
+subpackages="$pkgname-doc"
 source="$pkgname-$pkgver.tar.gz::https://github.com/goreleaser/nfpm/archive/v$pkgver.tar.gz"
 
 # secfixes:
@@ -28,9 +30,10 @@ check() {
 }
 
 package() {
-	install -Dm0755 nfpm "$pkgdir/usr/bin/nfpm"
+	install -Dm0755 nfpm "$pkgdir"/usr/bin/nfpm
+	install -Dm0644 LICENSE.md "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
 }
 
 sha512sums="
-e8003e1cd4370de1b6ec0e8ef2b936d76dd60c3ed91b62366b072beb6f5d8cb54e67d115d26dbdb091a9336192301935b0c1ad364ec72619f1180c5b19bd4f09  nfpm-2.37.1.tar.gz
+2689b6320d1aadc58d39ac0f5f13ee4cc86903cdc0c0506a40f30f557ad3e7a5eadd8082edc25d321921a18cddaeb496976f19ff4c268769dabccc6efa732a80  nfpm-2.40.0.tar.gz
 "

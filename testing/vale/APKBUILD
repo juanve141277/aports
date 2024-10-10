@@ -1,7 +1,8 @@
 # Contributor: Andrej Kolchin <KAAtheWise@protonmail.com>
-# Maintainer: Andrej Kolchin <KAAtheWise@protonmail.com>
+# Contributor: fossdd <fossdd@pwned.life>
+# Maintainer: fossdd <fossdd@pwned.life>
 pkgname=vale
-pkgver=3.6.0
+pkgver=3.7.1
 pkgrel=1
 pkgdesc="A markup-aware linter for prose built with speed and extensibility in mind"
 url="https://vale.sh/"
@@ -10,6 +11,7 @@ license="MIT"
 makedepends="go"
 subpackages="$pkgname-doc"
 source="$pkgname-$pkgver.tar.gz::https://github.com/errata-ai/vale/archive/v$pkgver.tar.gz"
+options="net"
 
 export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
 export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
@@ -21,15 +23,14 @@ build() {
 }
 
 check() {
-	go test ./internal/core ./internal/lint ./internal/check ./internal/nlp ./internal/glob ./cmd/vale
+	go test ./...
 }
 
 package() {
 	install -Dm755 bin/vale -t "$pkgdir"/usr/bin
-
 	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
 }
 
 sha512sums="
-deaaf76bc829b34ca343fc78890c650bcdfe894d46460e61c8cc7d6aba2bc935ebcc2993b1f91d33c53ec861831d79471d2a11481dd707746da2afb24fa2c16f  vale-3.6.0.tar.gz
+b9fb4842f58816225d5f82c902b0fc7fb8965094f8cb429aa9d016fc50fb4d807e5dbc72a88c96b80c0e7fd96f60908bf3a28a0a3b75c26b5dab3974fccd3193  vale-3.7.1.tar.gz
 "

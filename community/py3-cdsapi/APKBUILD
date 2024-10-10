@@ -2,13 +2,13 @@
 # Maintainer: Iztok Fister, Jr. <iztok@iztok-jr-fister.eu>
 pkgname=py3-cdsapi
 _pkgorig=cdsapi
-pkgver=0.7.0
+pkgver=0.7.3
 pkgrel=0
 pkgdesc="Python API to access the Copernicus Climate Data Store"
 url="https://github.com/ecmwf/cdsapi"
 arch="noarch"
 license="Apache-2.0"
-depends="py3-requests py3-tqdm py3-setuptools"
+depends="py3-cads-api-client py3-requests py3-tqdm py3-setuptools"
 makedepends="py3-gpep517 py3-wheel"
 checkdepends="py3-pytest-xdist"
 subpackages="$pkgname-pyc"
@@ -34,5 +34,5 @@ package() {
 }
 
 sha512sums="
-4975a31ff6498e443cbc859ac3f2dedda34f6926f5ef8d828863abcda97b6f7d0854779d1c022d48c200a24c3fedf2f5fe6d56762e83f7779d367a1f445106d3  py3-cdsapi-0.7.0.tar.gz
+8231291012e0ed2ad15ab7d2481197bc4fdb433ca03734cdf9abda023b69a2e511825b3584bb6db13674c633038f8e72801ba0e43aced1cd2e93b5cd6ed2a79e  py3-cdsapi-0.7.3.tar.gz
 "

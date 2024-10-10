@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=korganizer
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 # ppc64le, s390x, riscv64 and armv7 blocked by qt6-qtwebengine -> kmailtransport
@@ -66,6 +66,8 @@ subpackages="$pkgname-doc $pkgname-lang"
 _repo_url="https://invent.kde.org/pim/korganizer.git"
 source="https://download.kde.org/stable/release-service/$pkgver/src/korganizer-$pkgver.tar.xz"
 
+replaces="kdepim-addons<=24.05.2-r0"
+
 build() {
 	cmake -B build -G Ninja \
 		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -95,5 +97,5 @@ package() {
 }
 
 sha512sums="
-f3b3d6d96cf0769ff495634a78739f26cb9c7ae1a7e86d5132090f84848480a91e614322d97883badbab3804fc56511b298e429d09495cadd11b54be0b87c32b  korganizer-24.05.2.tar.xz
+484ea10161d698ed9bb5aacd91143d0cff859c65f30d814f453a18ee85d55de4f13e50cf6d633cb75ef1545a3e3e952f574538c7e018649a19e7203cb35392ce  korganizer-24.08.1.tar.xz
 "

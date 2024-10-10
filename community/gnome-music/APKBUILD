@@ -1,11 +1,11 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
-# Maintainer: team/gnome <ablocorrea@hotmail.com>
+# Maintainer: team/gnome <pabloyoyoista@postmarketos.org>
 pkgname=gnome-music
-pkgver=46.0
-pkgrel=1
+pkgver=47.0
+pkgrel=0
 pkgdesc="Music is the new GNOME music playing application"
 url="https://wiki.gnome.org/Apps/Music"
-# s390x blocked by exempi -> tracker-miners
+# s390x blocked by exempi -> localsearch
 arch="noarch !s390x"
 license="GPL-2.0-or-later"
 depends="
@@ -18,8 +18,8 @@ depends="
 	libsoup3
 	py3-cairo
 	py3-gobject3
-	tracker
-	tracker-miners
+	tinysparql
+	localsearch
 	"
 makedepends="
 	desktop-file-utils
@@ -35,7 +35,7 @@ makedepends="
 	meson
 	py3-cairo-dev
 	py3-gobject3-dev
-	tracker-dev
+	tinysparql-dev
 	"
 checkdepends="
 	appstream-glib
@@ -57,5 +57,5 @@ package() {
 }
 
 sha512sums="
-f0fc16029c9e7dc2f9824604ac81b5c3d6f4165878f8558e6a1372ae1a6188d9bfc100f658897a37db7f1250d6b3c50154aee75225d3bb333749fa3176751b14  gnome-music-46.0.tar.xz
+e87bcbe61ab514abc80a73841c86da745351933f479f10291651f9671d2698422a1eea5950eb5565a249a10a975452e10cb5bdd2985a774f268705ec05ee7a7b  gnome-music-47.0.tar.xz
 "

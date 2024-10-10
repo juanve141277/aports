@@ -4,10 +4,9 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=akonadiconsole
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
-# armhf blocked by extra-cmake-modules
-# s390x, ppc64le and riscv64 blocked by akonadi
+# s390x, ppc64le, armhf and riscv64 blocked by akonadi
 # ppc64le, armv7 and loongarch64 blocked by calendarsupport
 arch="all !armhf !s390x !ppc64le !riscv64 !armv7 !loongarch64"
 url="https://kontact.kde.org/"
@@ -63,5 +62,5 @@ package() {
 }
 
 sha512sums="
-1dd4ac9975fc9ce16414661d9fdf1d94c92a823ef5ba4ffabb3e12d53f90cb42b2295dc9bb831be1b3600822a112e980f689f201a387a839abecc510b5f4c813  akonadiconsole-24.05.2.tar.xz
+4eeb526f6c948819cc457b6281f4e6bc04ae69a794a11613c504465bfc71adc6d24f2e3f8b69ce5d319b499eccfd5519fad61b8914a7761935541a68e044f89f  akonadiconsole-24.08.1.tar.xz
 "

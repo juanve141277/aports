@@ -1,7 +1,7 @@
 # Maintainer: Simon Zeni <simon@bl4ckb0ne.ca>
 pkgname=py3-glad
-pkgver=2.0.6
-pkgrel=1
+pkgver=2.0.8
+pkgrel=0
 pkgdesc="Multi-Language Vulkan/GL/GLES/EGL/GLX/WGL Loader-Generator based on the official specs"
 url="https://github.com/Dav1dde/glad"
 arch="noarch"
@@ -31,5 +31,5 @@ package() {
 }
 
 sha512sums="
-ad7e0544fdd07ba7e091ed8a985deb27f05affb0a830b8132d7c03d6690b57139b25433303260e3affba7b11c0dad38358fcd4ff5b7b30e7ca193e8beed8db48  py3-glad-2.0.6.tar.gz
+ec964d0080c9714803f0464492b237039d2bede805d21aa9e487f3bf910447fd6440eeca59f3795dc4d5dd3b3df35101714fa21ea19eb29f6a021864a2310acd  py3-glad-2.0.8.tar.gz
 "

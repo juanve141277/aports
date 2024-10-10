@@ -3,7 +3,7 @@
 # Maintainer: Andy Postnikov <apostnikov@gmail.com>
 pkgname=php84-pecl-xdebug
 _extname=xdebug
-pkgver=3.4.0_alpha1
+pkgver=3.4.0_beta1
 _pkgver=${pkgver/_/}
 pkgrel=0
 pkgdesc="PHP 8.4 extension that provides functions for function traces and profiling - PECL"
@@ -14,8 +14,7 @@ _phpv=84
 _php=php$_phpv
 depends="$_php-common"
 makedepends="$_php-dev linux-headers"
-#source="php-pecl-$_extname-$pkgver.tgz::https://pecl.php.net/get/$_extname-$pkgver.tgz"
-source="https://xdebug.org/files/xdebug-$_pkgver.tgz"
+source="php-pecl-$_extname-$pkgver.tgz::https://pecl.php.net/get/$_extname-$_pkgver.tgz"
 builddir="$srcdir/$_extname-$_pkgver"
 provides="$_php-xdebug=$pkgver-r$pkgrel" # for backward compatibility
 replaces="$_php-xdebug" # for backward compatibility
@@ -50,5 +49,5 @@ package() {
 }
 
 sha512sums="
-b65253e2fc2daadb64ae266d3b0fa6cf496a52d95226b63a684e318693831e6d57770238b33cca9f4bc41704d7f02512b1d9eb97237f1fcb1b5594f2ae2f0986  xdebug-3.4.0alpha1.tgz
+cc3ede9f8804c767f3e3feddccfa776805c4c28a542419c1b990aeaf2ef618712803cd775f90061cb75744e375d02500387fab03e003a80424cd4645633400d1  php-pecl-xdebug-3.4.0_beta1.tgz
 "

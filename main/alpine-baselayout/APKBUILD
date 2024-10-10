@@ -1,7 +1,7 @@
 # Contributor: Sören Tempel <soeren+alpine@soeren-tempel.net>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=alpine-baselayout
-pkgver=3.6.5
+pkgver=3.6.8
 pkgrel=0
 pkgdesc="Alpine base dir structure and init scripts"
 url="https://git.alpinelinux.org/cgit/aports/tree/main/alpine-baselayout"
@@ -115,6 +115,7 @@ package() {
 		usr/bin \
 		usr/lib \
 		usr/lib/modules-load.d \
+		usr/lib/sysctl.d \
 		usr/local \
 		usr/local/bin \
 		usr/local/lib \
@@ -129,15 +130,14 @@ package() {
 		var/lib \
 		var/lib/misc \
 		var/local \
-		var/lock \
-		var/lock/subsys \
 		var/log \
 		var/opt \
 		var/spool \
 		var/spool/cron \
 		var/mail
 
-	ln -s /run var/run
+	ln -s ../run var/run
+	ln -s ../run/lock var/lock
 	install -d -m 0555 var/empty
 	install -d -m 0700 "$pkgdir"/root
 	install -d -m 1777 "$pkgdir"/tmp "$pkgdir"/var/tmp
@@ -183,7 +183,7 @@ package() {
 	cat > "$pkgdir"/etc/sysctl.conf <<-EOF
 		# content of this file will override /etc/sysctl.d/*
 	EOF
-	cat > "$pkgdir"/lib/sysctl.d/00-alpine.conf <<-EOF
+	cat > "$pkgdir"/usr/lib/sysctl.d/00-alpine.conf <<-EOF
 		# Prevents SYN DOS attacks. Applies to ipv6 as well, despite name.
 		net.ipv4.tcp_syncookies = 1
 
@@ -258,9 +258,9 @@ package() {
 		"$pkgdir"/etc/
 
 	# symlinks
-	ln -s /etc/crontabs "$pkgdir"/var/spool/cron/crontabs
-	ln -s /proc/mounts "$pkgdir"/etc/mtab
-	ln -s /var/mail "$pkgdir"/var/spool/mail
+	ln -s ../../../etc/crontabs "$pkgdir"/var/spool/cron/crontabs
+	ln -s ../proc/mounts "$pkgdir"/etc/mtab
+	ln -s ../mail "$pkgdir"/var/spool/mail
 }
 
 sha512sums="

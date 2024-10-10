@@ -1,9 +1,9 @@
 # Contributor: Bart Ribbers <bribbers@disroot.org>
 # Maintainer: Bart Ribbers <bribbers@disroot.org>
 pkgname=android-translation-layer
-pkgver=0_git20240527
+pkgver=0_git20241005
 pkgrel=0
-_commit="5fb7cb283f480aa084c55974d06f787bc8133252"
+_commit="21a75d7ff0cfbe8627b2413d1a7481f86409df3f"
 pkgdesc="A translation layer for running Android apps on a Linux system"
 url="https://gitlab.com/android_translation_layer/android_translation_layer"
 arch="x86_64 aarch64 armv7"
@@ -25,6 +25,7 @@ makedepends="
 	openxr-dev
 	skia-sharp-dev
 	vulkan-loader-dev
+	webkit2gtk-6.0-dev
 	"
 subpackages="$pkgname-dbg"
 source="https://gitlab.com/mis012/android_translation_layer/-/archive/$_commit/android_translation_layer-$_commit.tar.gz"
@@ -45,5 +46,5 @@ package() {
 }
 
 sha512sums="
-7e0ec0f65b2b7f0a38af38f85d1de474b593b61f7f0e27b02ffd8dc91229205c96496e9a53ae6cb7ac4f4e34ce5698157a84783d63135145959c40764a4fb547  android_translation_layer-5fb7cb283f480aa084c55974d06f787bc8133252.tar.gz
+709f3e018a259022f789a9b7167dfd156cceb929df3b239feb0e0448c3ebf9b3a0f28b79603446b099afcb054e95ecc97435a91f7b4781b0f3fae2be3de775ec  android_translation_layer-21a75d7ff0cfbe8627b2413d1a7481f86409df3f.tar.gz
 "

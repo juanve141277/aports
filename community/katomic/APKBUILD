@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=katomic
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-7d859249d74d99a6f786fe7160678a6a7069135cb2a750189945dc13f02b12a1589dfe046bb938131fcc77bf298381187d72b3ba9aa990790304a3e22d0e2c33  katomic-24.05.2.tar.xz
+c8d61a24e45b280b6a7cdc70089dd23a57b5c177a798cc7ee0359fee893bbd66821f4c290a9d01e208ae48a96928329c84fd2b6feb64338afdabed791560b3ab  katomic-24.08.1.tar.xz
 "

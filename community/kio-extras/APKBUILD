@@ -4,8 +4,8 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kio-extras
-pkgver=24.05.2
-pkgrel=0
+pkgver=24.08.1
+pkgrel=1
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
 url="https://www.kde.org/applications/internet/"
@@ -31,6 +31,7 @@ makedepends="
 	kio-dev
 	kpty-dev
 	kstatusnotifieritem-dev
+	libimobiledevice-dev
 	libkexiv2-dev
 	libmtp-dev
 	libssh-dev
@@ -72,5 +73,5 @@ package() {
 }
 
 sha512sums="
-8c4ca9443a64d27908db98983b63bdec2a8d5a5426bee92989bb392a58ff0bc8d336409bd13fb719b6bbbb2242b47bc0d15d139e38e397631d085d35546337fb  kio-extras-24.05.2.tar.xz
+c56cbbb922ee1a647a4bcc0093cda854464ef8267831a23791ac818bb441d74cd0928492592e57bbfc2654c970892844ddbc24746a8153601033bd0b5ebad5f3  kio-extras-24.08.1.tar.xz
 "

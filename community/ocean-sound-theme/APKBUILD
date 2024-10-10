@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=ocean-sound-theme
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="Ocean Sound Theme for Plasma"
 # armhf blocked by extra-cmake-modules
@@ -17,7 +17,11 @@ makedepends="
 	samurai
 	"
 _repo_url="https://invent.kde.org/plasma/ocean-sound-theme.git"
-source="https://download.kde.org/stable/plasma/$pkgver/ocean-sound-theme-$pkgver.tar.xz"
+case "$pkgver" in
+	*.90*) _rel=unstable;;
+	*) _rel=stable;;
+esac
+source="https://download.kde.org/$_rel/plasma/$pkgver/ocean-sound-theme-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -G Ninja \
@@ -36,5 +40,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-035605a78c2f07651b693e6e7b7e923c5b4460652d87b3fd4120f25ea37e7c7bbfb5b956a96fbc789ce7f8cd3ee36241c35d123b92e99e1fd786228f10458362  ocean-sound-theme-6.1.2.tar.xz
+1d80445b20c50c83d868af2135aa6f1f663143ebd14ab6c982b5d694bdd456c7ed03faa1d537c257d156ba6ee8d8698464ffe4207202115e5f7f3ba6be5b75ed  ocean-sound-theme-6.2.0.tar.xz
 "

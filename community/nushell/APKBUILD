@@ -1,7 +1,7 @@
 # Contributor: nibon7 <nibon7@163.com>
 # Maintainer: nibon7 <nibon7@163.com>
 pkgname=nushell
-pkgver=0.95.0
+pkgver=0.98.0
 pkgrel=0
 pkgdesc="A new type of shell"
 url="https://www.nushell.sh"
@@ -23,7 +23,6 @@ subpackages="$pkgname-doc $pkgname-plugins:_plugins"
 install="$pkgname.post-install $pkgname.post-upgrade $pkgname.pre-deinstall"
 source="$pkgname-$pkgver.tar.gz::https://github.com/nushell/nushell/archive/$pkgver.tar.gz
 	system-deps.patch
-	cargo-update.patch
 	"
 
 export LIBSSH2_SYS_USE_PKG_CONFIG=1  # use system libssh2
@@ -89,7 +88,6 @@ _plugins() {
 }
 
 sha512sums="
-cb13a647858a4ccd9dac3b93f509c9f6f8138e7b6f46a3b2abe5df656a931215a5d42bf39904693e9b31cf502e15a86ca59df9e4af0ca5391773fda6385c7c46  nushell-0.95.0.tar.gz
-3ebe0d34ef0c88c2cc9486827711feea5ce102d8e02bcbc009e62e05c0c4ba51674d6e18711e337fb36cef707c8a65df9a5e0cf8f7bef780070b328e14f7cac6  system-deps.patch
-35b1c3f2ef2d3a4feaf7e2a4f0984fdfd5543ceecfbfddcc945c3e5dd8f59f4b2be333ec5d0a3c236368d4ccd02597dfbc40e088024483590bd4c97513fef009  cargo-update.patch
+26986ae1e6b69d92b2f23a26ff9dfc63d40c86ddd0b0d2624e1b9a90b14560d0655e668359729ef4813e0af3337e4914770105e512598233595f3d7b6690197b  nushell-0.98.0.tar.gz
+082cbb777f9ea3d49bd768fdf0eba947dd9af53aa60765b76b757b9a652495fa6a0006826e824da17b8e183ffcc32b2b495efc294559fdc56b5d24e628395a29  system-deps.patch
 "

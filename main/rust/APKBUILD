@@ -7,10 +7,10 @@
 # Contributor: omni <omni+alpine@hack.org>
 # Maintainer: team/rust <alpine@ptrcnull.me>
 pkgname=rust
-pkgver=1.79.0
+pkgver=1.81.0
 _llvmver=18
-_bootver=1.78.0
-pkgrel=1
+_bootver=1.80.0
+pkgrel=0
 pkgdesc="Rust Programming Language toolchain"
 url="https://www.rust-lang.org/"
 arch="all"
@@ -70,15 +70,17 @@ arm*|riscv64)
 	;;
 esac
 
-subpackages="
+# Only cargo is needed for bootstrapping.
+subpackages="cargo"
+[ -z "$BOOTSTRAP" ] && subpackages="
 	$pkgname-dbg
+	$subpackages
 	$pkgname-doc
 	$pkgname-clippy
 	$pkgname-gdb::noarch
 	$pkgname-lldb::noarch
 	$pkgname-src::noarch
 	$pkgname-wasm
-	cargo
 	cargo-bash-completions:_cargo_bashcomp:noarch
 	cargo-zsh-completion:_cargo_zshcomp:noarch
 	cargo-doc:_cargo_doc:noarch
@@ -95,15 +97,7 @@ source="https://static.rust-lang.org/dist/rustc-$pkgver-src.tar.xz
 	need-rpath.patch
 	need-ssp_nonshared.patch
 	no-export-ld-library-path.patch
-	revert-rustc_codegen_ssa-use-try_canonicalize-in-rpath.patch
 	system-wasm-ld.patch
-
-	0001-Promote-loongarch64-unknown-linux-musl-to-Tier-2-wit.patch
-	0002-vendor-libc-0.2.150-Add-support-for-loongarch64-linu.patch
-	0003-vendor-libc-0.2.151-Add-support-for-loongarch64-linu.patch
-	0004-vendor-libc-0.2.153-Add-support-for-loongarch64-linu.patch
-	0005-vendor-openssl-src-Add-support-for-loongarch64-linux.patch
-
 	check-rustc
 	"
 builddir="$srcdir/rustc-$pkgver-src"
@@ -178,17 +172,46 @@ _unpack_build_dist() {
 		--exclude=manifest.in --no-same-owner
 }
 
-prepare() {
-	default_prepare
-	_clear_vendor_checksums libc-0.2.150
-	_clear_vendor_checksums libc-0.2.151
-	_clear_vendor_checksums libc-0.2.153
-	_clear_vendor_checksums openssl-src-111.28.1+1.1.1w
+_bootstrap_install() {
+	local destprefix="$1"
+
+	cd "$builddir"/build/$_build
+
+	install -Dvm755 stage1-rustc/$_target/release/rustc-main \
+		"$destprefix"/bin/rustc
+	install -Dvm755 stage2-tools-bin/cargo \
+		-t "$destprefix"/bin/
+
+	cd "$builddir"/build/$_build/stage2/lib/rustlib/$_target/lib
+
+	install -Dvm644 librustc_driver-*.so libstd-*.so \
+		-t "$destprefix"/lib/
+
+	install -Dvm644 ./*.rlib -t "$destprefix"/lib/rustlib/$_target/lib/
+	cp -Rv self-contained "$destprefix"/lib/rustlib/$_target/lib/
 }
 
 build() {
 	if [ "$_build" != "$_target" ]; then
 		export PKG_CONFIG_ALLOW_CROSS=1
+
+		# Do not carry over toolchain (flags) from $CBUILD.
+		unset RUSTFLAGS CC CXX
+	fi
+	if [ "$pkgver" = "$_bootver" ]; then
+		# Skip stage0 when `rust-bootstrap` is of the
+		# same version as the Rust we are building.
+		local local_rebuild=--set="build.local-rebuild=true"
+	fi
+	if [ -z "$BOOTSTRAP" ]; then
+		# Skip LTO to allow for faster bootstrapping.
+		case "$CARCH" in
+		riscv64|s390x)
+			;;
+		*)
+			local lto=--set="rust.lto=thin"
+			;;
+		esac
 	fi
 
 	# absolutely do not set these here, rust "knows" what it's doing
@@ -201,15 +224,7 @@ build() {
 	export CXXFLAGS="$CXXFLAGS -O2"
 
 	case "$CARCH" in
-	riscv64)
-		;;
-	*)
-		local lto=--set="rust.lto=thin"
-		;;
-	esac
-
-	case "$CARCH" in
-	aarch64|ppc64le|x86_64)
+	aarch64|ppc64le|x86_64|loongarch64)
 		# this doesn't build on s390x, but since it's only useful with rust-analyzer,
 		# and we enable it on these arches only, just do that
 		local rust_analyzer="rust-analyzer-proc-macro-srv,"
@@ -232,7 +247,9 @@ build() {
 			'
 	fi
 
-	./configure \
+	# ./configure will not run when config.toml exists,
+	# so assume we are restarting the build with ./x.py
+	[ -f "config.toml" ] || ./configure \
 		--build="$_build" \
 		--host="$_target" \
 		--target="$targets" \
@@ -258,8 +275,10 @@ build() {
 		--set="rust.deny-warnings=false" \
 		--set="rust.parallel-compiler=false" \
 		--set="rust.remap-debuginfo=true" \
+		--set="rust.lld=false" \
 		--set="rust.description=Alpine Linux $pkgver-r$pkgrel" \
 		$lto \
+		$local_rebuild \
 		--set="target.$_target.llvm-config=/usr/lib/llvm$_llvmver/bin/llvm-config" \
 		--set="target.$_target.musl-root=/usr" \
 		--set="target.$_target.crt-static=false" \
@@ -275,7 +294,13 @@ build() {
 		--set="target.$_build.linker=cc" \
 		$extra_conf_opts
 
-	python3 ./x.py dist --jobs ${JOBS:-2}
+	if [ -z "$BOOTSTRAP" ]; then
+		python3 ./x.py dist --jobs ${JOBS:-2}
+	else
+		python3 ./x.py build --jobs ${JOBS:-2} \
+			--host $_target --target $targets \
+			--stage=2 --incremental src/tools/cargo
+	fi
 }
 
 check() {
@@ -287,9 +312,13 @@ check() {
 
 	mkdir -p "$builddir/test-rustc"
 
-	_unpack_build_dist rustc "$builddir/test-rustc" &
-	_unpack_build_dist rust-std "$builddir/test-rustc" &
-	wait
+	if [ -z "$BOOTSTRAP" ]; then
+		_unpack_build_dist rustc "$builddir/test-rustc" &
+		_unpack_build_dist rust-std "$builddir/test-rustc" &
+		wait
+	else
+		_bootstrap_install "$builddir/test-rustc"
+	fi
 
 	export LD_LIBRARY_PATH="$builddir/test-rustc/lib/rustlib/$CTARGET/lib"
 
@@ -315,6 +344,17 @@ package() {
 
 	mkdir -p "$pkgdir/usr"
 
+	if [ -n "$BOOTSTRAP" ]; then
+		_bootstrap_install "$pkgdir/usr"
+
+	 	if subpackage_types_has wasm; then
+	 		cp -Rv build/$_build/stage2/lib/rustlib/wasm32-* \
+	 			"$pkgdir"/usr/lib/rustlib/
+	 	fi
+
+		return 0
+	fi
+
 	cd "$pkgdir"
 
 	_unpack_build_dist rustc "$pkgdir/usr" &
@@ -330,6 +370,13 @@ package() {
 		_unpack_build_dist rust-std-wasm32-wasi "$pkgdir/usr" &
 	fi
 	wait
+
+	# Prevent rustc-dev from providing the same *.so files,
+	# which causes it to conflict with the main rust package.
+	local libpath; for libpath in usr/lib/*.so; do
+		rm -v "$_rlibdir/${libpath##*/}"
+		ln -sv "/$libpath" $_rlibdir/
+	done
 
 	# We don't want to include stuff like rust-llvm-* tools, as we will use the
 	# system tools.
@@ -377,7 +424,6 @@ package() {
 
 _rustc_dev() {
 	pkgdesc="$pkgdesc (compiler libraries)"
-	depends="$pkgname=$pkgver-r$pkgrel"
 
 	amove $_rlibdir/lib*.rmeta \
 		$_rlibdir/lib*.so
@@ -484,7 +530,7 @@ _mv() {
 }
 
 sha512sums="
-99d7f276292e5c270648473ff73e9888413a3325ef3a4d7a45f8ce77a42ac87996905f1d875888ce084b621f642017bc9e31a00da1439108dbe19b85d0eab085  rustc-1.79.0-src.tar.xz
+b8a837ced521d2ca2c7f228a0640da591384519e4dbc1ae768524d50616da6abbd2f7bdae3777caebc0447dac91bf76481282ce5a2264d7f30e173caa6321a51  rustc-1.81.0-src.tar.xz
 9de9d7ad05584e3cafddedcac409a4605a1d67e82260220deb3efd965603ee3148062b081c0cd736e50d82daad3a723fb6a7493fdf4dddfe36288645425a7946  alpine-move-py-scripts-to-share.patch
 a2675849426b2aecdcbf702fd3d8ba6fffaa69736105c5afa6109a55c25c9e795f7a99f4fff250e24dbf8783cea57c1655a41b5af1848a7221956245877866c5  alpine-target.patch
 0d9e5ee4ebf647d3c44dc59b8991d330f2eb0cfa788768c5c9c5f5b57327c3a46b26e93641753a32335d0e3e76a0ab95bb6ad8279913b0c76c752624b139c5c1  do-not-install-libunwind-source.patch
@@ -494,12 +540,6 @@ a32f3a9bcab771cce6be2ad936cd4edad3bb638f38da02e79c29cfed967eb0edcdf47ae892bbdd29
 f3051a7d67cf7937867d50a3169d391718d1d8a33f69066f08020df45e131076a811e9b9429e448460ff129bb2ebbf429b3cb5a4d05e188dace18f576a33562c  need-rpath.patch
 c5a94cc3518f3dbefb2011d1c4267530062843262133332cff96db2e779d7f9b57bdab336c50b927b1c84855db4fa1ab8eb62098286746c8dcf50a779ce0202b  need-ssp_nonshared.patch
 0688d21b59aa47867cf2a307bf997a996f14435a2931cdbbddcfe52c899f00d2676cdc67aeff2c4fbbc220fdb21d8405ec206e96aece93904a6541ba7438f649  no-export-ld-library-path.patch
-74c0d14a68c2d7355f15ec3704d387556ad337e4991831e94951906d17aeb60387d20586a63cf6cdc62b46c60e1874340a250196ec2b3e75c268af1c41fae7e9  revert-rustc_codegen_ssa-use-try_canonicalize-in-rpath.patch
 5216e083a1709b3ecbbdeaaaf0e112ec88e7534952fdadf834ce864b55768e15d7d181c14127d4ef39f66ca2a94dd40eddb2c4ab297081d75e5f3a09dcbcfa56  system-wasm-ld.patch
-2473d80908b936cefdd99cb3c7e56ec6c714af0ae6d606f5459bfbe2d3713ac9e11ea642a8481b224d6c89074386802eb005a8a9d666d6a597a0cbcd35a19af9  0001-Promote-loongarch64-unknown-linux-musl-to-Tier-2-wit.patch
-039a25e1ed0eae1226a021ce51b76b2ab287d2d807c912e835cef758b5ff6e97e37f8ce29ea3297c8258fd587c08ecc33665371335e3bd227549b901e2f4b8af  0002-vendor-libc-0.2.150-Add-support-for-loongarch64-linu.patch
-ca8880cdf0c5a5e55d5b0ad6441d90d42e4a143bc8183cf1eefa8f0300e461f57ddc8bfb58547f3693c8e746f75ac6f5a89a85679e5cb43f71a27d69df520da7  0003-vendor-libc-0.2.151-Add-support-for-loongarch64-linu.patch
-1f0489040fd834bf146b97ae9843760b5342d329d11c1e45cb14871baae0c27d0375447f689668d3dd5f4415f3431a7d41ac7202f4643670285134006353a8cd  0004-vendor-libc-0.2.153-Add-support-for-loongarch64-linu.patch
-9ef13df73b3970c8720d34ae5fa7806719de4d74fff308b91aed338aee34d51fd0b7c6a9d549d62b38ab59e47cfc82507f495c27378d82668c294b74c41a8138  0005-vendor-openssl-src-Add-support-for-loongarch64-linux.patch
 c31fdfe8a9b3411576c75da46645cf0465b9053000a2ab49cf9b2f2733f679d6d33acbf236d67a20e14935d094a685453b7f1840180249f39d610fd0902c3125  check-rustc
 "

@@ -3,8 +3,9 @@
 pkgname=raspberrypi-bootloader
 # To match Alpine kernel schedule, use master branch commit id rather than older stable tagged releases
 # Keep by-the-date release numbering for consistency
-_commit=84dae77145a7ea589cbb1faa0f15c82973c8cb69
-pkgver=1.20240524
+# To avoid unnecessary pkg bumps & update just pick commit of latest *.dat, *.elf, bootcode.bin files changes
+_commit=16ea77ce3c3671a2994463bf3cea72cf444ee7e1
+pkgver=1.20240913
 pkgrel=0
 pkgdesc="Bootloader files for the Raspberry Pi"
 url="https://github.com/raspberrypi/rpi-firmware"
@@ -65,6 +66,6 @@ cutdown() {
 }
 
 sha512sums="
-fbe993c2a8d64e0dee3deabd32817ba10e54bc4436bd8c285ee13a29552f11f770a96dfaa8a2ca6639cc1166f9d18a1f89c78ee3bed3eb10c30360f3069458ad  raspberrypi-bootloader-1.20240524.tar.gz
+a1c8706bb79c27c4c220d2d98c93e8bde9d9c558184c624699bdf6d71ace9bda6b0e02c3afc4e64fdf794eee89820b16f8021e0f75308eef2195f2a4fe35f616  raspberrypi-bootloader-1.20240913.tar.gz
 35af8c7bdd3ab6f2bbc0290d8cb2adbe333639e9e3d9d03f3d0b981e6814a0ab56fb508e0e34e44ae3a325909cab3a76819fb6844d7eafe394996f7a0db83c0e  update-raspberrypi-bootloader
 "

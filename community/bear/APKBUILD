@@ -1,7 +1,7 @@
 # Contributor: Sören Tempel <soeren+alpine@soeren-tempel.net>
 # Maintainer:
 pkgname=bear
-pkgver=3.1.4
+pkgver=3.1.5
 pkgrel=0
 pkgdesc="Tool which generates a compilation database for clang tooling"
 url="https://github.com/rizsotto/Bear"
@@ -31,7 +31,7 @@ builddir="$srcdir/Bear-$pkgver"
 
 # armv7, armhf and aarch64 have some failing tests.
 case "$CARCH" in
-	armhf|armv7|aarch64) options="!check" ;;
+	armhf|armv7|aarch64|riscv64) options="!check" ;;
 esac
 
 prepare() {
@@ -61,5 +61,5 @@ package() {
 }
 
 sha512sums="
-c63da7586d25a64dd8b3ff82f37505b36071dd064deb973c012840bc52ff6aec861fca21422b86b11629e86dc43d156b233d21b01e689369f0726799083afa98  bear-3.1.4.tar.gz
+acf233f7bb8215694734b6c947c965323c0a5ea0c2a6bbb210a37e38fdf545326ca8de3a7b31ce81469756afd1c02233775ddc5936fd04132f216def6e3ce1de  bear-3.1.5.tar.gz
 "

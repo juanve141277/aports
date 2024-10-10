@@ -1,7 +1,7 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
-# Maintainer: team/gnome <ablocorrea@hotmail.com>
+# Maintainer: team/gnome <pabloyoyoista@postmarketos.org>
 pkgname=gnome-user-docs
-pkgver=46.1
+pkgver=47.0
 pkgrel=0
 pkgdesc="GNOME User Documentation"
 url="https://gitlab.gnome.org/GNOME/gnome-user-docs"
@@ -27,5 +27,5 @@ package() {
 }
 
 sha512sums="
-2520714e46e93ae834a6f1b1ca910f61a56b7b9361af2b16883fe78db441b7fbd616e359b99cbcf300576501cf9c6500578c8fc1040261f02349cdd67c2ceabb  gnome-user-docs-46.1.tar.xz
+fed6df4e88e8d96b79c554bf2709ee2feb785e4d1941f4368c3ede745d774e87feb940b43f4a19bb9ee42b5cda70c2f1a79f992e5f2294e57e98b9bba9c7fc13  gnome-user-docs-47.0.tar.xz
 "

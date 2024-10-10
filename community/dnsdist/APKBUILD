@@ -1,6 +1,6 @@
 # Maintainer: Peter van Dijk <peter.van.dijk@powerdns.com>
 pkgname=dnsdist
-pkgver=1.9.5
+pkgver=1.9.7
 pkgrel=0
 pkgdesc="dnsdist is a highly DNS-, DoS-, and abuse-aware loadbalancer."
 url="https://dnsdist.org/"
@@ -130,5 +130,5 @@ luajit() {
 }
 
 sha512sums="
-1c38f346b6199063e3862dcc5ff8283b3fe17473ef88660a122793b07c806e47fd1c47602d0edf66fd060f2170fb2f678d94e6cc6cc4800e70912b80a4c26c7d  dnsdist-1.9.5.tar.bz2
+7d49136efd811d10e86e5df2e4972fdd31245686294efe618107ebb80e13762a0f9a5677af59277484a7b69a05c84bbc6b26f8fabbdcc34acdfcdd7e7b155aac  dnsdist-1.9.7.tar.bz2
 "

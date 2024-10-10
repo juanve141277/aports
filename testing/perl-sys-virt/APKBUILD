@@ -2,8 +2,8 @@
 # Contributor: Francesco Colista <fcolista@alpinelinux.org>
 # Maintainer: Francesco Colista <fcolista@alpinelinux.org>
 pkgname=perl-sys-virt
-pkgver=10.2.0
-pkgrel=1
+pkgver=10.6.0
+pkgrel=0
 #_pkgreal is used by apkbuild-cpan to find modules at MetaCpan
 _pkgreal=Sys-Virt
 pkgdesc="libvirt Perl API"
@@ -41,5 +41,5 @@ package() {
 }
 
 sha512sums="
-c362e37511aff879b08a67b6337cee6d20c197fea2bb7f6ce023eafa642f53029744d704250533772fd48448ff39ea49027b83563cd9821dcd22d3621b2372ef  Sys-Virt-v10.2.0.tar.gz
+95c5c602c8cb788a8c1af4a7b513934746f89390ae0e7a5f7bba782a145ffa6a0734fcfa24b8b33ed1f0f43367b13ddecfbceb7a63280c981f6655b5404d82e1  Sys-Virt-v10.6.0.tar.gz
 "

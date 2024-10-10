@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kmailtransport
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="Manage mail transport"
 # armhf blocked by extra-cmake-modules
@@ -56,5 +56,5 @@ package() {
 }
 
 sha512sums="
-4c4c7d549ea1ad718b8d57acfd96f19dfc26aec930c31f3fb2034152a3a05fca52e4ab233aba40d6dea69eb097d2da39e9a8ecf358ed7116dbec449df7cb0089  kmailtransport-24.05.2.tar.xz
+586c30b7048f938d5e83382f1defee0463b050fd0d7210a254238ee62f82b0efe3f600212c490a03677dd917ec3eb1b88324205c4c17c499c60bb25d29b0f9ef  kmailtransport-24.08.1.tar.xz
 "

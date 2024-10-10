@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=oxygen-sounds
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="The Oxygen Sound Theme"
 # armhf blocked by extra-cmake-modules
@@ -22,7 +22,7 @@ case "$pkgver" in
 	*) _rel=stable;;
 esac
 _repo_url="https://invent.kde.org/plasma/oxygen-sounds.git"
-source="https://download.kde.org/stable/plasma/$pkgver/oxygen-sounds-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/oxygen-sounds-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -G Ninja \
@@ -41,5 +41,5 @@ package() {
 }
 
 sha512sums="
-c96b32440f4c1327e4cf200be2f856d33270060ee6939bd33073313a6b943d4bb9de9b3b5a170df29197c721bde9e5bc4f037d7c89bc664d36b7de2ba164ce7b  oxygen-sounds-6.1.2.tar.xz
+3945967a79347f2dc2f7c6c51c44bc138dbc3729b560ade7f0aee738c0d3b62db7dfbe60e9ae96bfb1c332d502abe973150843641926d0a127a0e8a926a9bf8a  oxygen-sounds-6.2.0.tar.xz
 "

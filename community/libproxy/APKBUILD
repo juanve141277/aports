@@ -1,7 +1,7 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=libproxy
-pkgver=0.5.7
+pkgver=0.5.9
 pkgrel=0
 pkgdesc="Library handling all the details of proxy configuration"
 url="https://github.com/libproxy/libproxy"
@@ -76,5 +76,5 @@ pacrunner() {
 }
 
 sha512sums="
-7c913f43193c2a2b58a5a2913cf6ca231468396581734e4ba62ea6b9f083a60acbee991188c1d7897543a94a6379274c34c879fd1d6624bbd2d18d4741bd163d  libproxy-0.5.7.tar.gz
+781fdd51ea8467f603a46dcab8d0e7a97eb4834acfbe57d00b103e2a075dd32eeb16aece88d4e018192eb58fe54f42aefd954873e6d8364836866d0167e063d5  libproxy-0.5.9.tar.gz
 "

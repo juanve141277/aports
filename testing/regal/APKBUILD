@@ -1,7 +1,7 @@
 # Maintainer: Hoang Nguyen <folliekazetani@protonmail.com>
 pkgname=regal
-pkgver=0.23.1
-pkgrel=1
+pkgver=0.27.0
+pkgrel=0
 pkgdesc="Linter for Rego files"
 url="https://docs.styra.com/regal"
 # riscv64: TestLanguageServerMultipleFiles test times out
@@ -51,5 +51,5 @@ package() {
 }
 
 sha512sums="
-7c7b6d78f41f75450c88ae011d731bee698129ba081b05a10719719aa5fd9d351b7eb33a1de06a0e67b37aa3318a949b1a6d31b04c5af86f93dbe390f1d00154  regal-0.23.1.tar.gz
+50021f58f9ecfa6c7e76fb7d2539c1583e26856c56fb3dab7e60a977ae29e91ff0e36885618d82f243dff4e899a1396835ccdd2fd0c79bd95e5849fc6df95ab4  regal-0.27.0.tar.gz
 "

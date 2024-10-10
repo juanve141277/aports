@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=kwidgetsaddons
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Addons to QtWidgets"
 # armhf blocked by extra-cmake-modules
@@ -45,5 +45,5 @@ package() {
 }
 
 sha512sums="
-011cc0380b8cc5e7c9960b7e2fbaa3906107e93367d3bbf5d0a43c782eabd19674b0faa72174468e57c2cadb8296d1faefc72c67c05501d9e16f6d2206471f39  kwidgetsaddons-6.3.0.tar.xz
+ac07123d9a113d406eb484afb497e58762428736e18f58ad863bd94231856120d7f6939e8dcb53a1ae41e6e3bd10fe493a8f21c7cce5bc43c9fc966faa14b0c1  kwidgetsaddons-6.6.0.tar.xz
 "

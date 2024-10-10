@@ -1,6 +1,6 @@
 # Maintainer: Hoang Nguyen <folliekazetani@protonmail.com>
 pkgname=litecli
-pkgver=1.11.0
+pkgver=1.12.3
 pkgrel=0
 pkgdesc="CLI for SQLite Databases with auto-completion and syntax highlighting"
 url="https://litecli.com/"
@@ -35,5 +35,5 @@ package() {
 }
 
 sha512sums="
-31a97d412d5749b6e8d32b88d8b41fde79d8ca9657da9885f39dc92cb0ad00ac6ab98f931ab57806be05ba9249580f1ea5ff25849d86c2f044dc40f437b6a52e  litecli-1.11.0.tar.gz
+2b9dda031984d142a9341b19446d2cca366be98058ff57874e66fc60ee936b27f0b2900d7b00dffed058fd985028236148594372dac6a0010894d0502d7db04a  litecli-1.12.3.tar.gz
 "

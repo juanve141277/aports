@@ -73,6 +73,8 @@ retention:
 # Federation parameters
 #federation:
 #  enabled: true
+#  # By default, requests to private IP addresses are not allowed
+#  #ssrf_protection_enabled: true
 #  # Proxy for outgoing requests
 #  #proxy_url: 'socks5h://127.0.0.1:9050'
 #  # Proxy for outgoing requests to .onion targets
@@ -86,13 +88,11 @@ retention:
 #allowed_instances: []
 
 # Blockchain integrations
-# Multi-chain setups are currently not supported.
 #blockchains:
 #  - chain_id: monero:mainnet
 #    chain_metadata:
 #      # Displayed on subscription page, can contain markdown syntax
 #      description: null
-#    node_url: 'http://127.0.0.1:18089'
 #    wallet_rpc_url: 'http://127.0.0.1:18083'
 #    wallet_rpc_username: null
 #    wallet_rpc_password: null

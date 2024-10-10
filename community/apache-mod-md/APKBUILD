@@ -1,7 +1,7 @@
 # Contributor: Síle Ekaterin Liszka <sheila@vulpine.house>
 # Maintainer: Síle Ekaterin Liszka <sheila@vulpine.house>
 pkgname=apache-mod-md
-pkgver=2.4.26
+pkgver=2.4.28
 pkgrel=0
 pkgdesc="Integrated Acme protocol support for apache2"
 url="https://github.com/icing/mod_md"
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-438d914684042356d80f2c04740051e9d2a8d1762c46c53bc4a96b25dc691e0034a7871ddf02cc40e075290a62413707926661fb707f19d9a06fc255ef9cc6c1  mod_md-2.4.26.tar.gz
+74ef7cae20237d8791f5402fa74711e4b157dcc63398f8c85904fd62fb14a17c736ccd778e10b5b608447a1d2c51095e7a4fd408f6c321a7f758e24b4f0f0356  mod_md-2.4.28.tar.gz
 "

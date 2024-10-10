@@ -1,12 +1,11 @@
 # Contributor: Orhun Parmaksız <orhunparmaksiz@gmail.com>
 # Maintainer: Orhun Parmaksız <orhunparmaksiz@gmail.com>
 pkgname=git-cliff
-pkgver=2.4.0
+pkgver=2.6.1
 pkgrel=0
 pkgdesc="A highly customizable changelog generator"
 url="https://github.com/orhun/git-cliff"
-# s390x, ppc64le, riscv64: blocked by ring crate
-arch="all !s390x !ppc64le !riscv64"
+arch="all"
 license="MIT OR Apache-2.0"
 makedepends="
 	cargo
@@ -63,5 +62,5 @@ package() {
 }
 
 sha512sums="
-45e3286b3f045795cc9989606e8f7db7a0c2f23360ea4f7b391b3ea181a4a7f73c19ca46d236fc77db301dc71bde9563bff07a99d93364713b901ffec320beb2  git-cliff-2.4.0.tar.gz
+6483d903759c0a94317c1cb71cb45de3bf25bd88392d9e35027f89ae977042f77a4138d96118a5e7d8bd24dff2a488c1b720e766c70a38bf2044f24328dbdbf5  git-cliff-2.6.1.tar.gz
 "

@@ -1,7 +1,7 @@
 # Contributor: Michael Mason <ms13sp@gmail.com>
 # Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=freetds
-pkgver=1.4.19
+pkgver=1.4.23
 pkgrel=0
 pkgdesc="Tabular Datastream Library"
 url="https://www.freetds.org/"
@@ -42,5 +42,5 @@ package() {
 }
 
 sha512sums="
-86b9fe0a02af7da10adc2a3cb4ef3aa245be905b3626ea08eb1c0626eed568e55b04641035e5e9c15865241fdd34ce2978d8dc4d19ef79d01965d967d027c862  freetds-1.4.19.tar.bz2
+9b51b21d9c5dc7cac3d9fdccb3a600a6b3b2a0df6f7a0396497ba3377c9a6925b3e4ea3dfbb671bd4563c321692bea82c6f70c2ccefb30eaa0d006ebd3aac249  freetds-1.4.23.tar.bz2
 "

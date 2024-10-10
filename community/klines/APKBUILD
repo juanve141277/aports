@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=klines
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -45,5 +45,5 @@ package() {
 }
 
 sha512sums="
-317383ffad785600023a7ed7d936a90a40de66c1a52259627d8f2e5b306e278f6f77ef75d7c2ef76685f196f976a98d451e9543f5444d900aaa35af74581369f  klines-24.05.2.tar.xz
+31e3d7168764f61d687de12dabe9fa6a0253eb6820e466bb0d9d53a48dcc4fe5516f655d9645643718a1059d45b6c5f5afbd047bab3c33a6c34c774ec57d280a  klines-24.08.1.tar.xz
 "

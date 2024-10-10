@@ -1,6 +1,6 @@
 # Maintainer: Hoang Nguyen <folliekazetani@protonmail.com>
 pkgname=pulumi-language-yaml
-pkgver=1.9.0
+pkgver=1.10.0
 pkgrel=0
 pkgdesc="Infrastructure as Code SDK (YAML language provider)"
 url="https://pulumi.com/"
@@ -32,5 +32,5 @@ package() {
 }
 
 sha512sums="
-2036896a38fe3d93c8fb989b96ea549f6620b966c0035c284dc85e5ee278a8ac6eefdcee0362d67f4965a05030ab6b67602755a765525bc6fa90cf0ee616d504  pulumi-language-yaml-1.9.0.tar.gz
+d11128c6214eb6875da668730d3178b60ff035b4e5312c2d3b82396144b6d587dd6a6618202ea67b61c040392266a63b1ad00b2aee5e22ef2e0cd71d03de3924  pulumi-language-yaml-1.10.0.tar.gz
 "

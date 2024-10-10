@@ -1,9 +1,9 @@
 # Maintainer: Marian Buschsieweke <marian.buschsieweke@posteo.net>
 # Contributor: Marian Buschsieweke <marian.buschsieweke@posteo.net>
 pkgname=kicad-library
-pkgver=8.0.3
+pkgver=8.0.5
 pkgrel=0
-pkgdesc="Kicad component and footprint libraries"
+pkgdesc="KiCad component and footprint libraries"
 url="https://kicad.github.io/"
 # limited by kicad
 arch="noarch !armv7 !armhf !riscv64 !s390x"
@@ -41,6 +41,8 @@ package() {
 }
 
 three_d() {
+	pkgdesc="3D models for KiCad component and footprint libraries"
+	depends="$pkgname"
 	DESTDIR="$subpkgdir" cmake --install "$srcdir"/kicad-packages3D-$pkgver/build
 
 	# Remove .step version of 3D models; only .wrl versions are needed
@@ -48,7 +50,7 @@ three_d() {
 }
 
 sha512sums="
-a48b51dcb8ca3dfd729cdd9581b277a7c2ec002f1c5a8d63035df9961d41dc60b87fd248725d98a5f7d71c221fba65072db25f7477f932e253f557a634157aa0  kicad-symbols-8.0.3.tar.gz
-3e699625cd0d378b7878c3a8f3184df6b555c84dcc9b54bbc93d547689364522a91cd4b79fba412e2d044b0f050455f561f785a1910e73f1df34885a3983f3d3  kicad-footprints-8.0.3.tar.gz
-173f10c3f2541ad1d3df0f765b1632b76cfd5105bcf189d7df504ceb43f4f634cbfdb0893fbb759a629d5c86492f09b352fd34d6f983b842dbf6596630392a7e  kicad-packages3D-8.0.3.tar.gz
+77954d84e9f031aeb0308d0b4a8e007f0f2bc00a232acf21e28b9594c7dba1532971d2801b0bfb9c3deba95d45a54829b9d53d04d2299a7fad3c1f1d43bd96ce  kicad-symbols-8.0.5.tar.gz
+0ed6484bb5c6e3288c0d408d475da014bf42ae28fbc57e59b09725c1742ecc10c9dd4a95f58611cc73cef6af63cdd4c19a5664e7c07cad74072ccce5466bf330  kicad-footprints-8.0.5.tar.gz
+d34044bb81010c270838f90fc15dd18613742a67899875171b56d38e34b840be6634979828970932a4736f335800d599774e65edccd919f2e92d0b156975f013  kicad-packages3D-8.0.5.tar.gz
 "

@@ -1,7 +1,7 @@
 # Contributor: Kevin Daudt <kdaudt@alpinelinux.org>
 # Maintainer: Kevin Daudt <kdaudt@alpinelinux.org>
 pkgname=git-machete
-pkgver=3.26.2
+pkgver=3.29.3
 pkgrel=0
 pkgdesc="git repository organizer & rebase/merge workflow automation tool"
 url="https://github.com/VirtusLab/git-machete"
@@ -43,5 +43,5 @@ package() {
 }
 
 sha512sums="
-1d12e59db3b09203531f8cfe50d06ac278db90691eb8f26b859d29baa4cc6166f21a9842d74a9f3f34c599d5762d48613dac34d30e0db37e3716c36f52b8d962  git-machete-3.26.2.tar.gz
+45938a93e0d04d7f36a06bf2a31eecfc4939f916dac20fd8aee020b6037ddd060044d2321c792614bb39d154363d2467e18a8830f0d0d07afa9aec42716f7ba7  git-machete-3.29.3.tar.gz
 "

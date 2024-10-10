@@ -1,7 +1,7 @@
 # Contributor: Jakob Meier <comcloudway@ccw.icu>
 # Maintainer: Jakob Meier <comcloudway@ccw.icu>
 pkgname=py3-pillow_heif
-pkgver=0.16.0
+pkgver=0.18.0
 pkgrel=0
 pkgdesc="Python library for working with HEIF images and plugin for Pillow."
 url="https://github.com/bigcat88/pillow_heif"
@@ -31,5 +31,5 @@ package() {
 }
 
 sha512sums="
-4edaf2cc371b45f3950e5badbfb9a0f1b224d7780a102619f148fbe63753a096759746da8c452c853e860dd45a5ff1187787c3ef849da2274cb8917511afe059  pillow_heif-0.16.0.tar.gz
+196ad26201c3ef3cca1cf51581419a0ce31c4911c256296c07e8b29404278fdaa9f3258111aa0d7a81d8f0beb990812c9b025511d30058aee823d6b39e672b32  pillow_heif-0.18.0.tar.gz
 "

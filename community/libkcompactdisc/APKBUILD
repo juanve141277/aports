@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=libkcompactdisc
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -42,5 +42,5 @@ package() {
 }
 
 sha512sums="
-cdbe04c4ea0a9851e518651a1d5134d7dc2afc0b38361a54fc119885dddcbda896dedfe357b5df2e8701dda8a3f7f5e77347bbcc02c1268f75fb15f11a20e4dc  libkcompactdisc-24.05.2.tar.xz
+af904fba83788150ef69f60d23941df69a96e21576c3a456ffde5839451eefb2b36e6453d3e412f9982d0290447a0d1ed0d9dd404dc6892398f056fafcffe57f  libkcompactdisc-24.08.1.tar.xz
 "

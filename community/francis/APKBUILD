@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=francis
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="Track your time"
 url="https://invent.kde.org/utilities/francis"
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-a867f468aea52a65814c8f1f594059d493b27eaa33de9d37484b0d92926d88b7fd38ab419c76049d41de0f54e47ff5bc9c59e922a569cdf3f44159149358cefd  francis-24.05.2.tar.xz
+bf23710ef43b6cfdaf49c4ba56d20687c30994ffc768fbeb7faf954d9188b0964d69f1faaba01d232d75231608667589abff72035a40930d87b0f7fda26c0aca  francis-24.08.1.tar.xz
 "

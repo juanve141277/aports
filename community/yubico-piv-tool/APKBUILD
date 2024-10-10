@@ -1,7 +1,7 @@
 # Contributor: Christophe BERAUD-DUFOUR <christophe.berauddufour@gmail.com>
 # Maintainer: Will Sinatra <wpsinatra@gmail.com>
 pkgname=yubico-piv-tool
-pkgver=2.5.2
+pkgver=2.6.1
 pkgrel=0
 pkgdesc="PIV Tools for yubikey"
 url="https://developers.yubico.com/yubico-piv-tool"
@@ -18,9 +18,7 @@ makedepends="
 	zlib-dev
 	"
 subpackages="$pkgname-static $pkgname-dev $pkgname-libs $pkgname-doc"
-source="https://developers.yubico.com/yubico-piv-tool/Releases/yubico-piv-tool-$pkgver.tar.gz
-	werror.patch
-	"
+source="https://developers.yubico.com/yubico-piv-tool/Releases/yubico-piv-tool-$pkgver.tar.gz"
 
 build() {
 	cmake -B build -G Ninja \
@@ -39,6 +37,5 @@ package() {
 }
 
 sha512sums="
-522a163be55dd92c2f18a779b64b1a163a6f81390757db34b58e909d896d78bcff30907eb8a2dc703d70133cdd71e2d3841d36d77cf7211351b5c825965dffd0  yubico-piv-tool-2.5.2.tar.gz
-1475032b9588bb56026a9850a041e7e287502fc53a7efe038c11ea60d719c166199f990a2760ff18b31c57be287825553de76dc79faf59e9d4064bfa8c01b31f  werror.patch
+39c947db1ecbdda3ebd97614d0dbad75c603de5624941c90c4dcfa7d23523766d81d00fed6c7d9bd41f9b3013ebea77aa7b244230dfc76105756b0c493484b38  yubico-piv-tool-2.6.1.tar.gz
 "

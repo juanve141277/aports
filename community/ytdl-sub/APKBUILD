@@ -1,7 +1,7 @@
 # Contributor: Clayton Craft <clayton@craftyguy.net>
 # Maintainer: Clayton Craft <clayton@craftyguy.net>
 pkgname=ytdl-sub
-pkgver=2024.06.06
+pkgver=2024.07.26
 pkgrel=0
 pkgdesc="tool for downloading media with yt-dlp and creating metadata"
 url="https://github.com/jmbannon/ytdl-sub"
@@ -54,5 +54,5 @@ package() {
 }
 
 sha512sums="
-55ae02b42bbc7b09bde2d051c6b7fcee041f58d6013f9d6e776a94e86a708d8a3884e0c6abf051acadd30dda2d7fa846b98d513d3907a7121ef7c279436a3a35  ytdl-sub-2024.06.06.tar.gz
+2ef68ae0c166a94926d05f858cd95ce2b4e53d36b6b0c02646c352f54ab4a3604b2d0a573d00c2529f850d5467054d625acfa2f161994b15f0ec6243bb458eaf  ytdl-sub-2024.07.26.tar.gz
 "

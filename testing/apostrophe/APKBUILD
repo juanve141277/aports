@@ -1,17 +1,19 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=apostrophe
-pkgver=2.6.3
-pkgrel=6
+pkgver=3.2
+pkgrel=0
 pkgdesc="distraction free Markdown editor for GNU/Linux made with GTK+"
 url="https://gitlab.gnome.org/World/apostrophe"
 arch="aarch64 x86_64" # py3-pypandoc
 license="GPL-3.0-or-later"
 depends="
+	apostrophe-revealjs
 	font-fira-otf
-	gspell
-	gtk+3.0
+	gtksourceview5
+	libadwaita
 	libhandy1
+	libspelling
 	py3-cairo
 	py3-chardet
 	py3-enchant
@@ -20,12 +22,12 @@ depends="
 	py3-pypandoc
 	py3-regex
 	py3-setuptools
-	webkit2gtk
+	webkit2gtk-6.0
 	"
-makedepends="meson gtk+3.0-dev gobject-introspection-dev gspell-dev gettext-dev
-	libhandy1-dev sassc"
+makedepends="meson glib-dev gobject-introspection-dev gettext-dev gtk4.0-dev
+	libadwaita-dev libhandy1-dev sassc"
 checkdepends="appstream-glib desktop-file-utils"
-subpackages="$pkgname-lang"
+subpackages="$pkgname-lang $pkgname-pyc"
 source="https://gitlab.gnome.org/World/apostrophe/-/archive/v$pkgver/apostrophe-v$pkgver.tar.gz"
 builddir="$srcdir/$pkgname-v$pkgver"
 
@@ -36,7 +38,6 @@ prepare() {
 		data/media/css/web/base.css
 	sed -i 's|/app/share/fonts/FiraMono-Regular.ttf|/usr/share/fonts/OTF/FiraMono-Regular.otf|' \
 		data/media/css/web/base.css
-
 }
 
 build() {
@@ -53,5 +54,5 @@ package() {
 }
 
 sha512sums="
-1820fd609efe4ac0b7babdeb2aa552a72dd9623f4caeb8eb9e638a52a546b76fda5119931d10b630234a595d227ff7090a63503fd9da94d553439b91a03ac876  apostrophe-v2.6.3.tar.gz
+877dde1d8ab9a8bab9e269959ef2d86a65a225ba40b4a292b414dd670124c79dc86da7dbedcd70e2cd38da70bb3bd22794669e6c7812ae5d57bb3ad3ec2608b4  apostrophe-v3.2.tar.gz
 "

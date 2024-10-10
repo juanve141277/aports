@@ -3,7 +3,7 @@
 # Contributor: Fabian Affolter <fabian@affolter-engineering.ch>
 # Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=wavemon
-pkgver=0.9.5
+pkgver=0.9.6
 pkgrel=1
 pkgdesc="Ncurses-based monitoring application for wireless network devices"
 url="https://github.com/uoaerg/wavemon"
@@ -11,7 +11,7 @@ arch="all"
 license="GPL-2.0-or-later"
 makedepends="ncurses-dev libcap-dev libnl3-dev"
 subpackages="$pkgname-doc"
-source="$pkgname-$pkgver.tar.gz::https://github.com/uoaerg/wavemon/archive/v$pkgver.tar.gz"
+source="$pkgname-$pkgver-1.tar.gz::https://github.com/uoaerg/wavemon/archive/v$pkgver.tar.gz"
 
 prepare() {
 	default_prepare
@@ -37,5 +37,5 @@ package() {
 }
 
 sha512sums="
-c8abd0d0a2971b937eb2ea51470ec30c9a0e656161a7884cae257a226ef39e0daa8399ef349bbcb370b91a28b6ad0f42acb831524e1f7f5ce43ec244adcb7767  wavemon-0.9.5.tar.gz
+1a96c8283678daf5c09cc60b5e264047c8f1075b1f43d95376550ccb016b75b2abaf00cd9b67873833d5834e0f86fa59e23186eaf9cda6040c66ebb913f8a729  wavemon-0.9.6-1.tar.gz
 "

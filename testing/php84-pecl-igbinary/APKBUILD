@@ -1,8 +1,8 @@
 # Maintainer: Andy Postnikov <apostnikov@gmail.com>
 pkgname=php84-pecl-igbinary
 _extname=igbinary
-pkgver=3.2.15
-pkgrel=0
+pkgver=3.2.16
+pkgrel=1
 pkgdesc="Igbinary is a drop in replacement for the standard PHP 8.4 serializer - PECL"
 url="https://pecl.php.net/package/igbinary"
 arch="all"
@@ -44,6 +44,6 @@ package() {
 }
 
 sha512sums="
-1901765d302624ec0e8356fde6feabb8406122357e8ba178af6e9863e78a30f779c711785b981b8871d6c59f17bccfafe1d257a05a449935013ad8b62f7121c5  php-pecl-igbinary-3.2.15.tgz
-beed8d0458f36177cde8806b3781e50cd000d5cd20f8cca594e8f29fc521e8952015d3a3b454b8db86370bb9ea593c195e45364b47627306c9a38cff6db442f9  fix-test.patch
+ad806ad42398e2355b18d7f99da6ac176a8d5de829cc9d7c0c38a211f4092cafdde80f6fa989dbdc77ea912e054ce88825675c727afd3a6e0d3150b3796a7bcd  php-pecl-igbinary-3.2.16.tgz
+dabbf960d5889b4c4aa468c2e7b6e35be582168c88dff908258801be4b191c70c9796946c2c5c42d771ca801f2f9c8e8f669d7c821eeae9ea15cdf9ebd31e528  fix-test.patch
 "

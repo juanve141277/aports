@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=kwindowsystem
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Access to the windowing system"
 # armhf blocked by extra-cmake-modules
@@ -66,5 +66,5 @@ package() {
 }
 
 sha512sums="
-f2fafb2a645fc92516b24d454e0b2007df672748a8a01a1df8a15312460abfe4ae9b6621e412935c5792709beb9a825a96c23e2c01260966ca31d83c9c8049ed  kwindowsystem-6.3.0.tar.xz
+b3f2955814b7d2a5e539c34847a5ffbc647a28dfc47d48b6a9282b4c57a27c336c03bcdc9cf250bdb1cb0fad6b9b2ce9597e76517a151714528c6b6ba5531c9b  kwindowsystem-6.6.0.tar.xz
 "

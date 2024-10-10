@@ -1,13 +1,18 @@
 # Contributor: knuxify <knuxify@gmail.com>
 # Maintainer: team/gnome <knuxify@gmail.com>
 pkgname=xdg-desktop-portal-gnome
-pkgver=46.2
-pkgrel=0
+pkgver=47.1
+pkgrel=1
 pkgdesc="backend implementation for xdg-desktop-portal for the GNOME desktop environment"
 url="https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome"
-arch="all"
+# s390x: nautilus -> localsearch -> exempi
+arch="all !s390x"
 license="LGPL-2.1-or-later"
-depends="xdg-desktop-portal xdg-desktop-portal-gtk"
+depends="
+	nautilus
+	xdg-desktop-portal
+	xdg-desktop-portal-gtk
+	"
 makedepends="
 	gnome-desktop-dev
 	gsettings-desktop-schemas-dev
@@ -17,7 +22,9 @@ makedepends="
 	xdg-desktop-portal-dev
 	"
 subpackages="$pkgname-lang"
-source="https://download.gnome.org/sources/xdg-desktop-portal-gnome/${pkgver%.*}/xdg-desktop-portal-gnome-$pkgver.tar.xz"
+source="https://download.gnome.org/sources/xdg-desktop-portal-gnome/${pkgver%.*}/xdg-desktop-portal-gnome-$pkgver.tar.xz
+	gsettings-desktop-schemas-dep.patch
+	"
 options="!check"  # no tests
 
 build() {
@@ -38,5 +45,6 @@ package() {
 }
 
 sha512sums="
-8257a30fd2303e32c6eebd2fd97e876f2776aeb7442de96040d7fdb5961b674272d03c24ebd89bfb55a88bd668ae75bde3f3405a26cda48b93c23033d0d7bde5  xdg-desktop-portal-gnome-46.2.tar.xz
+bc4118b56baed90c42ae75c99c911d11d1541c8e2d4629672621d29217bc49bfa37218a9b27bd4b2712d95d2b6dbab36212687a6d15bca33467bb8dbde047ef3  xdg-desktop-portal-gnome-47.1.tar.xz
+5414b5b647d78d4a5d2f97483902dc7f54e1f4c5b9f5a73a3113aa0a7f235a32e0c0a3f0577bd31e82246f1106b30972229b7e15440946aaee641e3c8f6ae017  gsettings-desktop-schemas-dep.patch
 "

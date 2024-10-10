@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kldap
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="LDAP access API for KDE"
 # armhf blocked by extra-cmake-modules
@@ -46,5 +46,5 @@ package() {
 }
 
 sha512sums="
-c954afe0dace09884353735e3f47c114edfb149447a023ade65112504e495688d7a0d507ab0744af93935093a46cb34c533ef9462aa4c5320035c088eb593054  kldap-24.05.2.tar.xz
+3567cef834f0e86d9f5fea8407693e1d460f8794039ea400cb2caec38360ba2a92ca812cced5802351734cea750896bd22c9d7462bab038f8e0f4ddfd9f74e00  kldap-24.08.1.tar.xz
 "

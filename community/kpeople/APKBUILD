@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=kpeople
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="A library that provides access to all contacts and the people who hold them"
 arch="all !armhf" # armhf blocked by qt6-qtdeclarative
@@ -49,5 +49,5 @@ package() {
 }
 
 sha512sums="
-3d1aa74739ed4b74b87ed3a203be93d4d5cbef537ffead3e23b8130f0776361a96969b9bb3fc66c3efebff4fa1fa7dc706ac38a0348643458f73901813193ced  kpeople-6.3.0.tar.xz
+6aeaf9ee21f4a6c57b8783a49914a6e6be702d20ad700df1ef401990df83554f17c7805a396345dff6f3f66d8e56f796e2f4d9015f0671d1873d2397a6bf8aac  kpeople-6.6.0.tar.xz
 "

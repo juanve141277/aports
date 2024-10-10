@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=analitza
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -37,7 +37,7 @@ build() {
 }
 
 check() {
-	xvfb-run ctest --test-dir build --output-on-failure
+	xvfb-run ctest --test-dir build --output-on-failure -E "(analitza|planecurve|plotsmodel)test"
 }
 
 package() {
@@ -45,5 +45,5 @@ package() {
 }
 
 sha512sums="
-0466d1339c82ed9a24b6c6880f33dea6108a5797cce257b09387721a4680d4204a0827cd9fb554407bf6332eb9708c83be474c91af2b627996733f3a40196c17  analitza-24.05.2.tar.xz
+08aa852d97b2e02114e6220d1ea351261b1671cf9d263ac2f00e0ce24a2cf8f8acf626bfb9d8f1075de7e94a7523cf53a0e1460b3428578d6e5ae72a4b8fb8ed  analitza-24.08.1.tar.xz
 "

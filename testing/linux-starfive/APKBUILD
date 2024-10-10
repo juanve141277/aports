@@ -2,7 +2,7 @@
 
 _flavor=starfive
 pkgname=linux-${_flavor}
-pkgver=6.8.9
+pkgver=6.11.2
 case $pkgver in
 	*.*.*)	_kernver=${pkgver%.*};;
 	*.*) _kernver=$pkgver;;
@@ -12,8 +12,18 @@ pkgdesc="starfive (development kernel)"
 url="https://www.kernel.org"
 depends="initramfs-generator"
 _depends_dev="perl gmp-dev elfutils-dev flex bison"
-makedepends="$_depends_dev sed bc linux-headers installkernel pigz
-	linux-firmware-any openssl-dev diffutils findutils python3"
+makedepends="$_depends_dev
+	bc
+	diffutils
+	findutils
+	installkernel
+	linux-headers
+	linux-firmware-any
+	openssl-dev
+	python3
+	sed
+	xz"
+
 options="!strip !check"
 _config=${config:-config-$_flavor.${CARCH}}
 
@@ -26,7 +36,11 @@ case $pkgver in
 esac
 	source="$source
 	config-starfive.riscv64
-	aurel32.6.7.y.patch
+
+	a96aec3aa98f5283f6302820c7d80dc50de748b0.patch
+	7716903f7e63c2fd918f3cabdb1d1399df1e8d57.patch
+	d7da632ac4cd08648105b8783292f0e7c222111d.patch
+	a8d87935d5773442275508ec670ccb3de9a13ac4.patch
 	"
 
 builddir="$srcdir/linux-${_kernver}"
@@ -64,8 +78,6 @@ prepare() {
 	esac
 
 	# first apply patches in specified order
-	mkdir drivers/pci/controller/plda
-	cp drivers/pci/controller/pcie-microchip-host.c drivers/pci/controller/plda/pcie-microchip-host.c
 	for i in $source; do
 		case $i in
 		*.patch)
@@ -244,8 +256,11 @@ echo "***********************************"
 }
 
 sha512sums="
-5c4eb4aa1d3f7d1ea01c0f7ddeadacdece6e144fd4bdfc16b2b925d3e10dc04de3a6db69320b79a96c3560052616f001d2c09e7a1bb4f7b731e2380a7ecce068  linux-6.8.tar.xz
-89c036fac161c5df8c594d62ccc7c841ae2ea19b9e0c66cdb2a4404101e39bef765c0ccc774bd81a281ab160cdff83f3a64beac7b616eb337cdef908de10ad65  patch-6.8.9.xz
-89a944966844af282da0728c7e092627acf665f1fb409cbe3ab180cf08662f33094d87208711e90df4b2e39ca7e7c8b50bcc0163ab2292c0f972ad910693c6ec  config-starfive.riscv64
-6031bfd1d002e7e12a32ca7d0f91ed642045c2ff205a8c256d9818cd16688c8ca44bd22fec4daa345b896cc86744efb19d41711a6c14241baddd2b19ff3bc6a9  aurel32.6.7.y.patch
+329c1f94008742e3f0c2ce7e591a16316d1b2cb9ea4596d4f45604097e07b7aa2f64afa40630a07f321a858455c77aa32ba57b271932ddcf4dc27863f9081cea  linux-6.11.tar.xz
+a75a5b8b08d3c4f90329d0c18c1b3f08d8eca81c07bfb1966a34a84b2743ebdcabda39d7189b7681ee6e60dbf4d2ac996d3f6bc13a14eb4fea3b4eca9b4ea56a  patch-6.11.2.xz
+442e5ea47432dbab0b0f3ae7908256210bba24da79562f6c5c84a8843480907a5b38cc69a6e63184ea3e45106717586f976063a15ba00893a6a96beed081aa20  config-starfive.riscv64
+1086e16cc0ccde24bb736b11afb99cc25d620ff9a0443eff97b3c020728acc38f57d6ae31b7aaa05f752c6008f3fdaa31e14039c5e5e00415928d04c4be4632b  a96aec3aa98f5283f6302820c7d80dc50de748b0.patch
+3ca8fa08437716272a5f14c72ea98387549cf82cce52a3d88914de3e68eafb380e17a17fb9a5bcc7a0960d8785e27dcdab2de58d7fff597b1ef18e235cccd8da  7716903f7e63c2fd918f3cabdb1d1399df1e8d57.patch
+2090333b210fe67796231976dc7c295a6ae0a031387e2e21a0a4624f99978b06ca51e676b7355ef745e8a0ecc9d62743d8d39655f7c457386f2a929fd2315f2e  d7da632ac4cd08648105b8783292f0e7c222111d.patch
+19c472d9977a65b47ed17c42fdb0621436539fcdf55cb44698d4f09cb5d9eab059710990f5592e65b634b954acea15308c4de36c4205c2343f4af3d9f26b4b60  a8d87935d5773442275508ec670ccb3de9a13ac4.patch
 "

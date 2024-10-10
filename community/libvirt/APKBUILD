@@ -1,8 +1,8 @@
 # Maintainer: Francesco Colista <fcolista@alpinelinux.org>
 pkgname=libvirt
-pkgver=10.5.0
+pkgver=10.8.0
 _ver="${pkgver/_rc/-rc}"
-pkgrel=0
+pkgrel=1
 pkgdesc="Virtualization API for several hypervisor and container systems"
 url="https://libvirt.org/"
 arch="all"
@@ -27,6 +27,7 @@ makedepends="
 	fuse3-dev
 	gnutls-dev
 	jansson-dev
+	json-c-dev
 	libcap-ng-dev
 	libgcrypt-dev
 	libgpg-error-dev
@@ -53,7 +54,6 @@ makedepends="
 	readline-dev
 	rpcsvc-proto
 	util-linux
-	yajl-dev
 	zlib-dev
 	"
 install="$pkgname.post-install"
@@ -87,6 +87,8 @@ fi
 subpackages="$subpackages $pkgname-common-drivers:_common_drivers"
 
 # secfixes:
+#   10.7.0-r0:
+#     - CVE-2024-8235
 #   7.5.0-r0:
 #     - CVE-2021-3631
 #   6.8.0-r0:
@@ -99,10 +101,19 @@ subpackages="$subpackages $pkgname-common-drivers:_common_drivers"
 #     - CVE-2019-10166
 #     - CVE-2019-10161
 
+# Libvirt Driver for xen misses dependencies on every arch but x86_64
+# ceph is not available for 32-bit architectures any more, see c200fc8348aab89acb67065d19585387667220c3 
 case "$CARCH" in
+x86_64)
+	_status_libxl=enabled
+	makedepends="$makedepends ceph-dev"
+	;;
 arm*|x86)
+	_status_libxl=disabled
+	makedepends="$makedepends"
 	;;
 *)
+	_status_libxl=disabled
 	makedepends="$makedepends ceph-dev"
 	;;
 esac
@@ -114,6 +125,16 @@ build() {
 		-Db_lto=true \
 		--libexec=/usr/lib/$pkgname \
 		-Dinit_script=openrc \
+		-Ddriver_esx=enabled \
+		-Ddriver_interface=enabled \
+		-Ddriver_libvirtd=enabled \
+		-Ddriver_libxl=$_status_libxl \
+		-Ddriver_lxc=enabled \
+		-Ddriver_network=enabled \
+		-Ddriver_openvz=enabled \
+		-Ddriver_qemu=enabled \
+		-Ddriver_vbox=enabled \
+		-Ddriver_vmware=enabled \
 		. output
 
 	meson configure --no-pager output
@@ -134,8 +155,8 @@ package() {
 	install -Dm755 "$srcdir"/virtlogd.initd "$pkgdir"/etc/init.d/virtlogd
 	install -Dm755 "$srcdir"/virtlockd.initd "$pkgdir"/etc/init.d/virtlockd
 
-	install -d "$pkgdir"/lib/modules-load.d
-	echo "tun" > "$pkgdir"/lib/modules-load.d/libvirt.conf
+	install -d "$pkgdir"/usr/lib/modules-load.d
+	echo "tun" > "$pkgdir"/usr/lib/modules-load.d/libvirt.conf
 
 	rm -rf "$pkgdir"/etc/sysconfig
 	rm -rf "$pkgdir"/usr/lib/charset.alias
@@ -155,7 +176,7 @@ daemon() {
 	depends="libvirt-client=$pkgver-r$pkgrel $_daemon_deps"
 	replaces="libvirt"
 
-	amove lib/modules-load.d
+	amove usr/lib/modules-load.d
 	amove etc/libvirt/libvirtd.conf
 	amove usr/sbin/libvirtd
 	amove etc/logrotate.d/libvirtd
@@ -211,7 +232,7 @@ _common_drivers() {
 }
 
 sha512sums="
-e4976849cff7bdae0b7fda0644490f0ca743efc11c35a2fae45bb0f6f467b85644c1d04d1f3d1b10affdc6d9b8dcc0a3c255e527e0bdd73cdd4d1c81d5c418e7  libvirt-10.5.0.tar.xz
+4979565015d69d078e532944d1d1cdfbb28e2d5625168a80f7b56a323949cf6072c4b8cfb96b92dbae263ee166d1c514651455389f33c90d04cc615865009eee  libvirt-10.8.0.tar.xz
 c3647366e589f2134599baefcbd7ec480cbc0830c71f95cd903cacb28e463d4cd8d972fbd1db81aa17eef81c1f701bd3937c9b8eb71d56ee630e1ed8b89887e9  libvirt.confd
 4e28dc733a5db0e102ed529f3215d44c52ce0495dc109e2ef53465a0e205e2ba6f5f0ff56cc6e27318572ca560d778dd24a3faf092e7ab7819674c42876aa764  libvirt.initd
 78f419a89de7aabaad860903c24f1c070786fc1296d987e61dd537705b0e7f71a46c315888028f3826c3417e42861ca8471788be4ec5695e98427c5f18ae63fc  libvirt-guests.confd

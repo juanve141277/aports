@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=kidletime
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Monitoring user activity"
 # armhf blocked by extra-cmake-modules
@@ -44,5 +44,5 @@ package() {
 }
 
 sha512sums="
-a0e36e43ce7a899b1466e1571ebc517b67ae800f8b46ec7becb5ee700955291704f55f21e944b9f0be2ef27cccef92d9417b84ec52b235d35536d583c454f354  kidletime-6.3.0.tar.xz
+689d7c63f48795d80dd2b494ef18ec607e0f5f526f20886aa070cbd2ce06eac07e12a37fa8c292c42fb305bce8d7f289eb2f6af54ef431f16731a901105dfbcd  kidletime-6.6.0.tar.xz
 "

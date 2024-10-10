@@ -2,11 +2,12 @@
 # Contributor: rubicon <rubicon@mailo.com>
 # Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=pike
-pkgver=8.0.1922
+pkgver=8.0.1934
 pkgrel=0
 pkgdesc="Pike programming language"
 url="https://pike.lysator.liu.se/"
-arch="all"
+# ppc64le: hangs while building modules in src/post_modules
+arch="all !ppc64le"
 license="GPL-2.0-or-later"
 options="!check" # there are no tests for those packages
 depends="readline"
@@ -174,5 +175,5 @@ full() {
 }
 
 sha512sums="
-9339f285a4392dc82c5a13faf5db2bccfa388e3f7a4e0ba7b4f1cedcc4ea3db10591309a45786c7bda1cd7aa8e6616e53521eb6310ba0d71d56c387abb07fcb7  pike-8.0.1922.tar.gz
+171fc95f02ff556b8d126e546dad560fd28e166e33c30e6c586ebb4f5fb93b8454df1c6f025d05fb500e944043dd9de007f6ec96eb1e7d45543a8d707f5e609f  pike-8.0.1934.tar.gz
 "

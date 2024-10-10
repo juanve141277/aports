@@ -1,8 +1,8 @@
 # Contributor: Kevin Daudt <kdaudt@alpinelinux.org>
 # Maintainer: Kevin Daudt <kdaudt@alpinelinux.org>
 pkgname=opentofu
-pkgver=1.7.2
-pkgrel=2
+pkgver=1.8.3
+pkgrel=0
 pkgdesc="OpenTofu lets you declaratively manage your cloud infrastructure"
 url="https://opentofu.org"
 arch="all"
@@ -29,5 +29,5 @@ package() {
 }
 
 sha512sums="
-49f93c1f7e1469b69a784424b724460c199e54c351801ef7ad3db1fea24089b585a5cf9ffef90b45ba2713d853b8d99828ceffa7c3469737bcd201b6ce34f362  opentofu-1.7.2.tar.gz
+b79d8fa036ace9a876f7681fbe7ba49c109667c2926f53bfc3f5a5868aedb57fd36ca1ebea8ed4eee251d37babaf853426691acbc75d89ca566a32e85fe70337  opentofu-1.8.3.tar.gz
 "

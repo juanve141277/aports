@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=prison
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="A barcode API to produce QRCode barcodes and DataMatrix barcodes"
 arch="all !armhf" # armhf blocked by qt6-qtdeclarative
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-6da15ecc858dcc102f600cbb851b249a128e52ec2d8455717853aba5b3b0234551af367cfa75b16a93107a7039cbe9cd115e1be2ac412dff0c487d53f55fe143  prison-6.3.0.tar.xz
+6c2d66a8396f236ef4a046310dc93c120ef581fd3165544989c3239747a9a0aa85285d14d5e5458daec3562eb0731c88ae159174a40f139a56e60e51fd2d55ed  prison-6.6.0.tar.xz
 "

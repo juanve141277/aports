@@ -1,6 +1,6 @@
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
 pkgname=trurl
-pkgver=0.13
+pkgver=0.16
 pkgrel=0
 pkgdesc="command line tool for URL parsing and manipulation"
 url="https://curl.se/trurl/"
@@ -14,7 +14,7 @@ checkdepends="
 	python3
 	"
 subpackages="$pkgname-doc"
-source="$pkgname-$pkgver.tar.gz::https://github.com/curl/trurl/archive/refs/tags/trurl-$pkgver.tar.gz"
+source="https://github.com/curl/trurl/archive/refs/tags/trurl-$pkgver.tar.gz"
 builddir="$srcdir/trurl-trurl-$pkgver"
 
 build() {
@@ -30,5 +30,5 @@ package() {
 }
 
 sha512sums="
-3ee6558039236163b87b9822e5fbc54f5b95ab7dfef5738c4db9629388acca6f33a0f1e26bac8ddf674a80baf1b0a0b2e6ba35001a97d509598f0d3d361fe312  trurl-0.13.tar.gz
+4411769ba36109dc0e0c27ff605b7b6eb9dc9da3ab53290dc0049f44d853f7363699a9e22716dbf4c2d912f5c0c1556ea0d14f55475f44b48ea2e320b00a75e7  trurl-0.16.tar.gz
 "

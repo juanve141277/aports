@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=kwallet-pam
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="KWallet PAM integration"
 # armhf blocked by extra-cmake-modules
@@ -25,16 +25,16 @@ case "$pkgver" in
 	*) _rel=stable;;
 esac
 _repo_url="https://invent.kde.org/plasma/kwallet-pam.git"
-source="https://download.kde.org/stable/plasma/$pkgver/kwallet-pam-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/kwallet-pam-$pkgver.tar.xz"
 # No tests available
 options="!check"
 
 build() {
 	cmake -B build -G Ninja \
 		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
-		-DCMAKE_INSTALL_PREFIX=/ \
-		-DCMAKE_INSTALL_LIBEXECDIR=usr/libexec \
-		-DCMAKE_INSTALL_LIBDIR=lib # for the pam module to be in /lib/security
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBEXECDIR=libexec \
+		-DCMAKE_INSTALL_LIBDIR=lib
 	cmake --build build
 }
 
@@ -42,9 +42,9 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 
 	# We don't ship systemd
-	rm -r "$pkgdir"/lib/systemd
+	rm -r "$pkgdir"/usr/lib/systemd
 }
 
 sha512sums="
-22e77644a095f940b3d9ec1eb51d04a52ec81356ed6a337065dd5ae63e762e7285ef2a29bc3c314f17bcf46021fcb67c89afdc5f1fcbf24859d724e0da674f76  kwallet-pam-6.1.2.tar.xz
+1aaefbc300812ed761f28976c10b65d7176bbd07fdda545f955c34b70258e8e542bae698b2748e40e63a74cd54fb0de7fbed7439256a9e8c07193c92871679cf  kwallet-pam-6.2.0.tar.xz
 "

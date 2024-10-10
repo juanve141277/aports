@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kfind
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -44,5 +44,5 @@ package() {
 }
 
 sha512sums="
-8582db6a1268b97024d1367ce40caa7e45db4403e3110959686ba46309980608a7ff91db7ea993a02eb5865a3e5b490c69e082241a60def7094aa259a811b418  kfind-24.05.2.tar.xz
+1d78cdea1c2f99b67e4825672665578566fd5e8f2e1395f562d5b0703f142ab28ebe79dde3b32a7d5860ecee0be9b3bd35e32fd1f6b87c97b512596b44e3937c  kfind-24.08.1.tar.xz
 "

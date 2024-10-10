@@ -2,7 +2,7 @@
 # Contributor: Timo Teräs <timo.teras@iki.fi>
 # Maintainer: Timo Teräs <timo.teras@iki.fi>
 pkgname=perl-snmp-info
-pkgver=3.970001
+pkgver=3.972000
 pkgrel=0
 #_pkgreal is used by apkbuild-cpan to find modules at MetaCpan
 _pkgreal=SNMP-Info
@@ -38,5 +38,5 @@ package() {
 }
 
 sha512sums="
-d16a5fabc08a3733a6c9a82d04f8da7f4f5d4a36a60e24e51a4e3c590d42b299a0663bffc0be79659427507c615923fd410c46a300ee56475a17999717028bfb  SNMP-Info-3.970001.tar.gz
+f0e6f8b416f5ef5d1ce410a909c0a39224c0b84bf6677718bf4bbcc8d0aa9cd116088b63cced07731a04b79bca61565d21118f394aed01ed7303d12f61869c0a  SNMP-Info-3.972000.tar.gz
 "

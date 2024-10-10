@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=ksmtp
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="Job-based library to send email through an SMTP server"
 # armhf blocked by extra-cmake-modules
@@ -48,5 +48,5 @@ package() {
 }
 
 sha512sums="
-d9769dda6a051bd7d4c419a513341e44f4bcef116bfae9e99151d7c5911aed9b561a71f34d071d2427a173e5287eeed6d0b6bfc29f135715f20731cd968604ba  ksmtp-24.05.2.tar.xz
+40b2c533d0e871ff6fb7b23f31779290a82e739d15032c1b5aa527ad810c4a8ffc124bbfce0377fc33632c6ea20d3f99438ff7d4cbe9d6d766d905081e783136  ksmtp-24.08.1.tar.xz
 "

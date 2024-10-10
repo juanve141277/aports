@@ -2,13 +2,14 @@
 # Maintainer: Francesco Colista <fcolista@alpinelinux.org>
 pkgname=py3-aiohttp
 _pkgname=aiohttp
-pkgver=3.9.3
-pkgrel=1
+pkgver=3.10.9
+pkgrel=0
 pkgdesc="HTTP client/server for asyncio"
 url="https://pypi.org/project/aiohttp"
 arch="all"
 license="Apache-2.0"
 depends="
+	py3-aiohappyeyeballs
 	py3-aiosignal
 	py3-async-timeout
 	py3-attrs
@@ -88,5 +89,5 @@ package() {
 }
 
 sha512sums="
-6236f27b6def0c3bba1b5fc59f4af74f8076aa369cf5c1b9bd9ff9dee1c71ee49387ded812875da9450130e92d2091fd01f0608b25b03ff37e99162b89120fd7  py3-aiohttp-3.9.3.tar.gz
+0b52ba3ff2c78113117f56818ab177791f2764b2e5ce6531ce5b0481ab9d22b4fe621d70c1c2067eab8cfdd423a2cf0fdaefd8b13231aecf0491326bdf12d1a0  py3-aiohttp-3.10.9.tar.gz
 "

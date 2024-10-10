@@ -4,8 +4,8 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=ksvg
-pkgver=6.3.0
-pkgrel=1
+pkgver=6.6.0
+pkgrel=0
 pkgdesc="Configuration system"
 arch="all !armhf" # armhf blocked by extra-cmake-modules
 url="https://community.kde.org/Frameworks"
@@ -27,9 +27,7 @@ makedepends="
 checkdepends="xvfb-run"
 subpackages="$pkgname-dev $pkgname-doc"
 _repo_url="https://invent.kde.org/frameworks/ksvg.git"
-source="https://download.kde.org/stable/frameworks/${pkgver%.*}/ksvg-$pkgver.tar.xz
-	0001-ksvg-Restore-proper-devicepixelratio-when-extracting-from-cache.patch
-	"
+source="https://download.kde.org/stable/frameworks/${pkgver%.*}/ksvg-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -G Ninja \
@@ -48,6 +46,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-8026f2768c59e503e4f1064483c53732469309384763db466ea72eff696a7aa336704a5d7525625bb2845469d34e9e745f8bb8e57cbd2bb76ddc1f6fe3748256  ksvg-6.3.0.tar.xz
-565ade2e0d2eae94eeacd43e4bedcfa02f474d668a8c8dc2d400f4c4b1edf39a2291f3389af0540c1260268ba1be8955ce316cd9022429e7f775995313a21ed4  0001-ksvg-Restore-proper-devicepixelratio-when-extracting-from-cache.patch
+074cffef18ece3bb0e135a378f9d1e8bd4a9e59c08c4a712501a0cfce118c4d73a9227bad93a302269735cc614d32371eea87018ee5817f4d5a0145bbd28dbe6  ksvg-6.6.0.tar.xz
 "

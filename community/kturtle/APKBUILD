@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kturtle
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -45,5 +45,5 @@ package() {
 }
 
 sha512sums="
-1724099925e308fb8c3160b14b44074a2b91c52ad1b5c67d9d43e2ef5c5b77d76a383a982a4200680ee8bd75e98e7badd88cf50910551a58a238d6489f5e6ed2  kturtle-24.05.2.tar.xz
+f99812f0d6e2f2082931cd6430cd8600b4bcb4e307bf1a0dbb7b59f771dc7744664417b7ca4e779b52518751c10058db66fa8d78b4313d6df7d69d4b5cf216ea  kturtle-24.08.1.tar.xz
 "

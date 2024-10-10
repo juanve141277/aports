@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=kdecoration
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="Plugin based library to create window decorations"
 arch="all !armhf"
@@ -27,7 +27,7 @@ case "$pkgver" in
 esac
 subpackages="$pkgname-dev $pkgname-lang"
 _repo_url="https://invent.kde.org/plasma/kdecoration.git"
-source="https://download.kde.org/stable/plasma/$pkgver/kdecoration-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/kdecoration-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -G Ninja \
@@ -46,5 +46,5 @@ package() {
 }
 
 sha512sums="
-594ad323e497cee7283edb8996abee3d0e0e67c12aa9ea9d1831dd2dfc25932ef17bdb57ab71c8bde77bd8316533a864177d2eeedc42645e27f23abe06ad5f28  kdecoration-6.1.2.tar.xz
+26f9b2619cd8fcb7d664cda1755d1f1006832c6be7ffcc302514019c2e5c5d53a15cd0b35ada6c2df0839fc2e55e73529773544a6467278a3af141ec26aa3545  kdecoration-6.2.0.tar.xz
 "

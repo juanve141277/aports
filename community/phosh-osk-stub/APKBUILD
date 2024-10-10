@@ -1,8 +1,8 @@
 # Contributor: jane400 <alpine@j4ne.de>
 # Maintainer: team/phosh <newbyte@postmarketos.org>
 pkgname=phosh-osk-stub
-pkgver=0.38.0
-pkgrel=1
+pkgver=0.42.0
+pkgrel=0
 pkgdesc="OSK experiment and helper to debug input related issues with phosh"
 arch="all"
 url="https://gitlab.gnome.org/guidog/phosh-osk-stub"
@@ -13,6 +13,7 @@ makedepends="
 	elogind-dev
 	feedbackd-dev
 	glib-dev
+	gmobile-dev
 	gnome-desktop-dev
 	gtk+3.0-dev
 	hunspell-dev
@@ -48,5 +49,5 @@ package() {
 }
 
 sha512sums="
-12ec075f9d0ec77dd44599f84e0374a174e04248b9d3d4702c56a692cccd143762019f1954c87eb291b5eb85ce3002d41e585a5eb2f823075e8efb4cb657cf03  phosh-osk-stub-v0.38.0.tar.gz
+4b858d89de8af38537aa3e862961014b463a86d19956532ef86c9b7c55babd4a552921afb1dba8b653422d7fa476b025067f78cfff35f4b1364fa971cca18a79  phosh-osk-stub-v0.42.0.tar.gz
 "

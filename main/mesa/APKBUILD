@@ -1,6 +1,6 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=mesa
-pkgver=24.1.2
+pkgver=24.2.4
 pkgrel=1
 pkgdesc="Mesa DRI OpenGL library"
 url="https://www.mesa3d.org"
@@ -24,7 +24,7 @@ subpackages="
 	$pkgname-vulkan-layers:_vulkan_layers
 	$pkgname-libd3dadapter9
 	"
-_llvmver=17
+_llvmver=18
 depends_dev="
 	libdrm-dev
 	libxext-dev
@@ -34,6 +34,7 @@ depends_dev="
 	"
 makedepends="
 	$depends_dev
+	binutils
 	bison
 	eudev-dev
 	expat-dev
@@ -56,6 +57,7 @@ makedepends="
 	py3-mako
 	py3-packaging
 	py3-ply
+	py3-yaml
 	python3
 	vulkan-loader-dev
 	wayland-dev
@@ -66,13 +68,15 @@ makedepends="
 	"
 source="
 	https://mesa.freedesktop.org/archive/mesa-${pkgver/_/-}.tar.xz
-	29687.patch
-	no-unlink-megadrivers.patch
+	29401.patch
+	23630.patch
+	riscv64-tls.patch
 	"
+options="!check" # we skip tests intentionally
 builddir="$srcdir/mesa-${pkgver/_/-}"
 
 _dri_driverdir=/usr/lib/xorg/modules/dri
-_gallium_drivers="r300,r600,radeonsi,nouveau,swrast,virgl,zink"
+_gallium_drivers="r300,r600,radeonsi,nouveau,llvmpipe,virgl,zink"
 _vulkan_drivers="amd,swrast"
 _vulkan_layers="device-select,overlay"
 
@@ -82,7 +86,7 @@ x86*)
 	_gallium_drivers="$_gallium_drivers,svga,i915,iris,crocus"
 	;;
 armhf|armv7|aarch64)
-	_gallium_drivers="$_gallium_drivers,vc4,v3d,freedreno,kmsro,lima,panfrost,etnaviv,tegra"
+	_gallium_drivers="$_gallium_drivers,vc4,v3d,freedreno,lima,panfrost,etnaviv,tegra"
 	;;
 esac
 
@@ -107,6 +111,11 @@ aarch64)
 	;;
 esac
 
+_intel_rt=disabled
+case "$CARCH" in
+	x86_64) _intel_rt=enabled ;;
+esac
+
 case "$CARCH" in
 x86)
 	# lto fails on x86 only
@@ -117,12 +126,14 @@ x86)
 	;;
 *)
 	# ~5% smaller
-	_lto=true
+	# disable temporarily until resolved:
+	# https://gitlab.freedesktop.org/mesa/mesa/-/issues/11846
+	_lto=false
 	;;
 esac
 
 case "$CARCH" in
-aarch64|x86|x86_64)
+armv7|aarch64|x86|x86_64)
 	_rusticl=true
 	makedepends="
 		$makedepends
@@ -149,20 +160,21 @@ build() {
 	export CXXFLAGS="$CXXFLAGS -O2 -g1"
 	export CPPFLAGS="$CPPFLAGS -O2 -g1"
 
-	case "$CARCH" in
-	armhf|armv7)
-		# gnu2 tlsdesc is broken in binutils
-		export CFLAGS="$CFLAGS -mtls-dialect=gnu"
-		export CXXFLAGS="$CXXFLAGS -mtls-dialect=gnu"
-		;;
-	esac
-
 	PATH="$PATH:/usr/lib/llvm$_llvmver/bin" \
 	abuild-meson \
 		-Db_ndebug=true \
 		-Db_lto=$_lto \
+		-Dallow-kcmp=enabled \
+		-Dexpat=enabled \
+		-Dintel-rt=$_intel_rt \
+		-Dpower8=enabled \
+		-Dshader-cache=enabled \
+		-Dxlib-lease=enabled \
+		-Dxmlconfig=enabled \
+		-Dzstd=enabled \
 		-Dbackend_max_links=2 \
 		-Ddri-drivers-path=$_dri_driverdir \
+		-Ddri3=enabled \
 		-Dgallium-drivers=$_gallium_drivers \
 		-Dvulkan-drivers=$_vulkan_drivers \
 		-Dvulkan-layers=$_vulkan_layers \
@@ -192,6 +204,10 @@ build() {
 
 	meson compile -C output
 }
+
+#check() {
+#	LC_ALL=C.UTF=8 meson test --no-rebuild --print-errorlogs -C output
+#}
 
 package() {
 	provider_priority=100
@@ -370,7 +386,8 @@ _vulkan_layers() {
 }
 
 sha512sums="
-ea28540552f9f28200c22423afcf9d9bb961557eae0dc11416c5ef60788c3e7f6d2b841c6bdbe2827d1339ea9d854623c1a0e08d4f1fd79d304fcdd52f790637  mesa-24.1.2.tar.xz
-d47504ddd081f018d5f83865253bfcb8bdf51d6f45facbb30eb6eee1dc5642000c1fbbcaef7951056b5a3b43220d74a613ffecccd95f877196af01d4d8fb27f6  29687.patch
-e3d39d61b14188cd5a22e19e8c065650995f85943e6c42ec5775db5b76a9ebe8913253a8b9ac32056ac13a2c357cd951f867ecb39976c52f7d014dcc1a2d87dc  no-unlink-megadrivers.patch
+f0f1c23591cce85966efaf3988afdb14b64ceb7216b3994e8fc50e8ddc62c35a84b2013285c84080d963aec2afb94dac345f5f00e7ccf9ae7e9ab3f5b9ba0bcb  mesa-24.2.4.tar.xz
+f32c2425e2c97f8c62fbd7b54723e56d75642cbfd03dc4a30be49ce27d41ddc2d1cac227186d9a2e7bbac0484ba501b538734f428d9c4e791ed201fc571c1575  29401.patch
+dfb0d46f6bcb7a9eb36206a286054666867ba27b702558297a103979c585aabebb6566cd6a6c3ab4c5d3cad54eb455b29bae4d1f11b282ea1903ba8a53a24a7a  23630.patch
+c151f9fb3d4d2e49fcdbbea492c7c1946148333c74a7356abce33594487b2ed512434673e8dcc279219d7ad068bd04c8cc329fa6f2e897e6311441fe65e061db  riscv64-tls.patch
 "

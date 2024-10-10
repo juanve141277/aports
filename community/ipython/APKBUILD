@@ -1,7 +1,7 @@
 # Contributor: Kevin Daudt <kdaudt@alpinelinux.org>
 # Maintainer: Kevin Daudt <kdaudt@alpinelinux.org>
 pkgname=ipython
-pkgver=8.24.0
+pkgver=8.27.0
 pkgrel=0
 pkgdesc="A rich toolkit to help you make the most of using Python interactively"
 url="https://ipython.org/"
@@ -55,5 +55,5 @@ package() {
 }
 
 sha512sums="
-9ade60bf12164c45ac15b1e5fd6dfcb0da713a19cd964179646cb8e693051b7f21788e5955ee4fc1b66aa54fd5b552925bdd9b06d3c5ffe3952e15ac5586d908  ipython-8.24.0.tar.gz
+725c46207eb23dae86e6415d5c1105d183af0210f01568ebaa6a8f8a029b903c2f61e668e2f540292dcc7a976cb239e65def836c6f25684ae1aaea8563c19204  ipython-8.27.0.tar.gz
 "

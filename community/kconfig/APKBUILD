@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=kconfig
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Configuration system"
 arch="all !armhf" # armhf blocked by extra-cmake-modules
@@ -48,5 +48,5 @@ package() {
 }
 
 sha512sums="
-6b8efa6a04b5b327b360a46f592252fce4802362a7cc669b3782c8a1d336a3492f77324835ff9d1e26cb2e533b31788325729bfe8c03c000d788ca8b26e7bd67  kconfig-6.3.0.tar.xz
+49265b4bad66acfa10455aa54c809dc9ced0cb53b4c55988ac53d3b9fb25302787547bab983785ee42805d67835a2c0eb625eff3b6913942a8889b15e100aefb  kconfig-6.6.0.tar.xz
 "

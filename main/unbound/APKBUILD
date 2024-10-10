@@ -3,8 +3,8 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: Jakub Jirutka <jakub@jirutka.cz>
 pkgname=unbound
-pkgver=1.20.0
-pkgrel=2
+pkgver=1.21.1
+pkgrel=0
 pkgdesc="Unbound is a validating, recursive, and caching DNS resolver"
 url="https://nlnetlabs.nl/projects/unbound/about/"
 arch="all"
@@ -49,6 +49,8 @@ source="https://unbound.net/downloads/unbound-$pkgver.tar.gz
 	"
 
 # secfixes:
+#   1.21.1-r0:
+#     - CVE-2024-8508
 #   1.20.0-r0:
 #     - CVE-2024-33655
 #   1.19.2-r0:
@@ -127,7 +129,7 @@ package() {
 
 py() {
 	pkgdesc="Python bindings to libunbound"
-	depends="$depends_py"
+	depends=""
 
 	amove usr/lib/python*
 }
@@ -141,7 +143,7 @@ migrate() {
 }
 
 sha512sums="
-2f6bc76c03b71ca1c2cd2331dc72d62f51493d15e17c59af46b400e542fcabff22e6b9d33f750a3e5f918a0116f45afa760651b2d5aa2feadac151cbbd71b0bd  unbound-1.20.0.tar.gz
+82be3faf5e4f9531342008105f5ab2ecc22a56faab1ef5c86420d85ef48443e5dac3455dbc654178a927e34ca4067c7655443f91a250b87945a63e9ba5f74ba7  unbound-1.21.1.tar.gz
 7deac80ebbac65c636d4dfc9781e5ee230f2c6c2b516ee3ac234bac3fc4f6ad93c7d5053ab3f9ecb5c4720e5b3c0cc9ce890c6965ff5898c978da4efaffc00fe  conf.patch
 7ab3f57ade3fe8add60bfce208efccc968728fac5c94c759c34aaa09aa71e0da06dd7c24ae0fecf9e2ccc869594226d68b24fe2b0a0b161b833e22c0de1b03b6  migrate-dnscache-to-unbound
 7ca4c42c00a86f737fd8f5024efce218c9d0dee8fb8708df60f7b292c25b4d3a35ed46a8a0a32847451bca988b5de2dbdddb7fed352170c03263281fc579582b  unbound.initd

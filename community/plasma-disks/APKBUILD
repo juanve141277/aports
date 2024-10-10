@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=plasma-disks
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="Monitors S.M.A.R.T. capable devices for imminent failure"
 # armhf blocked by qt6-qtdeclarative
@@ -38,7 +38,7 @@ case "$pkgver" in
 esac
 subpackages="$pkgname-lang"
 _repo_url="https://invent.kde.org/plasma/plasma-disks.git"
-source="https://download.kde.org/stable/plasma/$pkgver/plasma-disks-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/plasma-disks-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -G Ninja \
@@ -57,5 +57,5 @@ package() {
 }
 
 sha512sums="
-c56eb494fd079bc5139f97374d0aeff8b05c229e08ecbe4fb51aa846ab7e8b3235cd089969fc031ba0fd0783d0fb0d571f6f970704d69585e453467533cc3916  plasma-disks-6.1.2.tar.xz
+7d2cadddbbf7e30c825ee5f3db0900fd357df974a1511fac9e7cae9076e78f2c4a859a417314bc2e1a3609142565085dd51a6ad46b9d9c9f62ffd27d2bc51101  plasma-disks-6.2.0.tar.xz
 "

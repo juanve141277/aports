@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kolf
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="A miniature golf game with 2d top-down view"
 # armhf blocked by extra-cmake-modules
@@ -48,5 +48,5 @@ package() {
 }
 
 sha512sums="
-b147672b996b514aa7d6821edd1ef4ef420f577b0f0904112bf55d0f359ac1f71bfbad66920bc2d9626351a0114e1bd101693f96738cd7a161d2fd5ebca5e87d  kolf-24.05.2.tar.xz
+83caa9bb108c250cd998956ad2b19a1ce487342cb72ffbba389753317f2b7e21c77fa8fc7934a3d7d36b8872911558f9d031e09f8fb7e4e588c680249620e43b  kolf-24.08.1.tar.xz
 "

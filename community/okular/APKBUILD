@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=okular
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 # ppc64le, s390x, riscv64 and loongarch64 blocked by qt5-qtwebengine -> purpose
@@ -114,5 +114,5 @@ mobile() {
 }
 
 sha512sums="
-029358a7c8935994a3a2949dc2e4629cd9dae9f8589d53759ce42696c9f5ac649d35d841b7ed826daf518c64971a84b04c86ff23c61964369933fa27841e0ceb  okular-24.05.2.tar.xz
+33c12c58aee0c7f3072f82895f7b4b67993b25d0a2f6f3c43a1810f5e2a9f2e905ba277f13a513a0f38e21b72681542868a40a941ab3a3321d6f71b2966cf589  okular-24.08.1.tar.xz
 "

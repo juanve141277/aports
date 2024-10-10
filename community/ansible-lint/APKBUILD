@@ -2,12 +2,11 @@
 # Contributor: fossdd <fossdd@pwned.life>
 # Maintainer: fossdd <fossdd@pwned.life>
 pkgname=ansible-lint
-pkgver=24.6.1
+pkgver=24.9.2
 pkgrel=0
 pkgdesc="check ansible playbooks"
 url="https://github.com/ansible/ansible-lint"
-# loongarch64: blocked by py3-jsonschema
-arch="noarch !loongarch64"
+arch="noarch"
 license="MIT"
 depends="
 	ansible-core
@@ -97,6 +96,6 @@ package() {
 }
 
 sha512sums="
-37859f3a1951dbf192db456a2392c46d1948b3fa11a8cab680b924325b272c9fc58bb1e43490be446d603a61938deabd9a67bdab4485825500ce948a496cf29d  ansible_lint-24.6.1.tar.gz
+ae570ae86e31b83ab89e1b4c7f0996165ecb40299a8374fd5baac4ff955aa17f0a05542a7d14683e43e680fc6e55acb862589fa48b86b82a11dc31bf6a0d6aab  ansible_lint-24.9.2.tar.gz
 314fa02e0b30db8a8886824b0cce825ae4ffe227e2c5be434bc96e1c3ab8a6239548574d9ed0869def67b94c684a67abbf594f78aadbc64286fe8187502ba275  no-version-check.patch
 "

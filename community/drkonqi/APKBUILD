@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=drkonqi
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="The KDE crash handler"
 # armhf blocked by extra-cmake-modules
@@ -49,10 +49,12 @@ case "$pkgver" in
 esac
 subpackages="$pkgname-lang"
 _repo_url="https://invent.kde.org/plasma/drkonqi.git"
-source="https://download.kde.org/stable/plasma/$pkgver/drkonqi-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/drkonqi-$pkgver.tar.xz"
 
 build() {
-	cmake -B build -DWITH_PYTHON_VENDORING=OFF -DCMAKE_DISABLE_FIND_PACKAGE_Systemd=ON -G Ninja \
+	cmake -B build -G Ninja \
+		-DWITH_PYTHON_VENDORING=OFF \
+		-DCMAKE_DISABLE_FIND_PACKAGE_Systemd=ON \
 		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib \
@@ -67,8 +69,11 @@ check() {
 
 package() {
 	DESTDIR="$pkgdir" cmake --install build
+
+	# We don't ship systemd
+	rm -r "$pkgdir"/usr/lib/systemd
 }
 
 sha512sums="
-9edd2f10d8df2df102bee9fdbc9cb557fc5b3dfb522479d2b627f4e13f49e878eb7a61f89f38c2000dfc192bdec9d8e35d911507e1140bf7441f8b095f8a397c  drkonqi-6.1.2.tar.xz
+2c4e9df1ff94f91f1056c297f8bebfe0f01c3596dc6357ece5e7c65c2db93b232ad81ea94dd9381098c4356aa91a7c88c26336cec0a584fe65ce90123099c0f8  drkonqi-6.2.0.tar.xz
 "

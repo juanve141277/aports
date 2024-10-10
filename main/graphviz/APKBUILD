@@ -2,7 +2,7 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=graphviz
-pkgver=11.0.0
+pkgver=12.1.2
 pkgrel=0
 pkgdesc="Graph Visualization Tools"
 url="https://www.graphviz.org/"
@@ -10,6 +10,7 @@ arch="all"
 license="EPL-1.0"
 options="!check" # fixme: enable testsuite
 _luaver=5.4
+depends="font-cantarell"
 depends_dev="
 	cairo-dev
 	expat-dev
@@ -131,5 +132,5 @@ graphs() {
 }
 
 sha512sums="
-e95c9ed491c5f09190ca0f085aba2b9a3f6703371d62f6a275f41ddfceef7d79956e1fb0ccfda6c21f2e57afc3a88e37d7091af724911fe3e900ee90a7a811cf  graphviz-11.0.0.tar.xz
+2c31c33bcc0a912b08bf837df318152f910452e3efa5e6c19cf76c49017c64d6dad4cde719d4713bb41343c4484381d94706c2e993233aaa45a334390338cde9  graphviz-12.1.2.tar.xz
 "

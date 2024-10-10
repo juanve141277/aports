@@ -1,8 +1,8 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=tmux
-pkgver=3.4
-pkgrel=2
+pkgver=3.5a
+pkgrel=0
 pkgdesc="Tool to control multiple terminals from a single terminal"
 url="https://tmux.github.io"
 arch="all"
@@ -10,9 +10,7 @@ license="ISC"
 depends="ncurses-terminfo-base"
 makedepends="bison libevent-dev ncurses-dev"
 subpackages="$pkgname-doc"
-source="https://github.com/tmux/tmux/releases/download/$pkgver/tmux-$pkgver.tar.gz
-	sixel.patch
-	"
+source="https://github.com/tmux/tmux/releases/download/$pkgver/tmux-$pkgver.tar.gz"
 
 # secfixes:
 #   3.1c-r0:
@@ -49,6 +47,5 @@ package() {
 }
 
 sha512sums="
-bd3880211d99d8ee15947000abf8a1832fdfa48b29b2df81b66d5969cf3f4e64e746f984f6139bfc57e3ebee7fe8dc7cbb6bccb779307607de6c376969fecbff  tmux-3.4.tar.gz
-3e6361f775006557ad5e8be2d3ec2e710e912613f74be404431ab087a148706e22366795c5a99e899eda1e25f3193a27375a1022161440eb567e44a50fec43d9  sixel.patch
+2383e99aec2dcdb1d899793d5ecab40a68b921194f84770d3f4d19712bfc85590657a99d2a9a7bec36d4ba5ab39fa713f13937b0acad3b61cd9b2302dba61d43  tmux-3.5a.tar.gz
 "

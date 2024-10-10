@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=bovo
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="A Gomoku like game for two players"
 # armhf blocked by extra-cmake-modules
@@ -44,5 +44,5 @@ package() {
 }
 
 sha512sums="
-41389acf60725a4141fdb1890999af19da6c871e2c574e6f63cdf45be3791e28ef0504bb840f5c2075e62b4d0fdf7bee417ccb8ff5e9f41f9a7ad4fdb28719e1  bovo-24.05.2.tar.xz
+8ff08a21cbfa96bcf8409b896ad479d7137032bac479d18a7e18cfbab429cf28341b4e26aa8a21cfa0808b31686233f1507b79152989f905ee317b9783429473  bovo-24.08.1.tar.xz
 "

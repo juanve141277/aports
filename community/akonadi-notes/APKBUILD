@@ -4,11 +4,10 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=akonadi-notes
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="Libraries and daemons to implement management of notes"
-# armhf blocked by extra-cmake-modules
-arch="all !armhf"
+arch="all"
 url="https://community.kde.org/KDE_PIM"
 license="LGPL-2.0-or-later"
 depends_dev="
@@ -41,5 +40,5 @@ package() {
 }
 
 sha512sums="
-d5a08d25a2f32196e53e3bd0a75e8919020b8d52a469438d62b27e0ff782e04d692684395a0664a5c87bba288d3c243f38498fc5494ebf53041baf095a573192  akonadi-notes-24.05.2.tar.xz
+86d16bfcdc8f3da39a1eafe5e4f04d2981128ba91ac478c6ec5969ff779d51ae826fb6e61e0c282f5e0d888f891eb3536bd74924ef01f5064245c68ada7a91f5  akonadi-notes-24.08.1.tar.xz
 "

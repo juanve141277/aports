@@ -1,8 +1,8 @@
 # Contributor: Stuart Cardall <developer@it-offshore.co.uk>
 # Maintainer: Patrycja Rosa <alpine@ptrcnull.me>
 pkgname=xpra
-pkgver=5.0.6
-pkgrel=1
+pkgver=6.1.2
+pkgrel=0
 pkgdesc="Xpra is 'screen for X' & allows you to run X programs, usually on a remote host over SSH or encrypted tcp"
 url="https://xpra.org"
 arch="all"
@@ -54,6 +54,7 @@ makedepends="
 	python3-dev
 	x264-dev
 	x265-dev
+	xxhash-dev
 	"
 subpackages="$pkgname-openrc $pkgname-doc $pkgname-tests::noarch $pkgname-pyc"
 options="!check"
@@ -91,5 +92,5 @@ tests() {
 }
 
 sha512sums="
-ab24b894d24dda004d2c290f4fb33ddb795eb786faf114a49b5c4f4b3a54e3fc63177873e36227b37c6e0365f8748f59870a1e5716f7aa75f4eec22d1ccac961  xpra-5.0.6.tar.xz
+c4622e2079555a9cda289e5be071c18bd10e05c6d69e7bf587f52f9cd38020b5b4ad547a581e7a66f4c318294ba2e5a62ff7b3f1c5270ad205f325e30078f79e  xpra-6.1.2.tar.xz
 "

@@ -4,12 +4,12 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=plasma-welcome
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="A friendly onboarding wizard for Plasma"
 # armhf blocked by qt6-qtdeclarative
-# ppc64le, s390x, riscv64 and loongarch64 blocked by qt6-qtwebengine -> kaccounts-integration
-arch="all !armhf !ppc64le !s390x !riscv64 !loongarch64"
+# ppc64le, s390x, and riscv64 blocked by qt6-qtwebengine -> kaccounts-integration
+arch="all !armhf !ppc64le !s390x !riscv64"
 url="https://kde.org/plasma-desktop/"
 license="GPL-2.0-or-later"
 depends="kirigami"
@@ -22,7 +22,7 @@ makedepends="
 	kdeclarative-dev
 	ki18n-dev
 	kio-dev
-	kirigami-addons-dev	
+	kirigami-addons-dev
 	kirigami-dev
 	knewstuff-dev
 	knotifications-dev
@@ -42,7 +42,7 @@ case "$pkgver" in
 	*) _rel=stable;;
 esac
 _repo_url="https://invent.kde.org/plasma/plasma-welcome.git"
-source="https://download.kde.org/stable/plasma/$pkgver/plasma-welcome-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/plasma-welcome-$pkgver.tar.xz"
 subpackages="$pkgname-lang"
 
 build() {
@@ -62,5 +62,5 @@ package() {
 }
 
 sha512sums="
-3bf205eb5f2f38b1a10a3d569a781bdb8294b6112b7fccc3c37d6eafb48ac51ed72cdf2e1b73684c03ebd2aa98c3783f18e20ab5de86c4ebbaf167f7339a499c  plasma-welcome-6.1.2.tar.xz
+45d3166d40cba35ffc6f0fa22a01b36c5034b92f0a4a560721520201594e0dd38e6372ffe05a84957a3279fa1691d80f3ae1fc3ed97687b9526f8093dfa1bbad  plasma-welcome-6.2.0.tar.xz
 "

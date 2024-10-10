@@ -4,11 +4,11 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=gwenview
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
-# ppc64le, s390x, riscv64 and loongarch64 blocked by qt6-qtwebengine -> purpose
-arch="all !armhf !ppc64le !s390x !riscv64 !loongarch64"
+# ppc64le, s390x, and riscv64 blocked by qt6-qtwebengine -> purpose
+arch="all !armhf !ppc64le !s390x !riscv64"
 url="https://kde.org/applications/graphics/org.kde.gwenview"
 pkgdesc="Fast and easy to use image viewer by KDE"
 license="GPL-2.0-only"
@@ -79,5 +79,5 @@ package() {
 }
 
 sha512sums="
-3c0cc7faa2c7f65b4146a0c7e4a1689ed7629510c9afd4fa891e422ad379e25fd6367e02326cf3721e7862d56661759d0fc9afa37d4cd0392d917d44ef8110e6  gwenview-24.05.2.tar.xz
+17a67a11a611a39c9ab0389c8a931fcd3f48ffd6c01e13c2ba6dd3dedc630fe65c6a0fd42f7a7c1ce16887fe8b6b9fb94390704ea3f53a152a40eb665d600203  gwenview-24.08.1.tar.xz
 "

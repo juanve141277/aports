@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=kservice
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Advanced plugin and service introspection"
 arch="all !armhf" # armhf blocked by extra-cmake-modules
@@ -62,5 +62,5 @@ package() {
 }
 
 sha512sums="
-2f81974f9b68abd489659346356abb17828319881ca94a689ef044f65f84efe8dfbd5c3f30148d6a602c30a239e1689baf770081a1f076d1d8f5b55f3e53f785  kservice-6.3.0.tar.xz
+b25f22beb5ec4049d4beff73e3da13fd0117c0276a07edc20f2a2e8bb5618c6bc48f26e18831b99b4db2980fb81d28dd3d2f6013231f3530604d3214d36f6706  kservice-6.6.0.tar.xz
 "

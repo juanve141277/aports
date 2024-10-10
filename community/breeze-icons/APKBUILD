@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=breeze-icons
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Breeze icon themes"
 arch="all !armhf" # armhf blocked by extra-cmake-modules
@@ -42,7 +42,7 @@ build() {
 }
 
 check() {
-	ctest --test-dir build --output-on-failure -E '(dupe|symlink)'
+	ctest --test-dir build --output-on-failure
 }
 
 package() {
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-4678467c287089e7dd3a890bf56cdea1dbeea7a659960b037fa1e923bfe28af3fa0aa2b6cacda31644f98b7a81cd20effe4ad08d30cbfc48ed467d71b1586315  breeze-icons-6.3.0.tar.xz
+d88fe99340d58a4ba65fccc773087e6536e70d5b8279606e39bf28eaaced3317434d204c9d4338b207cc5a2607f775b181cc531da33024a67fa3e465bd9701bf  breeze-icons-6.6.0.tar.xz
 "

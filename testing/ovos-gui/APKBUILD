@@ -1,8 +1,8 @@
 # Contributor: Bart Ribbers <bribbers@disroot.org>
 # Maintainer: Bart Ribbers <bribbers@disroot.org>
 pkgname=ovos-gui
-pkgver=0.0.3_alpha5
-pkgrel=1
+pkgver=0.2.1
+pkgrel=0
 pkgdesc="ovos-core metapackage for gui daemon"
 url="https://github.com/OpenVoiceOS/ovos-gui"
 # loongarch64: blocked by py3-ovos-plugin-manager
@@ -22,8 +22,7 @@ makedepends="
 	"
 checkdepends="py3-pytest"
 subpackages="$pkgname-pyc"
-source="$pkgname-$pkgver.tar.gz::https://github.com/OpenVoiceOS/ovos-gui/archive/refs/tags/V${pkgver//_alpha/a}.tar.gz"
-builddir=$srcdir/ovos-gui-${pkgver//_alpha/a}
+source="$pkgname-$pkgver.tar.gz::https://github.com/OpenVoiceOS/ovos-gui/archive/refs/tags/$pkgver.tar.gz"
 
 build() {
 	gpep517 build-wheel \
@@ -43,5 +42,5 @@ package() {
 }
 
 sha512sums="
-1cb8ceba3ad53dfde671b492a76bd3b3d24560a598fccc80d8254dde35e7d8b2b9446cdd56b1e8042c72695841af83a5bd7b3ee121a387f0a89213719b431ebb  ovos-gui-0.0.3_alpha5.tar.gz
+a0209b1b6eb0363c741bad92dc667bdb0a333092a5e261a513b11622e2d0d926bf7c5d63d805b53163c978137d6bcf545f9731db56be0444603f6d1327f4bac7  ovos-gui-0.2.1.tar.gz
 "

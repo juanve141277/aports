@@ -1,7 +1,7 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=evolution
-pkgver=3.52.2
+pkgver=3.54.0
 pkgrel=0
 pkgdesc="evolution mail client"
 url="https://projects.gnome.org/evolution"
@@ -67,5 +67,5 @@ package() {
 }
 
 sha512sums="
-03db78da682216ccf96e873968c284ff1c52211d74c0d121c853747075d591d39d8b8be46dfbe9aab289ad10adff71a4cef382e23d6c577ac6b7dfd2c0c350be  evolution-3.52.2.tar.xz
+03c715aeaab5e4728467f378ae4609726ea4b66ecf2975d7f94897e1cdddb5a89dd4a6cdc49b6661874ab9f20f82ce6641cfdb463272708b2adabcd89cfa1ff1  evolution-3.54.0.tar.xz
 "

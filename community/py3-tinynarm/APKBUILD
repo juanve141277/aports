@@ -1,8 +1,8 @@
 # Contributor: Iztok Fister, Jr. <iztok@iztok-jr-fister.eu>
 # Maintainer: Iztok Fister, Jr. <iztok@iztok-jr-fister.eu>
 pkgname=py3-tinynarm
-pkgver=0.2.1
-pkgrel=1
+pkgver=0.3.1
+pkgrel=0
 pkgdesc="Simplify numerical association rule mining"
 url="https://gitlab.com/firefly-cpp/tinynarm"
 arch="noarch"
@@ -35,5 +35,5 @@ package() {
 }
 
 sha512sums="
-369d6b173c1b249dfd877c6fe55ac5cc9e114f7f0afb946b3af6c228da7d6fb86a541c533ad9f612e91fdcd7c6171c3bb4c2736d1088c77ea0b529255abcef5c  py3-tinynarm-0.2.1.tar.gz
+b1bc7613f82e8cfbbd2f6a09b7099b3617bbc41b46e2f07909513dbfa2c84fdfd3490aabc80a12e086359dd3d1e0f0b5667008c9b811974464775fb810c6db6e  py3-tinynarm-0.3.1.tar.gz
 "

@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kleopatra
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 arch="all !armhf !s390x"
 url="https://www.kde.org/applications/utilities/kleopatra/"
@@ -66,5 +66,5 @@ package() {
 }
 
 sha512sums="
-2071968799d811c9653e92f6cda9f265ce08cb3fd5f966ede2b524a94a6c726ab0f32892f62072a14f67d245d414670d61dbd68d7346b1a6530b95dc5270cc60  kleopatra-24.05.2.tar.xz
+f360ca9cb5547ea6f29042ccf5550145c8d5b7ae6510f63be6f98e33ad14de013fef7484f193a34152c2f6e11a0846d316c179750ab773295ccf50002f4a60c8  kleopatra-24.08.1.tar.xz
 "

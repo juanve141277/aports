@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=kimap
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="Job-based API for interacting with IMAP servers"
 # armhf blocked by extra-cmake-modules
@@ -45,5 +45,5 @@ package() {
 }
 
 sha512sums="
-5c01b2a1df4dd96c5884dca1bdeb05f445061fb82b67233c80a2f17c688ba3ae97f9a03689ab5032ed73ff2156c65cc2bf60c6553039d37fc94b9e3c967aa7a7  kimap-24.05.2.tar.xz
+d0436ee1e8f92fa1ead0aafb2c7164cb927dc556174d675450cd5327591d6b029031c26213fa6f2716c0e6f0579d5637f4f41d29e06447bc4ec33dffbe7993d1  kimap-24.08.1.tar.xz
 "

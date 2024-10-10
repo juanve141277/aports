@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=wacomtablet
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="GUI for Wacom Linux drivers that supports different button/pen layout profiles"
 # armhf blocked by qt6-qtdeclarative
@@ -35,7 +35,11 @@ makedepends="
 checkdepends="xvfb-run"
 subpackages="$pkgname-lang $pkgname-doc"
 _repo_url="https://invent.kde.org/system/wacomtablet.git"
-source="https://download.kde.org/stable/plasma/$pkgver/wacomtablet-$pkgver.tar.xz"
+case "$pkgver" in
+	*.90*) _rel=unstable;;
+	*) _rel=stable;;
+esac
+source="https://download.kde.org/$_rel/plasma/$pkgver/wacomtablet-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -G Ninja \
@@ -54,5 +58,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-4d03efe7f384e9a2a8a0e6439b8189107f1f5ff17ffdc3c6c07c0c3ae3c4d899b54b4bb5bd2d8f27b53812e476e75259ac54592ea715ce26250ec4206bc067c5  wacomtablet-6.1.2.tar.xz
+573fc2a9dde52aeb127ae76b408db1b58fde17b46dcd99fa9ab1f5fe8eec39849f8c2794cfc099178d0ff3b9bcd0d9a4ce1c2ca7b33a463fbcc6b5528ce66ad2  wacomtablet-6.2.0.tar.xz
 "

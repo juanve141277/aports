@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=kjobwidgets
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Widgets for tracking KJob instances"
 arch="all !armhf" # armhf blocked by extra-cmake-modules
@@ -44,5 +44,5 @@ package() {
 }
 
 sha512sums="
-4d9bc5f16b4cd733ed077e6e48ac331c2734d1a0b41717ba24d65625a13007d8e4f77e19f172dc3667cbdc965a300a0554fa33e377e25bbcfd40868bbfc6dfff  kjobwidgets-6.3.0.tar.xz
+0840bbe48d4f04bb3c4749445fcd74a254a4fb440f01dfa951df8f15da94b9e5e6389661e48e41c2fff38c72aacc48c70e3e271fb553adb053c3bda7a44d8c00  kjobwidgets-6.6.0.tar.xz
 "

@@ -1,7 +1,7 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
 # Maintainer: team/phosh <newbyte@postmarketos.org>
 pkgname=feedbackd
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=0
 pkgdesc="Daemon to provide haptic, LED, and audio feedback triggered by application events"
 url="https://source.puri.sm/Librem5/feedbackd"
@@ -29,6 +29,7 @@ build() {
 	abuild-meson \
 		-Db_lto=true \
 		-Dgtk_doc=true \
+		-Dudev=true \
 		. output
 	meson compile -C output
 }
@@ -39,10 +40,8 @@ check() {
 
 package() {
 	DESTDIR="$pkgdir" meson install --no-rebuild -C output
-	install -Dm644 "$builddir"/debian/feedbackd.udev \
-		"$pkgdir"/usr/lib/udev/rules.d/90-feedbackd.rules
 }
 
 sha512sums="
-43d6f6cd84ae6ebfd0ed0442080f80e75a89bb1a56bcbc9bf9cb357d6ac680fbd6e0d487ef89f8759f3093b09bedc427cba0958a761c4307bcd3633bd8d8f26e  feedbackd-0.4.0.tar.xz
+a6163b2e777a0e7ca3f8fa4b2c43d9dec3f9d0b6c7dab7031b7105686b5d100c0ec68f80ea9e98f2376452a868421d5e2a3a238d3e0721ca5f3b04882b7a5232  feedbackd-0.5.0.tar.xz
 "

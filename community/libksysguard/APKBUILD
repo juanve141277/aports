@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=libksysguard
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="KDE system monitor library"
 # armhf blocked by extra-cmake-modules
@@ -46,7 +46,7 @@ case "$pkgver" in
 esac
 subpackages="$pkgname-dev $pkgname-lang"
 _repo_url="https://invent.kde.org/plasma/libksysguard.git"
-source="https://download.kde.org/stable/plasma/$pkgver/libksysguard-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/libksysguard-$pkgver.tar.xz"
 
 replaces="ksysguard<5.22"
 
@@ -67,5 +67,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-50a066ddf3e490cac107956fd23456c07991f47acc2e1ffdaff81f98be8cc104ef496508a2941f913c6dc80e51af3629c0fb1be004733442fb0820af4f24b847  libksysguard-6.1.2.tar.xz
+b80488b7e7eed1e24d427fe7cf9d782549ff22ef83f2ea502e7c2d5b1bea7689bd759affc5d5bbec4cb85774a814bda466332a187cfaecb648080c56c552860d  libksysguard-6.2.0.tar.xz
 "

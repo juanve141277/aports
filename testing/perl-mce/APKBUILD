@@ -2,7 +2,7 @@
 # Contributor: Timo Teräs <timo.teras@iki.fi>
 # Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=perl-mce
-pkgver=1.897
+pkgver=1.900
 pkgrel=0
 #_pkgreal is used by apkbuild-cpan to find modules at MetaCpan
 _pkgreal=MCE
@@ -41,5 +41,5 @@ doc() {
 }
 
 sha512sums="
-93a27019aa6fea08a7354b13408f6bb27514b2faa7f3d81b0445c8fb868e2c100f233b88c2dd7f7fb879d2f543f52142104352b8e8f14baba83934d062735d23  MCE-1.897.tar.gz
+b9924275d478dfeffbf739744da19806cf6a51d5b9ee0038df02b39318cbf28cc026b8d05d0c9c6f0381ae93f39573a307f741f595bc1558c34bf2a7e35b5845  MCE-1.900.tar.gz
 "

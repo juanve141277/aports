@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=filelight
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -44,5 +44,5 @@ package() {
 }
 
 sha512sums="
-ac777ffb76952bf75a1a8020a38da91f4819f32696567b489b1e857f5c93adf495a3f5cd40054668b32b3414100c1bfa725b2fad3a11d78a357b7d6c861662b5  filelight-24.05.2.tar.xz
+af210d7a499d8ed2ac50fbb317e25517920b96eb72a1b6bc7ada337d46442dd7acf8744cda7581e68d8b293223d18154c95089d9886d5e7747bfc85be92bd37b  filelight-24.08.1.tar.xz
 "

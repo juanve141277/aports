@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=plasma-sdk
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="Applications useful for Plasma Development"
 # armhf blocked by qt6-qtdeclarative
@@ -46,7 +46,7 @@ case "$pkgver" in
 esac
 subpackages="$pkgname-doc $pkgname-lang $pkgname-zsh-completion"
 _repo_url="https://invent.kde.org/plasma/plasma-sdk.git"
-source="https://download.kde.org/stable/plasma/$pkgver/plasma-sdk-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/plasma-sdk-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -G Ninja \
@@ -66,5 +66,5 @@ package() {
 }
 
 sha512sums="
-efd01bb9ab66bcd30c1b5b1d69a497fe1a459e5867b388fe16ea30c1cb8e739498f9f475d65834aa9c14913321611e2ff4ba97b18271d0af99da6257690b606f  plasma-sdk-6.1.2.tar.xz
+cb62e757deae57eb240069acca4e04fac7346bf4f32f1a37a8b666b7e2df74d6a6cf99fd309d5c56ea34c56f8b13b6b902607e726d54966540b4aca109106eb1  plasma-sdk-6.2.0.tar.xz
 "

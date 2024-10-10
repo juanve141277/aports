@@ -1,0 +1,50 @@
+# Maintainer: Antoine Martin (ayakael) <dev@ayakael.net>
+# Contributor: Antoine Martin (ayakael) <dev@ayakael.net>
+pkgname=py3-slack-sdk
+#_pkgreal is used by apkbuild-pypi to find modules at PyPI
+_pkgreal=slack-sdk
+pkgver=3.33.1
+pkgrel=0
+arch="noarch"
+pkgdesc="The Slack API Platform SDK for Python"
+url="https://pypi.python.org/project/slack_sdk"
+license="MIT"
+depends="
+	py3-aiohttp
+	py3-aiodns
+	"
+makedepends="
+	py3-setuptools
+	py3-wheel
+	py3-gpep517
+	"
+checkdepends="
+	py3-flask
+	py3-flask-sockets
+	py3-moto
+	"
+options="!check" # Missing checkdepend
+source="$pkgname-$pkgver.tar.gz::https://pypi.io/packages/source/s/slack_sdk/slack_sdk-$pkgver.tar.gz"
+builddir="$srcdir"/slack_sdk-$pkgver
+subpackages="$pkgname-pyc"
+replaces=py3-slack_sdk # Backwards compatibility
+provides=py3-slack_sdk=$pkgver-r$pkgrel # Backwards compatibility
+
+build() {
+	gpep517 build-wheel \
+		--wheel-dir .dist \
+		--output-fd 3 3>&1 >&2
+}
+
+check() {
+	PYTHONPATH="$builddir" pytest -v
+}
+
+package() {
+	python3 -m installer -d "$pkgdir" \
+		.dist/*.whl
+}
+
+sha512sums="
+f94f621a021022840a9dd9cd940ab112da091f7551a2f1d957f32acd74fcd453eda9c16dc7d7341c14db43d66508a3ae1c901531f4d5ae811428a5e9071a047a  py3-slack-sdk-3.33.1.tar.gz
+"

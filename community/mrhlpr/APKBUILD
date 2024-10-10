@@ -1,7 +1,7 @@
 # Contributor: Oliver Smith <ollieparanoid@postmarketos.org>
 # Maintainer: Oliver Smith <ollieparanoid@postmarketos.org>
 pkgname=mrhlpr
-pkgver=1.4.0
+pkgver=1.4.1
 pkgrel=0
 pkgdesc="postmarketOS tools for interacting with gitlab MRs"
 url="https://gitlab.com/postmarketOS/mrhlpr"
@@ -27,6 +27,8 @@ build() {
 package() {
 	python3 -m installer -d "$pkgdir" \
 		.dist/*.whl
+	install -Dm755 "$builddir"/mrtest/mrtest_nag.sh \
+		-t "$pkgdir"/etc/apk/commit_hooks.d/
 }
 
 common() {
@@ -40,9 +42,10 @@ mrtest() {
 	depends="mrhlpr-common=$pkgver-r$pkgrel"
 	amove \
 		usr/lib/python3*/site-packages/mrtest \
-		usr/bin/mrtest
+		usr/bin/mrtest \
+		etc/apk/commit_hooks.d/mrtest_nag.sh
 }
 
 sha512sums="
-d123819ac04cd9dc99433611c1dfc43105f3a602d70da019c73bd29f0e776a619ba7427baafeed1f27e0f59b539e5b2539ad9f2e1bc920e5097634858679a48c  mrhlpr-1.4.0.tar.gz
+faf364767bd5fdb3b39194918212bd4e932d8248eab7371484db6a5c5437798e6098d8f33a95543098e4e939de784ade02f876e700ed182025207a6ef354b948  mrhlpr-1.4.1.tar.gz
 "

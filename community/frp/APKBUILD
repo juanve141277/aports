@@ -1,11 +1,11 @@
 # Contributor: wener <wenermail@gmail.com>
 # Maintainer: wener <wenermail@gmail.com>
 pkgname=frp
-pkgver=0.58.1
-pkgrel=2
+pkgver=0.60.0
+pkgrel=1
 pkgdesc="A fast reverse proxy to help you expose a local server behind a NAT or firewall to the internet."
 url="https://github.com/fatedier/frp"
-arch="all !loongarch64"
+arch="all"
 license="Apache-2.0"
 makedepends="go"
 subpackages="$pkgname-openrc"
@@ -16,6 +16,7 @@ source="https://github.com/fatedier/frp/archive/v$pkgver/frp-$pkgver.tar.gz
 	frps.initd
 	frps.confd
 	"
+options="net" # go dependencies
 
 export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
 export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
@@ -44,7 +45,7 @@ package() {
 }
 
 sha512sums="
-809e86e9cd2cb67ae338b2584c0c8f5d4f01104cc7725826743f48eb5c893bce9cd678bcd90e04953bb6bfc6523fcf400c6bc1bdf03ff335666b05af5e0c4b55  frp-0.58.1.tar.gz
+4c86b91a28b58ce5b681e5f8c886efd57a41fb6ac92606facce0b6f6f6cbd6cf6f789209252455bc6bc6a3ad043f2470040ac84b893926653cc036b40907e60c  frp-0.60.0.tar.gz
 abb4c2ae463750e4d1a1f22d8bb7ad5a37190c1664aeae471b06474f47158ecfdc7ce53141f82baacfac5ee601353600277e5b71079956d0f20dbc03ef38da00  enable-cgo.patch
 a424d59a223c7bf675d20352da7a80436214d779f2ff7b284cbf8a40272b773e87954c081bc0c2a99bad999814a68f8ec2f79b31314fb375457395100125ef98  frpc.initd
 ec6298b39a3804deee2e97b879f00c65f6cc6891e969fec7f8440decbba75451e97b54a8f8325b36ea2e5cff9a5d43f2cbdd994dcff5df91e45e13269133d4de  frpc.confd

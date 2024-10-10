@@ -3,7 +3,7 @@
 pkgname=texlive
 pkgver=20240210.69778
 _commit=8fc7b0ba764da3d30d18662dd7ea5a97abced38b
-pkgrel=2
+pkgrel=4
 pkgdesc="Comprehensive TeX document production system"
 url="https://tug.org/texlive/"
 # ppc64le: fatal error: mplib.h: No such file or directory
@@ -14,10 +14,12 @@ depends="
 	ghostscript
 	perl
 	texmf-dist>=2024.0
+	texmf-dist-latex>=2024.0
 	"
 _xetex_deps="
 	icu-data-full
 	texmf-dist-xetex
+	texlive-dvi
 	"
 makedepends="
 	autoconf
@@ -51,88 +53,30 @@ triggers="$pkgname.trigger=/usr/share/texmf-dist"
 subpackages="
 	$pkgname-dbg
 	$pkgname-dev
-	$pkgname-context:context
+	$pkgname-binextra:_binextra:noarch
+	$pkgname-langextra:_langextra:noarch
+	$pkgname-context:_context
 	$pkgname-doc
-	$pkgname-dvi:dvi
+	$pkgname-dvi:_dvi
 	$pkgname-full:_subpkg_full:noarch
 	$pkgname-most:_subpkg_most:noarch
-	$pkgname-luatex:lua
-	$pkgname-xetex:xetex
-	libsynctex
-	xdvik:xdvi
+	$pkgname-luatex:_luatex
+	$pkgname-xetex:_xetex
+	libsynctex:_libsynctex
+	xdvik:_xdvi
 	"
 source="
 	$pkgname-$pkgver.tar.gz::https://github.com/TeX-Live/texlive-source/archive/$_commit.tar.gz
+
+	texmfmp-fix-format-specifier.patch
+	fix-fortify-string.patch
+	fix-incompatible-ptr-types.patch
 	"
 builddir="$srcdir"/texlive-source-$_commit
 
 # secfixes:
 #   20230506.66984-r0:
 #     - CVE-2023-32700
-
-_dvi="
-	afm2tfm
-	bbox
-	chkdvifont
-	dosepsbin
-	dvi2fax
-	dviasm
-	dvibook
-	dviconcat
-	dvicopy
-	dvidvi
-	dvigif
-	dvihp
-	dviinfox
-	dvilj
-	dvilj2p
-	dvilj4
-	dvilj4l
-	dvilj6
-	dvilualatex
-	dvilualatex-dev
-	dviluatex
-	dvipdfm
-	dvipdfmx
-	dvipdft
-	dvipng
-	dvipos
-	dvips
-	dvired
-	dviselect
-	dvispc
-	dvitodvi
-	dvitomp
-	dvitype
-	epsffit
-	epspdf
-	epspdftk
-	epstopdf
-	extractres
-	gftodvi
-	includeres
-	odvicopy
-	odvitype
-	pdvitomp
-	pdvitype
-	ps2eps
-	ps2frag
-	ps2pk
-	ps4pdf
-	psbook
-	psjoin
-	pslatex
-	psnup
-	psresize
-	psselect
-	pst2pdf
-	pstops
-	purifyeps
-	repstopdf
-	updvitomp
-	updvitype
-	xdvipdfmx
-	"
 
 prepare() {
 	default_prepare
@@ -244,6 +188,15 @@ _install() {
 		export PATH="$destdir/usr/bin:$PATH"
 		export LD_LIBRARY_PATH="$destdir/usr/lib:$LD_LIBRARY_PATH"
 		texlinks -f /usr/share/texmf-dist/web2c/fmtutil.cnf "$destdir"/usr/bin
+
+		# Remove created links for targets we don't provide
+		local broken_links
+		broken_links="
+			htcontext
+			"
+		for cmd in $broken_links; do
+			rm "$destdir/usr/bin/$cmd"
+		done
 
 		# Provide ConTeXt executables by hand
 		cat > "$destdir/usr/bin/mtxrun" << EOF
@@ -418,13 +371,13 @@ package() {
 	_install "$pkgdir"
 }
 
-libsynctex() {
+_libsynctex() {
 	pkgdesc="Library for synchronization between TeX files and resulting file"
 	depends="" # don't depend on perl/texmf-dist
 	amove usr/lib/libsynctex.so.*
 }
 
-xetex() {
+_xetex() {
 	# Split off XeTeX because it depends on graphite/harfbuzz/icu
 	pkgdesc="TeX typesetting engine supporting modern typography and bidirectional text"
 	depends="$pkgname $_xetex_deps"
@@ -434,29 +387,107 @@ xetex() {
 	mv "$pkgdir"/usr/bin/*xelatex* "$subpkgdir"/usr/bin/
 }
 
-dvi() {
+_dvi() {
 	pkgdesc="Tools for dvi based workflow (e.g. dvips)"
 	depends="$pkgname"
 
+	local cmds
+	cmds="
+		afm2tfm
+		bbox
+		chkdvifont
+		dosepsbin
+		dvi2fax
+		dviasm
+		dvibook
+		dviconcat
+		dvicopy
+		dvidvi
+		dvigif
+		dvihp
+		dviinfox
+		dvilj
+		dvilj2p
+		dvilj4
+		dvilj4l
+		dvilj6
+		dvilualatex
+		dvilualatex-dev
+		dviluatex
+		dvipdfm
+		dvipdfmx
+		dvipdft
+		dvipng
+		dvipos
+		dvips
+		dvired
+		dviselect
+		dvispc
+		dvitodvi
+		dvitomp
+		dvitype
+		ebb
+		epsffit
+		epspdf
+		epspdftk
+		epstopdf
+		extractbb
+		extractres
+		gftodvi
+		includeres
+		odvicopy
+		odvitype
+		pdvitomp
+		pdvitype
+		ps2eps
+		ps2frag
+		ps2pk
+		ps4pdf
+		psbook
+		psjoin
+		pslatex
+		psnup
+		psresize
+		psselect
+		pst2pdf
+		pstops
+		purifyeps
+		repstopdf
+		updvitomp
+		updvitype
+		xdvipdfmx
+		"
+
 	install -d -m 0755 "$subpkgdir"/usr/bin
-	for tool in $_dvi; do
-		amove "usr/bin/$tool"
+	for cmd in $cmds; do
+		amove "usr/bin/$cmd"
 	done
 }
 
-lua() {
+_luatex() {
 	pkgdesc="LuaTeX is an extended version of pdfTeX, scriptable in Lua"
-	depends="bash $pkgname"  # lua2dox_filter is a bash script
+	# bash: lua2dox_filter is a bash script
+	# citeproc-lua: texmf-dist-bibtexextra
+	# luafindfont: texmf-dist-fontutils
+	# luaotfload-tool: texmf-dist-luatex
+	depends="
+		bash
+		texmf-dist-bibtexextra
+		texmf-dist-fontutils
+		texmf-dist-luatex
+		$pkgname
+		"
 
 	mkdir -p "$subpkgdir" && cd "$subpkgdir"
 
 	install -d -m 0755 usr/bin usr/lib
 
-	mv "$pkgdir"/usr/bin/*lua* "$subpkgdir"/usr/bin/
-	mv "$pkgdir"/usr/lib/lib*lua*.so.* "$subpkgdir"/usr/lib/
+	amove usr/bin/optex
+	amove usr/bin/*lua*
+	amove usr/lib/lib*lua*.so.*
 }
 
-xdvi() {
+_xdvi() {
 	# currently, xdvi needs a number of files and scripts from texlive;
 	# we split it off so that it doesn't drag in X and Motif.
 	depends="texlive"
@@ -470,7 +501,7 @@ xdvi() {
 	mv "$pkgdir"/usr/bin/xdvi "$pkgdir"/usr/bin/xdvi-* usr/bin/
 }
 
-context() {
+_context() {
 	pkgdesc="ConTeXt is a general-purpose document processor derived from TeX"
 	depends="$pkgname $pkgname-luatex texmf-dist-context"
 	triggers="$pkgname-context.trigger=/usr/share/texmf-dist"
@@ -491,10 +522,147 @@ context() {
 	)
 }
 
+_binextra() {
+	pkgdesc="Symbolic links exposing texmf-dist-binextra tools to $PATH"
+	depends="$pkgname texmf-dist-binextra"
+
+	local cmds
+	cmds="
+		a2ping
+		a5toa4
+		adhocfilelist
+		allcm
+		allec
+		allneeded
+		arara
+		arlatex
+		bundledoc
+		checklistings
+		chklref
+		chkweb
+		cllualatex
+		cluttex
+		clxelatex
+		ctan-o-mat
+		ctanbib
+		ctanify
+		ctanupload
+		de-macro
+		depythontex
+		deweb
+		digestif
+		dtxgen
+		e2pall
+		edtx2dtx
+		findhyph
+		fragmaster
+		git-latexdiff
+		installfont-tl
+		ketcindy
+		kpsepath
+		kpsetool
+		kpsewhere
+		kpsexpand
+		latex-git-log
+		latex-papersize
+		latex2man
+		latex2nemeth
+		latexdef
+		latexdiff
+		latexdiff-vc
+		latexfileversion
+		latexindent
+		latexpand
+		latexrevise
+		listings-ext.sh
+		llmk
+		ltxfileinfo
+		ltximg
+		make4ht
+		match_parens
+		mkjobtexmf
+		optexcount
+		pamphletangler
+		pdfbook2
+		pdfcrop
+		pdfjam
+		pdflatexpicscale
+		pdftex-quiet
+		pdfxup
+		pfarrei
+		pkfix
+		pkfix-helper
+		pythontex
+		rpdfcrop
+		runtexshebang
+		spix
+		srcredact
+		sty2dtx
+		tex4ebook
+		texaccents
+		texblend
+		texconfig
+		texconfig-dialog
+		texconfig-sys
+		texcount
+		texdef
+		texdiff
+		texdirflatten
+		texdoc
+		texdoctk
+		texfot
+		texlinks
+		texliveonfly
+		texloganalyser
+		texlogfilter
+		texlogsieve
+		texosquery
+		texosquery-jre5
+		texosquery-jre8
+		texplate
+		tlcockpit
+		typeoutfileinfo
+		xindex
+		"
+
+	for cmd in $cmds; do
+		amove usr/bin/$cmd
+	done
+}
+
+_langextra() {
+	pkgdesc="Symbolic links exposing texmf-dist-lang tools to $PATH"
+	depends="$pkgname texmf-dist-lang"
+
+	local cmds
+	cmds="
+		cjk-gs-integrate
+		convbkmk
+		ebong
+		jamo-normalize
+		jfmutil
+		kanji-config-updmap
+		kanji-config-updmap-sys
+		kanji-config-updmap-user
+		kanji-fontmap-creator
+		komkindex
+		mkgrkindex
+		ptex2pdf
+		rubibtex
+		rumakeindex
+		ttf2kotexfont
+		"
+
+	for cmd in $cmds; do
+		amove usr/bin/$cmd
+	done
+}
+
 _subpkg_full() {
 	pkgdesc="A complete TeX distribution"
 	depends="
 		$pkgname
+		$pkgname-binextra
 		$pkgname-context
 		$pkgname-dvi
 		$pkgname-luatex
@@ -514,6 +682,7 @@ _subpkg_most() {
 		$pkgname-luatex
 		$pkgname-xetex
 		texmf-dist-most
+		cmd:biber
 		"
 
 	mkdir -p "$subpkgdir"
@@ -521,4 +690,7 @@ _subpkg_most() {
 
 sha512sums="
 519546a939f981c35d457f39fb57133e417fb6f87cc51ec4a55f0872fe332e62fd6d37e7436f06500e83d04a7b0653a57c7177510be4e2d2b9fcf0fe48d5d633  texlive-20240210.69778.tar.gz
+76c5385735cb19c926a2c15d1b972225bf9647df9749d60eb6ed0e9197d3d23ab76f944119f417f5e4598e8a2eacf8ca9f7c86baa1beada68fde0f44ee65da02  texmfmp-fix-format-specifier.patch
+7b3c6f1c452315efc32e6579e0a7e62496e4f62e204217ec2abaf3fa0296ab3b26fc91f2e3d43fd7358e9a3183610c3a8d38a28a978ff9ab626365dd893a1b4b  fix-fortify-string.patch
+00774cf34a6a98baecc9f8fdb2e35843b11a69203394788544cc7a8165d81f7c820a689e79b4a0a83e3d713565898fe33c7d32b31dae36ff81bce94e6073f754  fix-incompatible-ptr-types.patch
 "

@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=audiocd-kio
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-42e45c9f6bdd5ff79cee129663d21b5c4862ce927e61e91511abfe96f710f7cd62bcff1671e372da0adc97f8e751595fca491dbe482a21b0a494907f9cb01e71  audiocd-kio-24.05.2.tar.xz
+285a4006c8f768558c10386e4cd3ca4c8855d609e790a4061dd35127b28253c3121b8e9edf7a93894eadad1b8c8d64e72723ffa57e9be3ef908606a307113932  audiocd-kio-24.08.1.tar.xz
 "

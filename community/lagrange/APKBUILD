@@ -1,8 +1,8 @@
 # Contributor: Michał Polański <michal@polanski.me>
-# Maintainer: Michał Polański <michal@polanski.me>
+# Maintainer: mio <miyoyan@e.email>
 pkgname=lagrange
-pkgver=1.17.6
-pkgrel=1
+pkgver=1.18.1
+pkgrel=0
 pkgdesc="Beautiful Gemini client"
 url="https://gmi.skyjake.fi/lagrange"
 license="BSD-2-Clause"
@@ -14,7 +14,9 @@ makedepends="
 	libunistring-dev
 	libwebp-dev
 	mpg123-dev
+	ncurses-static
 	openssl-dev
+	opusfile-dev
 	pcre2-dev
 	samurai
 	sdl2-dev
@@ -31,6 +33,7 @@ build() {
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DENABLE_POPUP_MENUS=OFF \
 		-DENABLE_RESIZE_DRAW=OFF \
+		-DENABLE_TUI=ON \
 		-DENABLE_X11_XLIB=OFF \
 		-DTFDN_ENABLE_SSE41=OFF
 	cmake --build build
@@ -41,5 +44,5 @@ package() {
 }
 
 sha512sums="
-d5f03d995557c676b9b540315c1cfb636f72382928d98a3e6f8d516295658a656a253fdc05327fe78b5a7d30121677a257e4fbfa0bcaa6b4bc2cf9ef617d8f32  lagrange-1.17.6.tar.gz
+9b9415892d84df13247ac2a15f40f270172c3c18aeaa63d04efc596a5c30a51fe7b9c0a00448362a072843f217a427db289340e13752cb3979ad9ac28512ec83  lagrange-1.18.1.tar.gz
 "

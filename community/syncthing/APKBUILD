@@ -4,8 +4,8 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: Sertonix <sertonix@posteo.net>
 pkgname=syncthing
-pkgver=1.27.9
-pkgrel=1
+pkgver=1.27.12
+pkgrel=0
 pkgdesc="Open Source Continuous File Synchronization"
 url="https://syncthing.net/"
 arch="all"
@@ -18,7 +18,6 @@ subpackages="$pkgname-doc $pkgname-utils $pkgname-openrc"
 source="$pkgname-$pkgver.tar.gz::https://github.com/syncthing/syncthing/archive/v$pkgver.tar.gz
 	build-unset-CGO_ENABLED.patch
 	only-test-with-race-when-provided.patch
-	test-timeout.patch
 	$pkgname.initd
 	"
 options="chmod-clean net"
@@ -46,9 +45,7 @@ build() {
 }
 
 check() {
-	# shellcheck disable=2046
-	# very flake
-	go test $(go list ./lib/... ./cmd/... | grep -Ev '(lib/model)')
+	go test ./...
 }
 
 package() {
@@ -81,9 +78,8 @@ utils() {
 }
 
 sha512sums="
-c5d22496af42ae8187a33893d6cef37516f5754d576a92f4698bfe235fdaa6620db1b41eba0292bc50c8a83c1676cc9792a9f931d971c5aa9ce079544bfc6fdc  syncthing-1.27.9.tar.gz
+2e052b10bc005371dac17184624cf00194087df66d699c2693eb65998ccd70499c4db62997150381947bd8868700eb4fe2edc109427828a24bd3e37e5f8d3329  syncthing-1.27.12.tar.gz
 30c96641f073ba732d495e9df4b04a9f00ddb19439b4764c2aef07e4ec4a5f53ec6527210c76dc2d2af8f76a37666e44c57acd444206427a258c1b39b53ee5d0  build-unset-CGO_ENABLED.patch
 81bcb6b2e0956624b596201d1de24a3b6fcb10d08761f2c426081350b611295a7f4d47775d175f2ee5dbbb289b98bc022389fc9992f0d31bcdbfde855ceafaf8  only-test-with-race-when-provided.patch
-05039b2c80a2c365f1d76a51d57ae1ff00e69824d1afd4b9a0df82ef4bc401b6b2ff08a60acbf8d339f30a1353c430f9680eb0e8d402291937d2e02c20739e44  test-timeout.patch
-8c95d8794e10c97d6546a48b07af769e9c1b26870fcc53d524868ca6e57e96ad686ebcd988ddb2f355404cced81b9f19eeba99a7c832eb4641ff0066f7916749  syncthing.initd
+17da9c6e03efa3b43a4b46bfb85a7a63d393bbe5a8f431e4e6d86a6dcde6dbe0c536d7b29c007a1a5207534519dc87183f6f91e5596ea5e645cd702e4e2478b4  syncthing.initd
 "

@@ -1,7 +1,7 @@
 # Contributor: Alex Yam <alex@alexyam.com>
 # Maintainer: Sadie Powell <sadie@witchery.services>
 pkgname=inspircd
-pkgver=4.0.1
+pkgver=4.3.0
 pkgrel=0
 pkgdesc="internet relay chat daemon (ircd)"
 url="https://www.inspircd.org/"
@@ -13,13 +13,13 @@ makedepends="
 	argon2-dev
 	gnutls-dev
 	libpq-dev
-	rapidjson-dev
 	mariadb-dev
 	openldap-dev
 	pcre2-dev
 	perl
 	re2-dev
 	sqlite-dev
+	yyjson-dev
 	"
 subpackages="$pkgname-doc"
 options="!check" # no test suite
@@ -51,5 +51,5 @@ package() {
 }
 
 sha512sums="
-98d31ccdadb7d569b349fcb32a6f339e423d966c39fc1399179a0ed0913fac51ffc98be7600cde60a588ab49f2164c477081e3711c50ccef3b126f92c568ae48  inspircd-4.0.1.tar.gz
+dfbf045f2be452e18d0b24e35b140e55880cda123bdcbcf1ab1478c3a674efbc4a783d86aca248d7afb40835a672b4ef649c778430190b5df7cec020b236b76c  inspircd-4.3.0.tar.gz
 "

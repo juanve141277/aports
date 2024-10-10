@@ -1,13 +1,20 @@
 # Contributor: Leon Marz <main@lmarz.org>
 # Maintainer: Leon Marz <main@lmarz.org>
 pkgname=openxr
-pkgver=1.1.38
-pkgrel=0
+pkgver=1.1.41
+pkgrel=1
 pkgdesc="OpenXR loader library"
 url="https://khronos.org/openxr"
 arch="all"
 license="Apache-2.0"
-makedepends="cmake mesa-dev vulkan-loader-dev jsoncpp-dev samurai wayland-dev"
+makedepends="cmake
+	jsoncpp-dev
+	jsoncpp-static
+	mesa-dev
+	samurai
+	vulkan-loader-dev
+	wayland-dev
+	"
 subpackages="$pkgname-dev $pkgname-doc"
 source="$pkgname-$pkgver.tar.gz::https://github.com/KhronosGroup/OpenXR-SDK/archive/release-$pkgver.tar.gz
 	loongarch64-support.patch"
@@ -32,6 +39,6 @@ package() {
 }
 
 sha512sums="
-a95cf29a13c5aebf9e28ea3d0752a3282ecc5c08aedc2f167feb9753891c7e711ca6bb7d4b584385e468962592a464b9d5fdeb622d77cd3a9eba0d4ec5712199  openxr-1.1.38.tar.gz
+cb7097d7783a47c7afbd72f25774a5512d4e12b20e8afb1f75ecb51726a22483615da0ee9fdc37aeb7ac4b846e3cf8f3fb67d249b358f4a6ded16fb05e041dea  openxr-1.1.41.tar.gz
 b60c9e66d1f5c704bea4d9c61853d35e1130ae43b37f75f0228dc83a5ce68c208cac19bc5676cc3501116461c1fcfe50b5cdb27dcba8b269ddc2a8c8c299e8ff  loongarch64-support.patch
 "

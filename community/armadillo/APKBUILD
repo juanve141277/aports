@@ -1,8 +1,8 @@
 # Contributor: Holger Jaekel <holger.jaekel@gmx.de>
 # Maintainer: Holger Jaekel <holger.jaekel@gmx.de>
 pkgname=armadillo
-pkgver=12.8.2
-pkgrel=0
+pkgver=14.0.2
+pkgrel=1
 pkgdesc="C++ library for linear algebra & scientific computing"
 url="https://arma.sourceforge.net/"
 arch="all"
@@ -39,5 +39,5 @@ package() {
 }
 
 sha512sums="
-33bfe6f1fae2ef18ec3286742264dedd67730e47b5187568cb2fbe951286a5a8534a4b577894cc44415887241a46afb25b3fcf2b249ef15f9b71045e98fd0132  armadillo-12.8.2.tar.xz
+307dd25178670f2959c9516371e9cff77c9ba5411f32e08bc58d86707cf3f118311a84862d206ba6f106d86a124dcbc109e0835efb5bece28932a53fe2f2e352  armadillo-14.0.2.tar.xz
 "

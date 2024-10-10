@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=ktexteditor
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Advanced embeddable text editor"
 # armhf blocked by extra-cmake-modules
@@ -78,5 +78,5 @@ package() {
 }
 
 sha512sums="
-93dcd1e936a7866acf97f525d680e341db790b9dc86e85860ec596f8093e1fae4b3c41587ceb6d4254b5702b309c75f8165f59a6a2b1e72980b1773ffa45e695  ktexteditor-6.3.0.tar.xz
+bd27ab4f2776a48c2352c46a79e70df3bebc9e796a8b2ff0012ac1f049bce532dd8df6f808878a2f960fc85ff907b4088e20859bb143ffae86b18f284939ac1a  ktexteditor-6.6.0.tar.xz
 "

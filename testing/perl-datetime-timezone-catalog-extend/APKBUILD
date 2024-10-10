@@ -2,7 +2,7 @@
 # Contributor: Celeste <cielesti@protonmail.com>
 # Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=perl-datetime-timezone-catalog-extend
-pkgver=0.3.1
+pkgver=0.3.3
 pkgrel=0
 #_pkgreal is used by apkbuild-cpan to find modules at MetaCpan
 _pkgreal=DateTime-TimeZone-Catalog-Extend
@@ -10,7 +10,7 @@ pkgdesc="Extend DateTime::TimeZone catalog"
 url="https://metacpan.org/release/DateTime-TimeZone-Catalog-Extend/"
 arch="noarch"
 license="GPL-1.0-or-later OR Artistic-1.0-Perl"
-depends="perl perl-datetime-timezone-alias perl-nice-try"
+depends="perl perl-datetime-timezone-alias"
 checkdepends="perl-datetime-timezone"
 subpackages="$pkgname-doc"
 source="https://cpan.metacpan.org/authors/id/J/JD/JDEGUEST/DateTime-TimeZone-Catalog-Extend-v$pkgver.tar.gz"
@@ -35,5 +35,5 @@ package() {
 }
 
 sha512sums="
-26a52f76433c311ee91fc928608d533b73431b44a7243d0eb80246c38569f143727b91ac25e71295d2d770bb79be09607aa67027d3f74c1b49e016cd02acc9ca  DateTime-TimeZone-Catalog-Extend-v0.3.1.tar.gz
+dfbd29abd6684706803d8e5ab8746903b6ea3bab17b2e07030451259a387a82e841427c49f0d52e61b94f4e8e72c2f142bdc3cbf87ede0de80034941ea604a8e  DateTime-TimeZone-Catalog-Extend-v0.3.3.tar.gz
 "

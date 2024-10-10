@@ -1,8 +1,8 @@
 # Contributor: Holger Jaekel <holger.jaekel@gmx.de>
 # Maintainer: Holger Jaekel <holger.jaekel@gmx.de>
 pkgname=google-cloud-cpp
-pkgver=2.25.0
-_googleapis_commit_sha=30717c0b0c9966906880703208a4c820411565c4
+pkgver=2.29.0
+_googleapis_commit_sha=6a474b31c53cc1797710206824a17b364a835d2d
 pkgrel=0
 pkgdesc="C++ Client Libraries for Google Cloud Services"
 url="https://cloud.google.com/sdk"
@@ -11,6 +11,7 @@ license="Apache-2.0"
 makedepends="
 	abseil-cpp-dev
 	c-ares-dev
+	clang
 	cmake
 	crc32c-dev
 	curl-dev
@@ -95,6 +96,7 @@ _ga_library="
 	language
 	logging
 	managedidentities
+	managedkafka
 	memcache
 	metastore
 	migrationcenter
@@ -252,6 +254,7 @@ build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
 		local crossopts="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
+	CC=clang CXX=clang++ \
 	LDFLAGS="$LDFLAGS -Wl,--copy-dt-needed-entries" \
 	cmake -B build -G Ninja \
 		-DCMAKE_INSTALL_PREFIX=/usr \
@@ -283,6 +286,6 @@ library() {
 }
 
 sha512sums="
-b8cb4f7055d287a2a9e0c49e1d9a300e37a1c1f8a007cf2d819eae5964d2b1b8fc6a40320d2436319179c2849b784ac9e5be6b6416065f62e63077e72c9847e4  google-cloud-cpp-2.25.0.tar.gz
-2c34925fb421a007cc07d6e90598065c7393ef91ac6aca2ba01af7d0765eccc2e27f24100b433eed4db35d2460f649bd096175bb566ff995b132339b5a175d82  30717c0b0c9966906880703208a4c820411565c4.tar.gz
+0ea58e933f5b57cd7c734c8139c3e334d1427a255b918cbabb35d909e9b5faf8a89bf174cff55468ea97ab7f472d96236c573093fc279fdccb0af64747f2af3a  google-cloud-cpp-2.29.0.tar.gz
+c48c4d0c7bb6f38376bfd37af6d3758ab37b6e0bb242041be639baf1f46e7ca5dcc38323b699d3d13b8089fe031eb0de220715407e126d8be882b1583b29b1e5  6a474b31c53cc1797710206824a17b364a835d2d.tar.gz
 "

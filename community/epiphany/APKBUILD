@@ -1,7 +1,7 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
-# Maintainer: team/gnome <ablocorrea@hotmail.com>
+# Maintainer: team/gnome <pabloyoyoista@postmarketos.org>
 pkgname=epiphany
-pkgver=46.1
+pkgver=47.0
 pkgrel=0
 pkgdesc="Simple, clean, beautiful view of the web"
 url="https://wiki.gnome.org/Apps/Web"
@@ -71,5 +71,5 @@ package() {
 }
 
 sha512sums="
-132fd8a1d8d549d6e3ae593a7d2069ee47231a94176bed66926307ccee9fdcecd4dc4bea421bef01faca97dc07da4b99d770257f04526478f36963fa29d9a6b0  epiphany-46.1.tar.xz
+b779e62e39f90b6ae143298d75be1877222dff30fb6401139daf3d2692f48dd88c7eb5080e8052a702244e62e8bb493fad52680f581f6b6609565aa463ef5a4e  epiphany-47.0.tar.xz
 "

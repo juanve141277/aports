@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=qmlkonsole
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="Terminal app for Plasma Mobile"
 # armhf blocked by extra-cmake-modules
@@ -46,5 +46,5 @@ package() {
 }
 
 sha512sums="
-20d5ea0dab263933e9876ec014e29e4275fc633ade28b56610b9c392a9e870ec8a6f7aae090a57d2f179624ecdb6207e9ad844fa2ad242eece9b6b5a120e473a  qmlkonsole-24.05.2.tar.xz
+38183f974862520fb9b746ccb6c30d6c690463c7fbc8abee36e1c6d6b5d7444f9efab8cf3ccb06a77f3552de922c16115c02debcaee9c1d802e68ec1d898eee6  qmlkonsole-24.08.1.tar.xz
 "

@@ -3,11 +3,11 @@
 # Contributor: Dermot Bradley <dermot_bradley@yahoo.com>
 # Maintainer:
 pkgname=step-cli
-pkgver=0.25.2
-pkgrel=7
+pkgver=0.27.4
+pkgrel=0
 pkgdesc="Zero trust swiss army knife that integrates with step-ca for automated certificate management"
 url="https://github.com/smallstep/cli"
-arch="all !riscv64" # ftbfs
+arch="all"
 license="Apache-2.0"
 makedepends="
 	bash
@@ -20,8 +20,8 @@ subpackages="
 	"
 source="
 	$pkgname-$pkgver.tar.gz::https://github.com/smallstep/cli/archive/refs/tags/v$pkgver.tar.gz
-	01-fix-tests.patch
 	"
+options="net"
 builddir="$srcdir/cli-$pkgver"
 
 export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
@@ -33,11 +33,11 @@ build() {
 }
 
 check() {
-	make CGO_OVERRIDE= test
+	go test -trimpath=false ./...
 }
 
 package() {
-	make CGO_OVERRIDE= DESTDIR="$pkgdir" install
+	make CGO_OVERRIDE= DESTDIR="$pkgdir"/usr/bin install
 
 	install -Dm644 autocomplete/bash_autocomplete \
 		"$pkgdir"/usr/share/bash-completion/completions/step
@@ -47,6 +47,5 @@ package() {
 }
 
 sha512sums="
-45890557da888f488d6558b938a1d226ae2fe94d792a001d22b8ea26697a1f3acee0c2d0fc35dec5ba9cc06a349593cf04972d6669a8130253b0215f7c0f138c  step-cli-0.25.2.tar.gz
-3902f18ca36ee379c7d67fa990d505c43fcbdedb3dab5a1a42ea356be45961c57e81f5906eb93b93d92abbe3a6f7ae70d8a92407460886920c1d9a3a58bf81f7  01-fix-tests.patch
+80945ee6a159a9d838d2ce1040f7132a51a9bb3c1c72868a24864d2526f33eec2c2ef24119a3b0e778e1316eb3346884af542320d068ed2e4abcaea2f794cfe6  step-cli-0.27.4.tar.gz
 "

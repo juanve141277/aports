@@ -1,7 +1,7 @@
 # Contributor: Anon <danilagdn.2004@gmail.com>
-# Maintainer: Anon <danilagdn.2004@gmail.com>
+# Maintainer: Lindsay Zhou <i@lin.moe>
 pkgname=sing-box
-pkgver=1.9.3
+pkgver=1.9.6
 pkgrel=0
 pkgdesc="The universal proxy platform"
 url="https://sing-box.sagernet.org/"
@@ -50,6 +50,6 @@ package() {
 }
 
 sha512sums="
-a1d60c07c718402444aa5aeccccd9d4aab8c9624d3c9b0bb5c2f2369a4704b9c3d8a599bc390fc37a13dbf27154e4b474a90daa0ab5e9e904e2fb7185f61940c  sing-box-1.9.3.tar.gz
+82e1a32097c37bdc8f349ab15ec1074d8d04b9310ca1a0b60348d58f77dcf7564b5ed3fa3bd5ab1f96bd8d8c376694f6e959a22e67f720fb8ae44da494e4d4f2  sing-box-1.9.6.tar.gz
 f776cea8562d0dcfb5a32a58aa3d3ffd631194c4bf72919852d8482baf2cf008012a0862df45e9a6e8c626b373238d8dfbbcfbe5412e2302b9ad2bfc81dc11f5  sing-box.initd
 "

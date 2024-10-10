@@ -1,7 +1,7 @@
 # Contributor: Henrik Riomar <henrik.riomar@gmail.com>
 # Maintainer: Henrik Riomar <henrik.riomar@gmail.com>
 pkgname=getmail6
-pkgver=6.19.02
+pkgver=6.19.05
 pkgrel=0
 pkgdesc="mail retriever with support for POP3, IMAP4 and SDPS"
 url="https://getmail6.org/"
@@ -31,5 +31,5 @@ package() {
 }
 
 sha512sums="
-ac22c903cd980c067bed8a60bae373b92c34877e95c79a25522564a2832364dd4ea4db2432bad3a718a58ab55e0843f28a8f3efef5f0a4cc1043889c91274691  getmail-6.19.02.tar.gz
+60b3d2db4224e58950e5105e76fa11275dc1fa6bddc61bc53072e368e057f574ba858d0c856101ed55179cf886cba5030bdd37a120364113a851ed5fe4f7699e  getmail-6.19.05.tar.gz
 "

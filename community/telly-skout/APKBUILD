@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=telly-skout
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 pkgdesc="Convergent TV guide based on Kirigami"
 url="https://invent.kde.org/plasma-mobile/telly-skout"
@@ -44,5 +44,5 @@ package() {
 }
 
 sha512sums="
-ed9b6146615678c68572335f2e2e498a491bfb35ba52537e3572b250313fc8dc27b5593d482e0ed871f5fb9b0a147e265023e4097ce068495abcb28265e8eb5d  telly-skout-24.05.2.tar.xz
+5e5984a56038c83d8ea890b8883b9ae684d228c5b7c9e0c6527997e45013623dd673e847927a251e966f2e60562e94478953e64263f38764afce3e0af3850766  telly-skout-24.08.1.tar.xz
 "

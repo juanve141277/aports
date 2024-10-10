@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=cervisia
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -45,5 +45,5 @@ package() {
 }
 
 sha512sums="
-a873b04e3c51818607f22d96f6e257dce5a1982f8b5afd3ef860eb90d278bd72a74f672126b4257c83b2bc22c5af21ee4e11cd4db2b4a218f08d5e159577a9aa  cervisia-24.05.2.tar.xz
+e8861b1f26cd70b42906491309b374c8e777111f45412cf213e0410aeada85363a1bf150442800c886d89a73ed3b004573a88f5f8c74e1e6909327ad6e4c6e2a  cervisia-24.08.1.tar.xz
 "

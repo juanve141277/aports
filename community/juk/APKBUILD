@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=juk
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 arch="all !armhf"
@@ -58,5 +58,5 @@ package() {
 }
 
 sha512sums="
-51523355a8ab597f5472e3c1cd19c5216e8e41863b64c793b0851192379413f77de639061c54592e0043b072b7152aa83680a8ec89145f57f1a4156db70cd066  juk-24.05.2.tar.xz
+05ec376ea06d7fcaaff8777f37d968757964159ce57c028a49901111857f084fc5307e9c4582cb5b24f0c962750fd7f0d0b0d0f5c65f0099a1529bb442bb4b77  juk-24.08.1.tar.xz
 "

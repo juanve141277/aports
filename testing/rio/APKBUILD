@@ -1,20 +1,25 @@
-# Contributor: Nicolas Lorin <androw95220@gmail.com>
+# Contributor: Rdbo <rdbodev@gmail.com>
+# Contributor: Fabricio Silva <hi@fabricio.dev>
 # Maintainer: Nicolas Lorin <androw95220@gmail.com>
 pkgname=rio
-pkgver=0.1.1
+pkgver=0.1.13
 pkgrel=0
 pkgdesc="A hardware-accelerated GPU terminal emulator powered by WebGPU, focusing to run in desktops and browsers."
 url="https://raphamorim.io/rio"
 # loongarch64: blocked by libc crate
 arch="all !s390x !loongarch64"
 license="MIT"
-# !check: no tests available
 # net: required to fetch rust dependencies
-options="!check net"
+options="net"
 depends="$pkgname-terminfo"
 makedepends="cargo cargo-auditable cmake expat-dev freetype-dev fontconfig-dev libxcb-dev ncurses python3"
-subpackages="$pkgname-terminfo"
+subpackages="$pkgname-doc $pkgname-terminfo"
 source="$pkgname-$pkgver.tar.gz::https://github.com/raphamorim/rio/archive/refs/tags/v$pkgver.tar.gz"
+
+# tests are too slow
+case "$CARCH" in
+	riscv64) options="$options !check";;
+esac
 
 prepare() {
 	default_prepare
@@ -27,14 +32,20 @@ build() {
 	tic -e rio -x -o terminfo misc/rio.terminfo
 }
 
+check() {
+	cargo test --release --frozen
+}
+
 package() {
 	install -Dm755 target/release/rio "$pkgdir"/usr/bin/rio
 	install -Dm644 terminfo/r/rio "$pkgdir"/usr/share/terminfo/r/rio
 
 	# Install desktop files
-	install -Dm644 misc/rio.desktop -t "$pkgdir"/usr/share/applications
+	install -Dm644 misc/rio.desktop -t "$pkgdir"/usr/share/applications/
 	install -Dm644 misc/logo.svg \
 		"$pkgdir"/usr/share/icons/hicolor/scalable/apps/rio.svg
+
+	install -Dm644 LICENSE -t "$pkgdir"/usr/share/licenses/$pkgname/
 }
 
 terminfo() {
@@ -42,5 +53,5 @@ terminfo() {
 }
 
 sha512sums="
-73af72a694d0c430d5ee5bafbc53e4686e47cee320f88a960d8820ed60be12987b35927af3253cbc4706a612d6010d4c50430fe0509f523cfa615926a2a789a7  rio-0.1.1.tar.gz
+62fb380e554d9b49f63c46524856afcb90d1e5eb5f71f16ea24911fe1617051b06dbabbb5025bc8cedecbb38e4c5c291ceeb35eb44fab883098ddf5d17b7edcf  rio-0.1.13.tar.gz
 "

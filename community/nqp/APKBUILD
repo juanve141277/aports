@@ -1,7 +1,7 @@
 # Contributor: Curt Tilmes <Curt.Tilmes@nasa.gov>
 # Maintainer: Curt Tilmes <Curt.Tilmes@nasa.gov>
 pkgname=nqp
-pkgver=2024.05
+pkgver=2024.09
 pkgrel=0
 pkgdesc="Not Quite Perl"
 url="https://github.com/Raku/nqp"
@@ -36,5 +36,5 @@ package() {
 }
 
 sha512sums="
-82b6277ac728b89f3c4548c735484aac21851140613471ba559a13db96fc90c13701ece0689ebd548f4ec91f3b1fca3e92f7a6772d7872c3943d5695222c235b  nqp-2024.05.tar.gz
+6d152a25404de819197ea89b28b4411ffd4ef11932d8af1f02300958ecd1d323c10ab03711a5332fb48728be3e022bab8400bd662c4e06fc061df382b34c630e  nqp-2024.09.tar.gz
 "

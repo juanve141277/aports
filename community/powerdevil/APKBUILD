@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=powerdevil
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="Manages the power consumption settings of a Plasma Shell"
 # armhf blocked by extra-cmake-modules
@@ -52,7 +52,7 @@ case "$pkgver" in
 esac
 subpackages="$pkgname-dev $pkgname-libs $pkgname-doc $pkgname-lang"
 _repo_url="https://invent.kde.org/plasma/powerdevil.git"
-source="https://download.kde.org/stable/plasma/$pkgver/powerdevil-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/powerdevil-$pkgver.tar.xz"
 
 build() {
 	# HAVE_DDCUTIL needs to be set manually for now but is enabled by default in the next
@@ -82,5 +82,5 @@ package() {
 }
 
 sha512sums="
-26b135945b23d4abfdffea7ae44cc3044061416101d0d5013b3af29907f90de769e93bd73a311d89830b21a710800b070243bffcb751e426145993b9adcff122  powerdevil-6.1.2.tar.xz
+79d0bb5debb65377f60edcdf969d1464b7d37fabe4007c4cb5bdc4f448bdf540ad60d68b8788fe121beeded4efa6f0ab838f4f00e3cfd4edd5e1dd7bec7ee643  powerdevil-6.2.0.tar.xz
 "

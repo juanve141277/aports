@@ -1,7 +1,7 @@
 # Contributor: 7heo <7heo@mail.com>
 # Maintainer: Patrycja Rosa <alpine@ptrcnull.me>
 pkgname=homebank
-pkgver=5.8.1
+pkgver=5.8.5
 pkgrel=0
 pkgdesc="Free personal finance software, money management"
 url="http://homebank.free.fr"
@@ -25,5 +25,5 @@ package() {
 }
 
 sha512sums="
-900228b813c79bd4a5f1257a51e422e4748c7b7e9945d6d9c72c04097caf2275dd8294fd901a55fa6110c8c75be418e89a3a541a3350d350ef01b052e0cfb1f6  homebank-5.8.1.tar.gz
+a58cd73f7f20388fd7821c18a53e240a7efc0253a2f38f57085b747aef1fe605e4ea8b3555b265b42223967d8014ae78512cbf5b1b83867e1c520e36b16d5236  homebank-5.8.5.tar.gz
 "

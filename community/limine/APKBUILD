@@ -1,11 +1,11 @@
-# Maintainer: streaksu <streaksu@member.fsf.org>
+# Maintainer: streaksu <streaksu@mailbox.org>
 pkgname=limine
-pkgver=7.7.2
+pkgver=8.0.14
 pkgrel=0
 pkgdesc="Advanced, portable, multiprotocol bootloader"
 url="https://limine-bootloader.org"
 # only these supported
-arch="aarch64 x86 x86_64 riscv64"
+arch="aarch64 x86 x86_64 riscv64 loongarch64"
 license="BSD-2-Clause"
 install="
 	$pkgname.post-install
@@ -22,9 +22,6 @@ subpackages="
 	$pkgname-doc
 	$pkgname-dev
 	$pkgname-cd:_cd
-	$pkgname-pxe
-	$pkgname-sys
-	$pkgname-x86_32:_32
 	$pkgname-efi-updater:updater
 	"
 source="https://github.com/limine-bootloader/limine/releases/download/v$pkgver/limine-$pkgver.tar.gz
@@ -34,23 +31,56 @@ source="https://github.com/limine-bootloader/limine/releases/download/v$pkgver/l
 options="!check" # no tests in tarball
 
 case "$CARCH" in
-aarch64|riscv64|x86_64)
-	# can't build these on x86
+aarch64|x86_64)
+	# can't build these on all targets.
 	subpackages="
 		$subpackages
+		$pkgname-sys
+		$pkgname-pxe
+		$pkgname-x86_32:_32
 		$pkgname-x86_64:_64
 		$pkgname-aarch64:_64_arm
 		$pkgname-riscv64:_64_riscv
+		$pkgname-loongarch64:_64_loongarch
 		"
 	_conf="--enable-all"
 	;;
+riscv64)
+	# riscv64 disabled all targets on llvm but riscv64, so we try to follow
+	# their lead.
+	subpackages="
+		$subpackages
+		$pkgname-riscv64:_64_riscv
+		"
+	_conf="
+		--enable-uefi-riscv64
+		--enable-uefi-cd
+		"
+	;;
 x86)
+	subpackages="
+		$subpackages
+		$pkgname-sys
+		$pkgname-pxe
+		$pkgname-x86_32:_32
+		"
 	_conf="
 		--enable-bios
 		--enable-bios-cd
 		--enable-bios-pxe
 		--enable-uefi-cd
 		--enable-uefi-ia32
+		"
+	;;
+loongarch64)
+	# Same as riscv64
+	subpackages="
+		$subpackages
+		$pkgname-loongarch64:_64_loongarch
+		"
+	_conf="
+		--enable-uefi-loongarch64
+		--enable-uefi-cd
 		"
 	;;
 esac
@@ -128,6 +158,13 @@ _64_riscv() {
 	amove usr/share/limine/BOOTRISCV64.EFI
 }
 
+_64_loongarch() {
+	pkgdesc="$pkgdesc (64-bit loongarch64 uefi image)"
+	depends="$pkgname=$pkgver-r$pkgrel"
+
+	amove usr/share/limine/BOOTLOONGARCH64.EFI
+}
+
 updater() {
 	pkgdesc="Limine auto-updater for EFI payload"
 
@@ -136,7 +173,7 @@ updater() {
 }
 
 sha512sums="
-82b8d1a38e4283083452e92c886839253d80ddc1dcfee371f0b9d842cf76d75ada47260f992832912ee191a4b43a5cf6fe12bcfa569171435b8384cf2d1ba0df  limine-7.7.2.tar.gz
+4530371426b2632c49a57723e87530dad26f8c3e6874dd78411165887d740dd86014cf9598cde8bedbb1f44238413157c1b45adf0fa7a4214e4cf9548e640a7c  limine-8.0.14.tar.gz
 e4a92c519e5a17bae16ec31dcdc7faeefbbaf12531744839e4ce5335a347a15c3955ac2c36ddf848abc33651b2e9536d298356dac8f2c6a54f9a8dff34a69a0d  limine-efi-updater.sh
 394c5067b850eb7b8b236c172471c6b9d152a4ef823d2f6b71396199fbe798638ef4031e60402fdfdfc9425aed0b7e119d15625fc0007622d35fbfadf9457cf8  limine-efi.conf
 "

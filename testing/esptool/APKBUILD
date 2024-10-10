@@ -2,8 +2,8 @@
 # Contributor: Michał Polański <michal@polanski.me>
 # Maintainer: Michał Polański <michal@polanski.me>
 pkgname=esptool
-pkgver=4.7.0
-pkgrel=1
+pkgver=4.8.1
+pkgrel=0
 pkgdesc="ESP8266 and ESP32 serial bootloader utility"
 url="https://docs.espressif.com/projects/esptool"
 license="GPL-2.0-or-later"
@@ -39,5 +39,5 @@ package() {
 }
 
 sha512sums="
-dda2af5d9b2f8a4ec5706eaf58021e95094c152380c732074809c370a5d1bfaeb424cb27f69a3b980dec83ae9c4c9ee1eddfeb0a7990c3b1f1494160a2d369cc  esptool-4.7.0.tar.gz
+21fe654826a38ba40fe128eadde1ad92c22e5a011651ce0f8eb5806358c9f0b33f185fe760c1a3eee19cb59b894531ebea8213498841f0a1c0724048ec88d213  esptool-4.8.1.tar.gz
 "

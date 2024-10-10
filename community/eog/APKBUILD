@@ -1,7 +1,7 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
-# Maintainer:
+# Maintainer: fossdd <fossdd@pwned.life>
 pkgname=eog
-pkgver=45.3
+pkgver=47.0
 pkgrel=0
 pkgdesc="Image viewer for GNOME"
 url="https://wiki.gnome.org/Apps/EyeOfGnome"
@@ -12,7 +12,6 @@ depends="gsettings-desktop-schemas"
 depends_dev="
 	exempi-dev
 	gnome-desktop-dev
-	gvfs-dev
 	jpeg-dev
 	lcms2-dev
 	libexif-dev
@@ -46,5 +45,5 @@ package() {
 }
 
 sha512sums="
-21693d659a5eb25bdec968266d7e6a1a6988bcec0bf5c3d914b098001ed4a8e64d7ff628181072fb1aabec1b89b56ed5e7c85e3b06ec79be1c9d7cf1c57d3145  eog-45.3.tar.xz
+5a3907988031360c53d7a2c9ba8c5e1c03c714f41f55bb980414e35591d522f32d9ae1c9e6c0ac6ca58e559074cd060572225417e30f39281a8f93473ec42159  eog-47.0.tar.xz
 "

@@ -4,13 +4,12 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=kdeplasma-addons
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="All kind of addons to improve your Plasma experience"
 # armhf blocked by qt6-qtdeclarative
 # ppc64le, s390x and riscv64 blocked by qt6-qtwebengine
-# loongarch64 blocked by purpose
-arch="all !armhf !ppc64le !s390x !riscv64 !loongarch64"
+arch="all !armhf !ppc64le !s390x !riscv64"
 url="https://kde.org/plasma-desktop/"
 license="LGPL-2.0-only AND GPL-2.0-or-later"
 depends="purpose"
@@ -51,7 +50,7 @@ case "$pkgver" in
 esac
 subpackages="$pkgname-dev $pkgname-lang"
 _repo_url="https://invent.kde.org/plasma/kdeplasma-addons.git"
-source="https://download.kde.org/stable/plasma/$pkgver/kdeplasma-addons-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/kdeplasma-addons-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -G Ninja \
@@ -72,5 +71,5 @@ package() {
 }
 
 sha512sums="
-bc2ad9ba521c49945abbe43d84733e6e6ccd46810a3e59e5e3ddbc933a16bc454a9436901fddcc3ed7068dbf61bc551abd18b74e69d1f142a29ed2d7f12fa668  kdeplasma-addons-6.1.2.tar.xz
+0afa63b87602657c8b819c2a71edc30fb7773649d60359c71469bfb0a29a4bbf0ede380d889839e889352873f9302c577ee1d562c52b3209be853d26433022b0  kdeplasma-addons-6.2.0.tar.xz
 "

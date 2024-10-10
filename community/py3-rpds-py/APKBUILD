@@ -1,7 +1,6 @@
 # Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=py3-rpds-py
-pkgver=0.18.1_git20240605
-_gitrev=af47095cda78b01a0ef724c1c60663b309ac7b18
+pkgver=0.20.0
 pkgrel=0
 pkgdesc="Python bindings to the Rust Persistent Data Structures (rpds) crate"
 url="https://github.com/crate-py/rpds"
@@ -14,9 +13,8 @@ makedepends="
 	"
 checkdepends="py3-pytest"
 subpackages="$pkgname-pyc"
-#source="https://github.com/crate-py/rpds/releases/download/v$pkgver/rpds_py-$pkgver.tar.gz"
-source="https://github.com/crate-py/rpds/archive/$_gitrev/rpds_py-$_gitrev.tar.gz"
-builddir="$srcdir/rpds-$_gitrev"
+source="https://github.com/crate-py/rpds/releases/download/v$pkgver/rpds_py-$pkgver.tar.gz"
+builddir="$srcdir/rpds_py-$pkgver"
 options="net" # Required to download Rust crates
 
 prepare() {
@@ -44,5 +42,5 @@ package() {
 }
 
 sha512sums="
-84f02707062dc3cdf54fccbdb8ac6faf0d10e468e26ba0d7e53de26d1a5e9549578e4ede5c857ed29c5d6501b2ef04a5a2166154329e6f23b66972913a388dbc  rpds_py-af47095cda78b01a0ef724c1c60663b309ac7b18.tar.gz
+6093bc8f7c6e5c1ee8a39a6f66ec4ab692cfb8fd2773af0938121d377e0869b22830fead60bb6dff4e36b0c9e7dd54dc7e90b86083d2a48ef13952d978bad950  rpds_py-0.20.0.tar.gz
 "

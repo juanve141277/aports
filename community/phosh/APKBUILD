@@ -4,7 +4,7 @@
 # Contributor: Rasmus Thomsen <oss@cogitri.dev>
 # Maintainer: team/phosh <newbyte@postmarketos.org>
 pkgname=phosh
-pkgver=0.40.0
+pkgver=0.42.0
 pkgrel=0
 pkgdesc="Wayland shell for GNOME on mobile devices"
 # armhf: blocked by gnome-shell-schemas
@@ -41,6 +41,7 @@ makedepends="
 	gettext-dev
 	glib-dev
 	gmobile-dev
+	gnome-bluetooth-dev
 	gnome-desktop-dev
 	gtk+3.0-dev
 	libadwaita-dev
@@ -49,6 +50,7 @@ makedepends="
 	libsecret-dev
 	linux-pam-dev
 	meson
+	modemmanager-dev
 	networkmanager-dev
 	polkit-elogind-dev
 	pulseaudio-dev
@@ -58,7 +60,18 @@ makedepends="
 	wayland-protocols
 	"
 checkdepends="xvfb-run"
-subpackages="$pkgname-dbg $pkgname-lang $pkgname-dev $pkgname-doc $pkgname-portalsconf"
+# the ordering here is important - libphosh split functions need to run first to move the libphosh-0
+# headers/pkgconfig/lib into the libphosh packages, before the top level -dev package gobbles
+# up the rest.
+subpackages="
+	libphosh:libs
+	libphosh-dev:libphosh_dev
+	$pkgname-dbg
+	$pkgname-lang
+	$pkgname-dev
+	$pkgname-doc
+	$pkgname-portalsconf
+	"
 source="https://sources.phosh.mobi/releases/phosh/phosh-${pkgver/_/.}.tar.xz
 	phosh.desktop
 	"
@@ -75,6 +88,7 @@ build() {
 		-Db_lto=true \
 		-Dphoc_tests=disabled \
 		-Dman=true \
+		-Dbindings-lib=true \
 		. output
 	meson compile -C output
 }
@@ -98,7 +112,14 @@ portalsconf() {
 	amove usr/share/xdg-desktop-portal/phosh-portals.conf
 }
 
+libphosh_dev() {
+	local _soname="libphosh-${pkgver%.*}"
+	amove usr/include/$_soname
+	amove usr/lib/$_soname.so
+	amove usr/lib/pkgconfig/$_soname.pc
+}
+
 sha512sums="
-e82e1955b708f01827f5ce8e31cd5b6449e66b527dd9a1bc6300a70c6c90ccffa14ae9d569bfa8627f995d96437ef4d063e7ebd7e20556a273dc75902a1e9538  phosh-0.40.0.tar.xz
+e5f8817cd8fcf5cc07faa687aa7411c9af2cfe2b09a4f7332691184eb69cc106d5685b6951e2c66a1ef639ba7e074e603771fcedad6e62dc75771084a442f0ff  phosh-0.42.0.tar.xz
 8ca4893a751311de326e198314669f5a276092ade99c6353c4c9ce070713fb1a5b1615e7fecb93b428dc79fd4001a9af43d24eafaf2545d7db464963fda25330  phosh.desktop
 "

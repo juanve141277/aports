@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=oxygen
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="Artwork, styles and assets for the Oxygen visual style for the Plasma Desktop"
 # armhf blocked by extra-cmake-modules
@@ -36,7 +36,7 @@ case "$pkgver" in
 esac
 subpackages="$pkgname-lang"
 _repo_url="https://invent.kde.org/plasma/oxygen.git"
-source="https://download.kde.org/stable/plasma/$pkgver/oxygen-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/oxygen-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -DBUILD_QT5=OFF -G Ninja \
@@ -55,5 +55,5 @@ package() {
 }
 
 sha512sums="
-35487d062f20dad297c55eac4787786088a485da0908033ba0e40e2f0937fb1883f5a65fc9c14e1f4a0ab956b678a2380fcec2765cfc79f5b7e4ce6ce42bbb22  oxygen-6.1.2.tar.xz
+a7856c0852d400106c75045645f6a4b20b600ea8330473ed2321a485fa98909acb8dcd8fb5e1d949e9124d9218cddbe991185f86bd24836324ff5d69e18a5456  oxygen-6.2.0.tar.xz
 "

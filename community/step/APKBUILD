@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-applications
 pkgname=step
-pkgver=24.05.2
+pkgver=24.08.1
 pkgrel=0
 # armhf blocked by extra-cmake-modules
 # s390x blocked by
@@ -50,5 +50,5 @@ package() {
 }
 
 sha512sums="
-f1cf7844c0e140b78db7027e7201ed15c3f2f287ac3bef69ba03e97d0432db8745427c68c776476c8db33c0c4a78cbc70e53b19f0ac8dd579425665d98a2675e  step-24.05.2.tar.xz
+f045cb83a27cf6e5244a99fc7d0443cafb63767c585bcf2a8f011556d24a0e669158f0c28084146046357fa05298937030fbf120d135af386a7f37020974e8fd  step-24.08.1.tar.xz
 "

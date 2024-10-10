@@ -1,6 +1,6 @@
 # Maintainer: Jeff Dickey <alpine@mise.jdx.dev>
 pkgname=mise
-pkgver=2024.6.0
+pkgver=2024.9.7
 pkgrel=0
 pkgdesc="Polyglot runtime and dev tool version manager"
 url="https://mise.jdx.dev"
@@ -33,5 +33,5 @@ package() {
 }
 
 sha512sums="
-6084eaf6b4e4df7a4ab7e89cb27ce03e7416f59888177ca808f6ec13bf8984b03fc25cb75723c9a949503124d1496215927dee432d24e5e0d5ac639f6111110e  mise-2024.6.0.tar.gz
+a91c5ecdd6a8405caf0602b6fbb8f84aed6a7491e1d0201242eccc765ceac9d9106aa7bd20371ae8669a0ae827c8049b049d6917fdef16e785b6554367ee5e29  mise-2024.9.7.tar.gz
 "

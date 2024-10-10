@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=ktexttemplate
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Library to allow application developers to separate the structure of documents from the data they contain"
 arch="all !armhf" # armhf blocked by extra-cmake-modules
@@ -24,8 +24,17 @@ _repo_url="https://invent.kde.org/frameworks/ktexttemplate.git"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/ktexttemplate-$pkgver.tar.xz"
 
 build() {
+	# Tests fail with -O2 on aarch64
+	# https://lists.debian.org/debian-arm/2024/08/msg00038.html
+	case "$CARCH" in
+		aarch64)
+			export CFLAGS="$CFLAGS -O1"
+			export CXXFLAGS="$CXXFLAGS -O1"
+			;;
+	esac
+
 	cmake -B build -G Ninja \
-		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
+		-DCMAKE_BUILD_TYPE=None \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib \
 		-DBUILD_QCH=ON
@@ -40,5 +49,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-afcbf56b4f8c43d9c5fa825966317fa4c114c6be21540e6082f2228cd3ce68ea93de82b772b8c2480ae7e8de9b786b6294f874f0720ebc118fbdc732535fc87d  ktexttemplate-6.3.0.tar.xz
+accb2bb4ee481467cf223ba8eff49c8266d41f6430de5c3619bb5741a3e5d47a2edea991b9b9dd0c165427c0fcd44858b3733b73d5b7c4ba8ff816489f61d8a6  ktexttemplate-6.6.0.tar.xz
 "

@@ -2,7 +2,7 @@
 # Contributor: Celeste <cielesti@protonmail.com>
 # Maintainer: Celeste <cielesti@protonmail.com>
 pkgname=perl-module-generic
-pkgver=0.37.2
+pkgver=0.37.6
 pkgrel=0
 #_pkgreal is used by apkbuild-cpan to find modules at MetaCpan
 _pkgreal=Module-Generic
@@ -18,7 +18,7 @@ depends="
 	perl-file-mmagic perl-io-stringy perl-json perl-json-xs
 	perl-regexp-common perl-storable-improved perl-uri perl-want
 	"
-checkdepends="perl-file-which perl-test-time perl-test2-suite"
+checkdepends="perl-file-which perl-test-time"
 subpackages="$pkgname-doc"
 source="https://cpan.metacpan.org/authors/id/J/JD/JDEGUEST/Module-Generic-v$pkgver.tar.gz
 	skip-broken-tests.patch
@@ -51,6 +51,6 @@ doc() {
 }
 
 sha512sums="
-a13dec50626a70e0149110c8768a5315b5de18f11bf4a81eb7e59c633a1e1092de0378fad6f3b42ead7872a302df466c0e108d05567634a9a93168a963de82c8  Module-Generic-v0.37.2.tar.gz
+978ff667bbfc5d0661eca50024bb647d2225aa56bc53b867436f807fa83b09569d25805d5f62e0cd402346205c412ca509f7ac3ffd7bc7c451d3a40730412703  Module-Generic-v0.37.6.tar.gz
 af467da801c0884a5994a61c205d4c522cf40905eebc4733ea4deaa755b19bab824879f91866e7622440d9ab823eed207fbe02092559da9660081423585504b3  skip-broken-tests.patch
 "

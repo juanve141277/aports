@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=knotifications
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Abstraction for system notifications"
 arch="all !armhf" # armhf blocked by extra-cmake-modules
@@ -47,5 +47,5 @@ package() {
 }
 
 sha512sums="
-e14f0a384e6ba09870808c9da892078a93cb9c6a4181b86226a99cf9a232633a09019d3d55251da5a71a6f19f27917b41977c03a967b593f325afe3d5321c19d  knotifications-6.3.0.tar.xz
+31b41edf19dfe9246363c1e69e53fae1755a10a0a620ef8fa50c90ec6cd9f31d39a53bf48d2f4bea164ab5c9a427098142035e3a7a38400fe53377a3ed990a3c  knotifications-6.6.0.tar.xz
 "

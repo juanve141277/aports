@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=kio
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="Resource and network access abstraction"
 # armhf blocked by extra-cmake-modules
@@ -22,6 +22,7 @@ depends_dev="
 	kcoreaddons-dev
 	kcrash-dev
 	kdbusaddons-dev
+	kded-dev
 	ki18n-dev
 	kiconthemes-dev
 	kitemviews-dev
@@ -43,7 +44,8 @@ makedepends="$depends_dev
 	samurai
 	"
 checkdepends="xvfb-run"
-subpackages="$pkgname-dev $pkgname-dbg $pkgname-doc $pkgname-lang $pkgname-kwallet"
+subpackages="$pkgname-dev $pkgname-dbg $pkgname-lang $pkgname-kwallet"
+
 _repo_url="https://invent.kde.org/frameworks/kio.git"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kio-$pkgver.tar.xz"
 # Checks fails due to requiring physical devices not normally available and test 14 hangs
@@ -73,5 +75,5 @@ kwallet() {
 }
 
 sha512sums="
-679630599318b7058d7d4c14218dc4fa23f1c0f8267ff1896397288bde8a39a70a0578d1546642f13383fc4f2919136c62e39106608f8b98d499d017e87ae0a2  kio-6.3.0.tar.xz
+9fc1d89efdfa7c375380b54ca7a71881c3a1cf2226d2935c821a6c1186faee5c3f99cbca3ee9b323e668ed99879f9935e62c9d4b35fa1715f16d1613add86639  kio-6.6.0.tar.xz
 "

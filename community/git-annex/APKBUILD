@@ -1,7 +1,7 @@
 # Contributor: Antoine Martin (ayakael) <dev@ayakael.net>
 # Maintainer: Antoine Martin (ayakael) <dev@ayakael.net>
 pkgname=git-annex
-pkgver=10.20240701
+pkgver=10.20240927
 pkgrel=0
 pkgdesc="Manage files with git, without checking their contents into git"
 url="http://git-annex.branchable.com"
@@ -30,7 +30,7 @@ makedepends="
 	"
 source="
 	https://git.joeyh.name/index.cgi/git-annex.git/snapshot/git-annex-$pkgver.tar.gz
-	https://lab.ilot.io/mirrors/git-annex/-/releases/$pkgver/downloads/config/git-annex-$pkgver-edge.config
+	https://ayakael.net/api/packages/mirrors/generic/git-annex/$pkgver/git-annex-$pkgver-edge.cabal
 	fix-makefile.patch
 	ghc-9.8.patch
 	"
@@ -89,8 +89,8 @@ package() {
 }
 
 sha512sums="
-2745c049be450801944de66305320db0a365047858659c58891726587ff152c8090c5ee07697956a1f4527b4ebfcddb8e847b920eb100ff420ba08dbbd33b09d  git-annex-10.20240701.tar.gz
-77a9ce26137a7734b30fc1a8917ba065a5710a54fa3605a6739d7c7477866c4041a6d701a04c749cb3704e3b4335d61da37415160b6b9cc9d27bf32c059c60c8  git-annex-10.20240701-edge.config
+97469a34204a204ddf34a20b88dfe5dbf15ffc7e53aeace6699904ba6e882159c0a78a2477c2d6f9f2adf880b01449563ce2e786201caaa6b37b1917e677d674  git-annex-10.20240927.tar.gz
+81df0fea0086353e03ab3ac653a97101c3f83077fb272cfcd9e07eea3eaf06350a7979d31499ce0009c77a64bf643ef6d8a1581c72c630fdcfbc6316734f6e6e  git-annex-10.20240927-edge.cabal
 b24201f6d2d1532e65881be41cf6ece071a5d53ea14ad8754e6344ef8168dfccb01db0be02dcd57a002fe5d5dde13898b2b063432d5fe965ec72e7d7066e9d75  fix-makefile.patch
 05b2f7248ebe3244e7a89a889bc6b6acf91114aa72b8b8e63c742483f7bd94e2ba8b16e917a091954893ba57a6ab0b0a9ccc23c219f2fd626d78d06b9fa106f1  ghc-9.8.patch
 "

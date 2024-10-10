@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-plasma
 pkgname=plasma-integration
-pkgver=6.1.2
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="Qt Platform Theme integration plugins for the Plasma workspace"
 # armhf blocked by qt6-qtdeclarative
@@ -43,7 +43,7 @@ case "$pkgver" in
 esac
 subpackages="$pkgname-lang"
 _repo_url="https://invent.kde.org/plasma/plasma-integration.git"
-source="https://download.kde.org/stable/plasma/$pkgver/plasma-integration-$pkgver.tar.xz"
+source="https://download.kde.org/$_rel/plasma/$pkgver/plasma-integration-$pkgver.tar.xz"
 
 build() {
 	cmake -B build -DBUILD_QT5=OFF -G Ninja \
@@ -63,5 +63,5 @@ package() {
 	DESTDIR="$pkgdir" cmake --install build
 }
 sha512sums="
-f1bda42205fa6a8048296a71c385a91209a005bc14f5cfbec0baa8449e22470e91236a2b319fc90872eb380d1850de0a562d024a343417795ebaed1367c7e4a3  plasma-integration-6.1.2.tar.xz
+a82aa04fa2345ae528e59db56026dce6b6d25cac33476d839011d6db87fed55a6203c7357fea15a7ac83fee809f5a3e4d9d1962c4eefb169db03facb1665856f  plasma-integration-6.2.0.tar.xz
 "

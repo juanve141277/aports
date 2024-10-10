@@ -1,7 +1,7 @@
 # Contributor: Kaarle Ritvanen <kunkku@alpinelinux.org>
 # Maintainer: Kaarle Ritvanen <kunkku@alpinelinux.org>
 pkgname=py3-phonenumbers
-pkgver=8.13.39
+pkgver=8.13.46
 pkgrel=0
 pkgdesc="International phone number library for Python"
 url="https://github.com/daviddrysdale/python-phonenumbers"
@@ -38,5 +38,5 @@ package() {
 }
 
 sha512sums="
-21bef7be2e7e60fa6823977e4e46d02f87b1a2fa4dc60a6104956e4b0837e4fcd8257f4741129477cb43a36881d5ed93a3fcdf92f5fab73b2053d6827bae4efa  phonenumbers-8.13.39.tar.gz
+d8b947ee07e1dd614ce5eea50cb1fa53e0d5596ab83c07716a2983bd808b208382d27f6b66ece8bba6003b5fd5e98189a5f9832c54d061da31723cbbe3931578  phonenumbers-8.13.46.tar.gz
 "

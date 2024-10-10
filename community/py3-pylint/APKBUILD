@@ -1,7 +1,7 @@
 # Contributor: Fabian Affolter <fabian@affolter-engineering.ch>
 # Maintainer: fossdd <fossdd@pwned.life>
 pkgname=py3-pylint
-pkgver=3.2.5
+pkgver=3.3.1
 pkgrel=0
 pkgdesc="Analyzes Python code looking for bugs and signs of poor quality"
 url="https://github.com/PyCQA/pylint"
@@ -24,7 +24,7 @@ makedepends="
 checkdepends="
 	py3-gitpython
 	py3-py
-	py3-pytest7
+	py3-pytest
 	py3-pytest-benchmark
 	py3-pytest-cov
 	py3-pytest-runner
@@ -55,5 +55,5 @@ package() {
 }
 
 sha512sums="
-bba78776ae2610456ecfecffd9571712c13c38006de19d569aaf11bdeee978e1ad33b09ce64288fb2ebccd76d76a788a8db39209cf3f9963d8a38a43605bcbaa  py3-pylint-3.2.5.tar.gz
+86cb0019f53477346de44a7cf22b6ee6ec791d2cfc23ec0c1ffcc749752d52f255aa5dcfaaf7b124706ce8a87013d5e592c0896c527e10b8df06c974f440d3c6  py3-pylint-3.3.1.tar.gz
 "

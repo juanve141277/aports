@@ -4,7 +4,7 @@
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-frameworks
 pkgname=kxmlgui
-pkgver=6.3.0
+pkgver=6.6.0
 pkgrel=0
 pkgdesc="User configurable main windows"
 # armhf blocked by extra-cmake-modules
@@ -57,5 +57,5 @@ package() {
 }
 
 sha512sums="
-5cbf33040f084fe7055f6d8502b665e012ab2bacf3412c99da4884b1444cf3445dc87ab91efac96b3e9b992d4ddf05cb87ab61c500fcbf76113ef71a25ef5995  kxmlgui-6.3.0.tar.xz
+36b6d31dc259ef31187c88804002f33286f004575fa7250adef040e254e01cfcaeadcc6a9989d52bfb8311669ab82e610ab7dd245e4c41c48335e6b600585a39  kxmlgui-6.6.0.tar.xz
 "
