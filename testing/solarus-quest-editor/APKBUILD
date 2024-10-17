@@ -3,7 +3,7 @@
 pkgname=solarus-quest-editor
 pkgver=1.7.0
 _commit_ver=c6861dead576c5ed18dfdd33a8082101683c0324
-pkgrel=0
+pkgrel=1
 pkgdesc="Game editor for the Solarus engine."
 url="https://www.solarus-games.org/"
 #ppc64le, riscv64, loongarch64: # no luajit found
