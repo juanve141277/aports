@@ -1,8 +1,8 @@
 # Maintainer: Nathan Angelacos <nangel@alpinelinux.org>
 pkgname=handbrake
 _pkgname=HandBrake
-pkgver=1.6.1
-pkgrel=12
+pkgver=1.8.2
+pkgrel=0
 pkgdesc="Handbrake video transcoder"
 url="https://handbrake.fr"
 # x86, armhf, armv7: no svt-av1
@@ -22,7 +22,7 @@ makedepends="
 	fribidi-dev
 	glib-dev
 	gst-plugins-base-dev
-	gtk+3.0-dev
+	gtk4.0-dev
 	jansson-dev
 	lame-dev
 	libass-dev
@@ -55,7 +55,8 @@ subpackages="$pkgname-lang $pkgname-gtk"
 source="https://github.com/HandBrake/HandBrake/releases/download/$pkgver/HandBrake-$pkgver-source.tar.bz2
 	handbrake-9999-remove-dvdnav-dup.patch
 	fix-missing-x265-link-flag.patch
-	gcc14.patch
+	x265-4.0.patch
+	x265-4.1.patch
 	"
 builddir="$srcdir/$_pkgname-$pkgver"
 options="!check"
@@ -80,9 +81,14 @@ export CPPFLAGS="$CPPFLAGS -O2 -flto=auto"
 
 prepare() {
 	default_prepare
-	update_config_guess
 	# build against external libs
 	sed -i 's:.*contrib/.*::g' \
+		make/include/main.defs
+
+	# except ffmpeg, handbrake uses ambient viewing environment
+	# from ffmpeg 7 and can't easily be backported
+	# so temporarily use vendored ffmpeg 7
+	sed -i '/endif/a MODULES += contrib/ffmpeg' \
 		make/include/main.defs
 }
 
@@ -95,7 +101,6 @@ build() {
 		--enable-numa \
 		--enable-x265 \
 		--disable-df-fetch \
-		--disable-gtk-update-checks \
 		$_conf_flags
 
 	make -C build
@@ -113,8 +118,9 @@ gtk() {
 }
 
 sha512sums="
-e5cc0fee5bf063c4cdb8f64a772dac6800a7214bfdc65042c121e0e81878599fe615b499ebf6466bb78740314374ad8b8fa364fb24ff86852183e7dbbf565617  HandBrake-1.6.1-source.tar.bz2
+bc94259f199852840a9485e5ab27b81a6dec6ec8bd6839f1782cc91589551ad3e4686532f2964dca976f5401a3e72ec164ffb1be59fd1d6ef9943451b2995df4  HandBrake-1.8.2-source.tar.bz2
 a3d57dd37d518286a62554cfcc4722d6fd588a0c3966d30785100edc4476febb2b48fc4f9b2a7eb5b5dc049043fabd4398e1e190e10cbd63c25b2936824977d3  handbrake-9999-remove-dvdnav-dup.patch
 59dc985a3664849556890bd92abc7e652e47ace066f33894d518abe97439bedc00c7cc6832ec49e81aea509b51ff6b64888bfbf32d74a03634bd6578aecee3f0  fix-missing-x265-link-flag.patch
-ce79e141b4c4fe36750b01bb1814eac3ec8f498ad32c89e1b5b8fb7a432bed3052f56e1b56b74357a3d2856ea15ee47f21a1fa3752b46a3c925e36cfa09cc9cd  gcc14.patch
+0fe52251424eafa747f5be2b7048ec3f849badc3900ac0072ecd467c1918ab4d9b59f8622f0f27e0ea351e8add8adb9a4aadfc4ea816ba8984a1d98898614510  x265-4.0.patch
+23fb9a621c81686cf3298a31feecb92502ba3e0a138ddb3b0f7b4683335fde9ebce63957e99c21b06b1317ab2cc4fa664de745dee09b66d4e5f60b39cddae855  x265-4.1.patch
 "
