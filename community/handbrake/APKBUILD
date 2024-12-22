@@ -1,7 +1,7 @@
 # Maintainer: Nathan Angelacos <nangel@alpinelinux.org>
 pkgname=handbrake
 _pkgname=HandBrake
-pkgver=1.8.2
+pkgver=1.9.0
 pkgrel=0
 pkgdesc="Handbrake video transcoder"
 url="https://handbrake.fr"
@@ -55,8 +55,6 @@ subpackages="$pkgname-lang $pkgname-gtk"
 source="https://github.com/HandBrake/HandBrake/releases/download/$pkgver/HandBrake-$pkgver-source.tar.bz2
 	handbrake-9999-remove-dvdnav-dup.patch
 	fix-missing-x265-link-flag.patch
-	x265-4.0.patch
-	x265-4.1.patch
 	"
 builddir="$srcdir/$_pkgname-$pkgver"
 options="!check"
@@ -118,9 +116,7 @@ gtk() {
 }
 
 sha512sums="
-bc94259f199852840a9485e5ab27b81a6dec6ec8bd6839f1782cc91589551ad3e4686532f2964dca976f5401a3e72ec164ffb1be59fd1d6ef9943451b2995df4  HandBrake-1.8.2-source.tar.bz2
+6d09a8fea8505dce665fa2d1b03ca2b21c9e0dc4cbb5f8e0b736d6eae39017b13ee48cd4bea172a6a3b8be9bb5deb6467584dadf9c15ce81e7b7a96d3322a179  HandBrake-1.9.0-source.tar.bz2
 a3d57dd37d518286a62554cfcc4722d6fd588a0c3966d30785100edc4476febb2b48fc4f9b2a7eb5b5dc049043fabd4398e1e190e10cbd63c25b2936824977d3  handbrake-9999-remove-dvdnav-dup.patch
 59dc985a3664849556890bd92abc7e652e47ace066f33894d518abe97439bedc00c7cc6832ec49e81aea509b51ff6b64888bfbf32d74a03634bd6578aecee3f0  fix-missing-x265-link-flag.patch
-0fe52251424eafa747f5be2b7048ec3f849badc3900ac0072ecd467c1918ab4d9b59f8622f0f27e0ea351e8add8adb9a4aadfc4ea816ba8984a1d98898614510  x265-4.0.patch
-23fb9a621c81686cf3298a31feecb92502ba3e0a138ddb3b0f7b4683335fde9ebce63957e99c21b06b1317ab2cc4fa664de745dee09b66d4e5f60b39cddae855  x265-4.1.patch
 "
