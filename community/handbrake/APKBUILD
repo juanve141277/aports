@@ -64,8 +64,9 @@ options="!check"
 case "$CARCH" in
 	# Enable support HW acceleration on Intel GPUs (Quick Sync Video).
 	x86_64)
-		makedepends="$makedepends intel-media-sdk-dev onevpl-dev"
-		_conf_flags='--enable-qsv'
+		#makedepends="$makedepends intel-media-sdk-dev onevpl-dev"
+		#_conf_flags='--enable-qsv'
+		_conf_flags='--disable-qsv'
 		export CFLAGS="$CFLAGS -I/usr/include/vpl"
 		export CXXFLAGS="$CXXFLAGS -I/usr/include/vpl"
 		;;
