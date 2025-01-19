@@ -1,12 +1,13 @@
 # Maintainer: Nathan Angelacos <nangel@alpinelinux.org>
 pkgname=handbrake
 _pkgname=HandBrake
-pkgver=1.6.1
-pkgrel=12
+pkgver=1.9.0
+pkgrel=0
 pkgdesc="Handbrake video transcoder"
 url="https://handbrake.fr"
 # x86, armhf, armv7: no svt-av1
-arch="all !x86 !armhf !armv7 !s390x"
+# TODO: riscv64: ffmpeg7 build fail: libavutil/riscv/cpu.c:43:24: error: '__NR_riscv_hwprobe' undeclared
+arch="all !x86 !armhf !armv7 !s390x !riscv64"
 license="GPL-2.0-only"
 makedepends="
 	autoconf
@@ -22,7 +23,7 @@ makedepends="
 	fribidi-dev
 	glib-dev
 	gst-plugins-base-dev
-	gtk+3.0-dev
+	gtk4.0-dev
 	jansson-dev
 	lame-dev
 	libass-dev
@@ -55,7 +56,7 @@ subpackages="$pkgname-lang $pkgname-gtk"
 source="https://github.com/HandBrake/HandBrake/releases/download/$pkgver/HandBrake-$pkgver-source.tar.bz2
 	handbrake-9999-remove-dvdnav-dup.patch
 	fix-missing-x265-link-flag.patch
-	gcc14.patch
+	gcc14-aarch64.patch
 	"
 builddir="$srcdir/$_pkgname-$pkgver"
 options="!check"
@@ -63,8 +64,9 @@ options="!check"
 case "$CARCH" in
 	# Enable support HW acceleration on Intel GPUs (Quick Sync Video).
 	x86_64)
-		makedepends="$makedepends intel-media-sdk-dev onevpl-dev"
-		_conf_flags='--enable-qsv'
+		#makedepends="$makedepends intel-media-sdk-dev onevpl-dev"
+		#_conf_flags='--enable-qsv'
+		_conf_flags='--disable-qsv'
 		export CFLAGS="$CFLAGS -I/usr/include/vpl"
 		export CXXFLAGS="$CXXFLAGS -I/usr/include/vpl"
 		;;
@@ -80,9 +82,14 @@ export CPPFLAGS="$CPPFLAGS -O2 -flto=auto"
 
 prepare() {
 	default_prepare
-	update_config_guess
 	# build against external libs
 	sed -i 's:.*contrib/.*::g' \
+		make/include/main.defs
+
+	# except ffmpeg, handbrake uses ambient viewing environment
+	# from ffmpeg 7 and can't easily be backported
+	# so temporarily use vendored ffmpeg 7
+	sed -i '/endif/a MODULES += contrib/ffmpeg' \
 		make/include/main.defs
 }
 
@@ -95,7 +102,6 @@ build() {
 		--enable-numa \
 		--enable-x265 \
 		--disable-df-fetch \
-		--disable-gtk-update-checks \
 		$_conf_flags
 
 	make -C build
@@ -113,8 +119,8 @@ gtk() {
 }
 
 sha512sums="
-e5cc0fee5bf063c4cdb8f64a772dac6800a7214bfdc65042c121e0e81878599fe615b499ebf6466bb78740314374ad8b8fa364fb24ff86852183e7dbbf565617  HandBrake-1.6.1-source.tar.bz2
+6d09a8fea8505dce665fa2d1b03ca2b21c9e0dc4cbb5f8e0b736d6eae39017b13ee48cd4bea172a6a3b8be9bb5deb6467584dadf9c15ce81e7b7a96d3322a179  HandBrake-1.9.0-source.tar.bz2
 a3d57dd37d518286a62554cfcc4722d6fd588a0c3966d30785100edc4476febb2b48fc4f9b2a7eb5b5dc049043fabd4398e1e190e10cbd63c25b2936824977d3  handbrake-9999-remove-dvdnav-dup.patch
 59dc985a3664849556890bd92abc7e652e47ace066f33894d518abe97439bedc00c7cc6832ec49e81aea509b51ff6b64888bfbf32d74a03634bd6578aecee3f0  fix-missing-x265-link-flag.patch
-ce79e141b4c4fe36750b01bb1814eac3ec8f498ad32c89e1b5b8fb7a432bed3052f56e1b56b74357a3d2856ea15ee47f21a1fa3752b46a3c925e36cfa09cc9cd  gcc14.patch
+6774678febc2f2fd8480f90981a456b78976c6a7372a9074c6c5cb20291582feaff9254ecd2644859cee30a700c15021e6eaf23b025ad2c675cf651456ddc81c  gcc14-aarch64.patch
 "

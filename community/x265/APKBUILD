@@ -1,7 +1,7 @@
 # Contributor: Carlo Landmeter <clandmeter@alpinelinux.org>
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=x265
-pkgver=3.6
+pkgver=4.1
 pkgrel=0
 pkgdesc="Open Source H265/HEVC video encoder"
 url="https://www.videolan.org/developers/x265.html"
@@ -9,7 +9,9 @@ arch="all"
 license="GPL-2.0-or-later"
 makedepends="cmake nasm ninja numactl-dev"
 subpackages="$pkgname-dev $pkgname-libs"
-source="https://bitbucket.org/multicoreware/x265_git/downloads/x265_$pkgver.tar.gz"
+source="https://bitbucket.org/multicoreware/x265_git/downloads/x265_$pkgver.tar.gz
+	ambient-viewing-environment-sei.patch
+	"
 builddir="$srcdir/${pkgname}_$pkgver"
 
 build() {
@@ -81,5 +83,6 @@ package() {
 }
 
 sha512sums="
-570429c3f0b560b2f946ac9baba97d66d7d6485e46eb695b17003b5913028f62d35822477633e911cd3ea60e6ce0ecc7d9d82de7d8257272f9ca7b43761438be  x265_3.6.tar.gz
+5af5b958ff507f96a52813a6b72847c9fbc555bf95af287ae7f011055338266fb647dfea3b7789730c7f5c746f7e6cb7d9395ba10cbe43eb5034d3ed99730c3f  x265_4.1.tar.gz
+39677126f22d8da7f4c4792c315c5435d60d0ec747b3505399561e8372526fe9281ad75d60302df071c7edcc84b2edbb95e6a11b62a07d484486f8974e3402eb  ambient-viewing-environment-sei.patch
 "
