@@ -1,9 +1,9 @@
 # Contributor: Holger Jaekel <holger.jaekel@gmx.de>
 # Maintainer: Holger Jaekel <holger.jaekel@gmx.de>
 pkgname=google-cloud-cpp
-pkgver=2.35.0
+pkgver=2.36.0
 _googleapis_commit_sha=280725e991516d4a0f136268faf5aa6d32d21b54
-pkgrel=1
+pkgrel=2
 pkgdesc="C++ Client Libraries for Google Cloud Services"
 url="https://cloud.google.com/sdk"
 arch="all"
@@ -293,6 +293,6 @@ library() {
 }
 
 sha512sums="
-889afa01c67b2a6566bfd557a3a1990806888b967e7383d9fd8b67aff93ed1430e463715f0ba44f178d4ac241f08c08b2973f83b3c5e6e53e7c634a63e39d3ef  google-cloud-cpp-2.35.0.tar.gz
+f533368195a941b45cdd061ef49436e8f1651ab9c3b134b032228e00e617c22a32fa287e618054c92eef7f172779f1ca35b6ecb828d3f732540c42bfd38caf85  google-cloud-cpp-2.36.0.tar.gz
 80da8175c52ae83eaa300783377d9f3d86593fa0bcd4723c5afea4cafa8bf4a2575fb2af48f7e944eabdb11ec8c946a14d9d75f70384744a3bfb2cc71ec2b1ed  280725e991516d4a0f136268faf5aa6d32d21b54.tar.gz
 "
