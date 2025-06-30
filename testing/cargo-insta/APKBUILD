@@ -1,0 +1,42 @@
+# Contributor: Matthias Ahouansou <matthias@ahouansou.cz>
+maintainer="Matthias Ahouansou <matthias@ahouansou.cz>"
+pkgname=cargo-insta
+pkgver=1.43.1
+pkgrel=0
+pkgdesc="review tool for insta, a snapshot testing library for Rust"
+url="https://github.com/mitsuhiko/insta"
+arch="all"
+license="Apache-2.0"
+makedepends="cargo-auditable"
+subpackages="$pkgname-doc"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/mitsuhiko/insta/archive/refs/tags/$pkgver.tar.gz
+	0001-chore-bump-libc-crate.patch
+"
+options="net"
+builddir="$srcdir/insta-$pkgver"
+
+prepare() {
+	default_prepare
+
+	cargo fetch --target="$CTARGET" --locked
+}
+
+build() {
+	cargo auditable build --release --frozen -p cargo-insta
+}
+
+check() {
+	cargo test --frozen -p cargo-insta
+}
+
+package() {
+	install -Dm 755 target/release/cargo-insta "$pkgdir"/usr/bin/cargo-insta
+
+	install -Dm 644 LICENSE -t "$pkgdir"/usr/share/licenses/"$pkgname"/
+}
+
+sha512sums="
+0251fa687dc2f079ab198d995f594106adc3397d6f46b61fc9edf41169b50676d5679230814fa8f7739d348103e9f8e057ac3beff80539c215613bbdbc26f0c9  cargo-insta-1.43.1.tar.gz
+6d24c03461f9e87897b880b21ab0b1f8a42ff078ea2ddf614697bc5130f46aaf367d89a1cb72ceeaddd953bdaee9293d8c75890083620607558fd46798f43969  0001-chore-bump-libc-crate.patch
+"
