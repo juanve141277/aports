@@ -5,9 +5,7 @@ pkgdesc="Send RSS/Atom posts as email"
 pkgver=0.5.0
 pkgrel=0
 url="https://git.sr.ht/~witcher/rss-email"
-# ppc64le, s390x, riscv64: rust-ring
-# loongarch64: blocked by libc crate
-arch="all !ppc64le !s390x !riscv64 !loongarch64"
+arch="all"
 license="WTFPL"
 makedepends="
 	cargo
