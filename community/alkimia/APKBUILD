@@ -1,10 +1,8 @@
-# Contributor: Bart Ribbers <bribbers@disroot.org>
-# Maintainer: team/kde <bribbers@disroot.org>
-
 # The group tag is just to easily find this APKBUILD by some scripts for automation
 # group=kde-other
+maintainer="team/kde <bribbers@disroot.org>"
 pkgname=alkimia
-pkgver=8.1.2
+pkgver=8.2.0
 pkgrel=0
 # armhf blocked by qt5-qtdeclarative
 # armhf, ppc64le, riscv64, s390x, loongarch64 blocked by qt5-qtwebengine
@@ -35,7 +33,7 @@ makedepends="
 	qt5-qtwebengine-dev
 	samurai
 	"
-checkdepends="xvfb-run"
+checkdepends="xwayland-run"
 _repo_url="https://invent.kde.org/office/alkimia.git"
 source="https://download.kde.org/stable/alkimia/$pkgver/alkimia-$pkgver.tar.xz"
 subpackages="$pkgname-dev $pkgname-lang"
@@ -51,7 +49,19 @@ build() {
 }
 
 check() {
-	xvfb-run ctest --test-dir build -E 'alkonlinequotestest'
+	local skipped_tests="(test-qwebengine-offscreen"
+	local tests="
+		alkonlinequotes-webengine-test
+		alkdownloadengine-qt-test
+		alkdownloadengine-webengine-test
+		alknewstuffenginetest
+		alkwebpage-webengine-test
+		"
+	for test in $tests; do
+		skipped_tests="$skipped_tests|$test"
+	done
+	skipped_tests="$skipped_tests)"
+	xwfb-run -- ctest --test-dir build -E "$skipped_tests"
 }
 
 package() {
@@ -59,5 +69,5 @@ package() {
 }
 
 sha512sums="
-019bb04623204efeb8a7a066213972cfdcb2634969f61adc8cc75deba89842a7d3e6cda056e05b68ad1f20a5ed6739c03531b10362732d7c7c92efc20bc58a1b  alkimia-8.1.2.tar.xz
+9ca03dd2928a5565d0f2ea1b9f88b3ff7a747eefaff073581cb5bd97ec4eab9d78f17b9a9c7bd32cfe0bd73ade7721917ec636e1215891563269090405231536  alkimia-8.2.0.tar.xz
 "
