@@ -9,7 +9,9 @@ url="https://mergiraf.org/"
 license="GPL-3.0-or-later"
 makedepends="cargo cargo-auditable"
 subpackages="$pkgname-doc"
-source="$pkgname-$pkgver.tar.gz::https://codeberg.org/mergiraf/mergiraf/archive/v$pkgver.tar.gz"
+source="$pkgname-$pkgver.tar.gz::https://codeberg.org/mergiraf/mergiraf/archive/v$pkgver.tar.gz
+	helpers-README
+	"
 builddir="$srcdir/$pkgname"
 
 case "$CARCH" in
@@ -46,10 +48,11 @@ package() {
 
 	install -Dm0644 -t "$pkgdir"/usr/share/doc/"$pkgname"/helpers/ \
 		helpers/*.sh
-	install -Dm0644 "$startdir"/helpers-README \
+	install -Dm0644 "$srcdir"/helpers-README \
 		"$pkgdir"/usr/share/doc/"$pkgname"/helpers/README
 }
 
 sha512sums="
 e2b70a9b249356fc94fc7f2e000b6f1fba4f21f87c6aa95dccdebb2f1cd503c03b2e71f84333c7cbf5c5eb0878c2956d070cfed10bfde61316f47f6719025594  mergiraf-0.13.0.tar.gz
+80ba290a5aefb3a42ded35459f5ddbca94710dcb71f31d372db54a1c80ed0f20b77aec95f39f731a6800c23920be6cca0abbd1ddd93289f1507bf438995ff6d8  helpers-README
 "
