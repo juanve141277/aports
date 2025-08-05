@@ -1,7 +1,7 @@
 # Contributor: omni <omni+alpine@hack.org>
 # Maintainer: omni <omni+alpine@hack.org>
 pkgname=arti
-pkgver=1.4.5
+pkgver=1.4.6
 pkgrel=0
 pkgdesc="An implementation of Tor, in Rust"
 url="https://tpo.pages.torproject.net/core/arti/"
@@ -12,7 +12,6 @@ makedepends="cargo openssl-dev>3 sqlite-dev zstd-dev xz-dev cargo-auditable"
 subpackages="$pkgname-doc"
 source="$pkgname-$pkgver.tar.gz::https://gitlab.torproject.org/tpo/core/arti/-/archive/arti-v$pkgver/arti-arti-v$pkgver.tar.gz
 	32b_arti_example_config_patch
-	disable_system_time_conversion_patch
 	disable-access_symlink-test.patch
 	no-journald-build.patch
 	"
@@ -43,8 +42,6 @@ prepare() {
 	arm*|x86)
 		patch crates/arti/src/arti-example-config.toml \
 		"$srcdir"/32b_arti_example_config_patch
-		patch crates/tor-hsservice/src/time_store.rs \
-		"$srcdir"/disable_system_time_conversion_patch
 		;;
 	esac
 }
@@ -79,9 +76,8 @@ package() {
 }
 
 sha512sums="
-ab76f0d4f293fa31db368d32a2f72a7cdc1b9180b28dc998690246c385f3416e76af6139113f7fb46d1d20c60f07a7a2c248f21a478a1fd3b6dd632ea3d3a9d9  arti-1.4.5.tar.gz
-0734521b50b43db382cb895788683a47434db563d970ab2f17687d289e50cf6e9fa8db8515e87d73f34f7353869a99ef8076ebce2b2137f71d36eb71c0c2aa02  32b_arti_example_config_patch
-a68d7c99b1d1d73b4c8c725d7c69486bb732b3b2c28df339f2e56f842c17417aa89fe8ba41f1017bd4c7e550e1e8a2b886071b8f96c0e2863855698cb8767810  disable_system_time_conversion_patch
+c616c7661ea814964a0490598b8b7af82b425840174cb2e174b73f628820d3e5b9b15b509bc09d1ce8e8e38c7551fc0256a2d5111aa5ec6662ad0df79db0b83c  arti-1.4.6.tar.gz
+7365a6b08632f8ae67fef5cccf1c2103b8cd41af45b7e0dbe1c13417d2db5314e2f128064c23a7261415611c2602a4156522a398793b758f466d2dbfb8f0dc8d  32b_arti_example_config_patch
 a95b255dfd3624d4d543def7da88c266b2451dd78290bfd02f6ec7bc125c2aef17f89f8dc20b93b630cb886b8397d3c6980704a93efe5697381f0c6c6ac7d47c  disable-access_symlink-test.patch
 beb28ae96d01978c26112cd72d745fb146daeca73183350530e7bbd2a8c7bbc7ca89ca8c31e37fad2e6ac41043fe6524ac6c860e2bea3beaa90265daf3c0f8b1  no-journald-build.patch
 "
