@@ -1,0 +1,76 @@
+From 2cc677e241b8b8aa5e7c110b35bf3d165705b0cf Mon Sep 17 00:00:00 2001
+From: Struan Robertson <contact@struan.tech>
+Date: Tue, 5 Aug 2025 13:00:12 +0100
+Subject: [PATCH] Use sh instead of bash
+
+---
+ install/firmware.sh | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/install/firmware.sh b/install/firmware.sh
+index 041806a..19b4644 100755
+--- a/install/firmware.sh
++++ b/install/firmware.sh
+@@ -1,4 +1,4 @@
+-#! /usr/bin/env bash
++#!/bin/sh
+ 
+ set -eu
+ 
+@@ -17,7 +17,7 @@ if ! [ -x "$(command -v cabextract)" ]; then
+     exit 1
+ fi
+ 
+-if [ "${1:-}" != --skip-disclaimer ]; then
++if [ "${1:-}" != "--skip-disclaimer" ]; then
+     echo "The firmware for the wireless dongle is subject to Microsoft's Terms of Use:"
+     echo 'https://www.microsoft.com/en-us/legal/terms-of-use'
+     echo
+@@ -25,34 +25,34 @@ if [ "${1:-}" != --skip-disclaimer ]; then
+     read -r _
+ fi
+ 
+-echo -e "dongle firmware installation...\n"
++printf "dongle firmware installation...\n\n"
+ 
+ driver_url='https://catalog.s.download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/07/1cd6a87c-623f-4407-a52d-c31be49e925c_e19f60808bdcbfbd3c3df6be3e71ffc52e43261e.cab'
+ firmware_hash='48084d9fa53b9bb04358f3bb127b7495dc8f7bb0b3ca1437bd24ef2b6eabdf66'
+ dest_file="/lib/firmware/xow_dongle.bin"
+ 
+-if [[ ! -f $dest_file ]]; then
++if [ ! -f "$dest_file" ]; then
+     curl -L -o driver.cab "$driver_url"
+     cabextract -F FW_ACC_00U.bin driver.cab
+-    echo "$firmware_hash" FW_ACC_00U.bin | sha256sum -c
+-    mv FW_ACC_00U.bin $dest_file
++    echo "$firmware_hash  FW_ACC_00U.bin" | sha256sum -c
++    mv FW_ACC_00U.bin "$dest_file"
+     rm driver.cab
+ else
+-    echo -e "xow_dongle.bin found. Skipping download\n"
++    printf "xow_dongle.bin found. Skipping download\n\n"
+ fi
+ 
+ driver_url='https://catalog.s.download.windowsupdate.com/d/msdownload/update/driver/drvs/2015/12/20810869_8ce2975a7fbaa06bcfb0d8762a6275a1cf7c1dd3.cab'
+ firmware_hash='080ce4091e53a4ef3e5fe29939f51fd91f46d6a88be6d67eb6e99a5723b3a223'
+ dest_file="/lib/firmware/xow_dongle_045e_02e6.bin"
+ 
+-if [[ ! -f $dest_file ]]; then
++if [ ! -f "$dest_file" ]; then
+     curl -L -o driver.cab "$driver_url"
+     cabextract -F FW_ACC_00U.bin driver.cab
+-    echo "$firmware_hash" FW_ACC_00U.bin | sha256sum -c
+-    mv FW_ACC_00U.bin $dest_file
++    echo "$firmware_hash  FW_ACC_00U.bin" | sha256sum -c
++    mv FW_ACC_00U.bin "$dest_file"
+     rm driver.cab
+ else
+-    echo -e "xow_dongle_045e_02e6.bin found. Skipping download\n"
++    printf "xow_dongle_045e_02e6.bin found. Skipping download\n\n"
+ fi
+ 
+-echo -e "dongle firmware installed\n"
++printf "dongle firmware installed\n\n"
+-- 
+2.50.1
+
