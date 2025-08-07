@@ -1,7 +1,7 @@
 maintainer="Hoang Nguyen <folliekazetani@protonmail.com>"
 pkgname=py3-gitlab
 _pyname=${pkgname/py3/python}
-pkgver=5.6.0
+pkgver=6.2.0
 pkgrel=0
 pkgdesc="Python wrapper for Gitlab's API"
 url="https://github.com/python-gitlab/python-gitlab"
@@ -33,8 +33,7 @@ checkdepends="
 	py3-yaml
 	"
 subpackages="$pkgname-doc $pkgname-pyc"
-source="$pkgname-$pkgver.tar.gz::https://github.com/python-gitlab/python-gitlab/archive/refs/tags/v$pkgver.tar.gz
-	fix-test.patch"
+source="$pkgname-$pkgver.tar.gz::https://github.com/python-gitlab/python-gitlab/archive/refs/tags/v$pkgver.tar.gz"
 builddir="$srcdir/$_pyname-$pkgver"
 
 build() {
@@ -60,6 +59,5 @@ package() {
 }
 
 sha512sums="
-1fd45e86ec3191d78058e639b89bb0004f7e9946a924d4f8652b1fa39add9e34533087b7f0e02c30cf99790ef4902d29b20648ec5c10907514ac7080170740d0  py3-gitlab-5.6.0.tar.gz
-b5488db02a2eec74040f7b80d07c8bdae8bbdb735683e2e61a7ad2de478ee21d70c403fb2eb511b2a0a00020f806f5aa4a7b1888e58e14c3d782d0be98de5240  fix-test.patch
+b3066c72a4a9593d0a2b988af1fdfb330e5de180d25eaad13a8a41dfbf53a21ae62b89ce499d2c3bb0d32fbdfc6fb3aef3c78e26a20b795ff43f156797c52b0f  py3-gitlab-6.2.0.tar.gz
 "
