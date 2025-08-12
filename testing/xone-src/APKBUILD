@@ -2,8 +2,7 @@
 # Contributor: Struan Robertson <contact@struan.tech>
 # Maintainer: Umar Getagazov <umar@handlerug.me>
 pkgname=xone-src
-_modname=${pkgname%-src}
-pkgver=0.3.1
+pkgver=0.4.1
 pkgrel=0
 pkgdesc="Linux kernel driver for Xbox One and Xbox Series X|S accessories (sources)"
 url="https://github.com/dlundqvist/xone"
@@ -13,7 +12,7 @@ install="$pkgname.post-install"
 provides="xone=$pkgver"
 source="https://github.com/dlundqvist/xone/archive/v$pkgver/xone-v$pkgver.tar.gz
 	modules-load.conf
-	remove_redundant_if.patch"
+	0001-Use-sh-instead-of-bash.patch"
 options="!check"  # no tests
 builddir="$srcdir/xone-$pkgver"
 
@@ -24,21 +23,21 @@ package() {
 		"$pkgdir"/etc/modprobe.d/xone-blacklist.conf
 	install -Dm755 "$builddir"/install/firmware.sh \
 		"$pkgdir"/usr/bin/xone-get-firmware.sh
-	install -Dm644 "$builddir"/Kbuild "$pkgdir"/usr/src/$_modname-$pkgver/Kbuild
+	install -Dm644 "$builddir"/Kbuild "$pkgdir"/usr/src/xone-$pkgver/Kbuild
 	cp -r "$builddir/auth" "$builddir"/bus "$builddir"/driver "$builddir"/transport \
-		"$pkgdir"/usr/src/$_modname-$pkgver/
+		"$pkgdir"/usr/src/xone-$pkgver/
 
-	cat >"$pkgdir"/usr/src/$_modname-$pkgver/AKMBUILD <<-EOF
-	modname=$_modname
+	cat >"$pkgdir"/usr/src/xone-$pkgver/AKMBUILD <<-EOF
+	modname=xone
 	modver=$pkgver-r$pkgrel
-	built_modules="$_modname-wired.ko $_modname-dongle.ko $_modname-gip.ko "\\
-		"$_modname-gip-gamepad.ko $_modname-gip-headset.ko $_modname-gip-chatpad.ko "\\
-		"$_modname-gip-madcatz-strat.ko $_modname-gip-madcatz-glam.ko $_modname-gip-pdp-jaguar.ko"
+	built_modules="xone_wired.ko xone_dongle.ko xone_gip.ko "\\
+		"xone_gip_gamepad.ko xone_gip_headset.ko xone_gip_chatpad.ko "\\
+		"xone_gip_madcatz_strat.ko xone_gip_madcatz_glam.ko xone_gip_pdp_jaguar.ko"
 	EOF
 }
 
 sha512sums="
-1d693b2b883029698188d286f0a6042f7672ed2713f7d0a09c15a7d2b124183434b2013693f3be32555b502f347621af7441cc29dc8864ba4d05a95112b79514  xone-v0.3.1.tar.gz
+ddc6354812745cfe3736c95f8fbf7cb25ffa8018de95598aaee9abe71252ca77b0267308f6d00f007f9ccd86af1fd40dfbd35a1e20b5e00765f8d9379928a451  xone-v0.4.1.tar.gz
 838de6003c723dc3955986b9cde883cae6e29c90995798110f285b1b1b362116f9e3a065f541e8d5d132dc460d245b37ce7479e9189b63e5fe9adf0c5f37529f  modules-load.conf
-b7f6edd2c4aa65af85c92862ac3eba9d43378cdc3cb4ec80eae7f2f3666eb6b9f459e5af1f422056a91cdd1a782b0fc3ef0033db0b77687b6476b64b0f4213ec  remove_redundant_if.patch
+2ea9e108e5058b2a1b58c827393480d728cb008d5325e669278761402e6e1b01b22ee37f64e43b17af852b9955774ae5a2c7a5a7ae690c591a7cec1be9f2d4cd  0001-Use-sh-instead-of-bash.patch
 "
