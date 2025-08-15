@@ -1,7 +1,7 @@
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=kanidm
-pkgver=1.7.1
-pkgrel=1
+pkgver=1.7.2
+pkgrel=0
 pkgdesc="A simple, secure and fast identity management platform"
 url="https://kanidm.com/"
 # only x86_64_v2 and aarch64 are supported
@@ -133,7 +133,7 @@ unixd_clients() {
 }
 
 sha512sums="
-779d18855ae78bde0223247a0869709571516f0cc6ef333a8a9596091716ec5a58ee6d7781eb5c99a6e2f0db7c5e0c3aa3f891837c85d1c56014c95190f34568  kanidm-1.7.1.tar.gz
+7d7b3ecd64239aab072251a12744c917cc5d0d440890679e83008d0b369a39f0d522a14c10ee5a2fb3cb2015070721b4fb3e737119dba7f6617698bf565e1e10  kanidm-1.7.2.tar.gz
 546e805e22c5ccce53a159c1ad4cb43755ef30bda7a565a222ed4940147bc5ddec739be4a6d7751571a438c386ba5f9e0f29a1d50502e4fef3cb040c282bd9f2  initgroups-hooks.patch
 646c59dc6228c6d557d43d481db7ab9996131358f7709c78f36022dc4649d13ebc12020449d8ef3eef14e98bfab950a5b5290c2cdf72bcfe7585ce19419c3c67  release_alpine.toml
 9d5902b736513db0574014a606c01eeb6a3ba6e37f1eff007c3522e75e56b6783fd89591073dc296adcd5f558df4fb1f8437d290552614b20d8bb9745c08410d  kanidmd.initd
