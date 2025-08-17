@@ -1,0 +1,41 @@
+# Contributor: Real Root <user3mila@disroot.org>
+
+pkgname=rocm-cmake
+pkgver=6.4.1
+pkgrel=0
+pkgdesc="CMake modules for common build tasks needed for the ROCm software stack"
+url="https://github.com/ROCm/rocm-cmake"
+license="MIT"
+arch="noarch"
+#rocm-llvm needs this to build and it's WIP
+#checkdepends="git rocm-llvm"
+subpackages="$pkgname-doc"
+depends="rocm-core cmake"
+source="rocm-cmake-$pkgver.tar.gz::$url/archive/rocm-$pkgver.tar.gz"
+builddir="$srcdir/$pkgname-rocm-$pkgver"
+
+build() {
+	cmake \
+	-Wno-dev \
+	-B build \
+	-D CMAKE_BUILD_TYPE=None \
+	-D CMAKE_INSTALL_PREFIX=/usr
+	cmake --build build
+}
+
+#check() {
+    #export GIT_AUTHOR_NAME="buildozer"
+    #export GIT_AUTHOR_EMAIL="" #?
+    #export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME"
+    #export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+    #cmake --build build --target check
+#}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+	install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/rocm-cmake/LICENSE"
+}
+
+sha512sums="
+0810d1ea2597285880ceb672e002e29177928bcc0c0c9a6e8651f8f8c20824a1b11bb45b9bc606a72a2f52eafc4540f9ea12d51e332cd34ed3ee4d97259ef884  rocm-cmake-6.4.1.tar.gz
+"

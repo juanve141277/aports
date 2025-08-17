@@ -1,0 +1,35 @@
+# Contributor: Real Root <user3mila@disroot.org>
+# Maintainer:
+
+pkgname=rocm-core
+pkgver=6.4.1
+pkgrel=0
+pkgdesc="AMD ROCm core package (version files)"
+url="https://rocm.docs.amd.com/"
+license="MIT"
+arch="all"
+makedepends="cmake samurai"
+options="!check" # has no tests
+subpackages="$pkgname-doc"
+source="rocm-core-$pkgver.tar.gz::https://github.com/ROCm/rocm-core/archive/refs/tags/rocm-$pkgver.tar.gz"
+builddir="$srcdir/$pkgname-rocm-$pkgver"
+
+build() {
+	cmake \
+	-Wno-dev \
+	-B build \
+	-D CMAKE_BUILD_TYPE=None \
+	-D BUILD_SHARED_LIBS=ON \
+	-D CMAKE_INSTALL_PREFIX=/opt/rocm \
+	-D ROCM_VERSION="$pkgver"
+	cmake --build build
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build --prefix=/usr
+	install -Dm644 "copyright" "$pkgdir/usr/share/licenses/rocm-core/LICENSE"
+	rm -rf "$pkgdir/usr/.info"
+}
+sha512sums="
+99a56168fb058f5f41a93391fa4a601b87b1437368ca69ca6ed5a3ea1ff35e68efce61fb2754f83ee97d5972c8222c7124d5c06e8c70c6cb51c2f2d83f4bf641  rocm-core-6.4.1.tar.gz
+"
