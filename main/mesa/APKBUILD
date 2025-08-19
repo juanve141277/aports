@@ -2,7 +2,7 @@
 maintainer="Achill Gilgenast <achill@achill.org>"
 pkgname=mesa
 pkgver=25.1.8
-pkgrel=1
+pkgrel=2
 pkgdesc="Mesa DRI OpenGL library"
 url="https://www.mesa3d.org"
 arch="all"
@@ -20,6 +20,7 @@ subpackages="
 	$pkgname-vulkan-ati:_vulkan
 	$pkgname-vulkan-swrast:_vulkan
 	$pkgname-vulkan-layers:_vulkan_layers
+	$pkgname-driver-all:driver_all
 	"
 _llvmver=20
 depends_dev="
@@ -87,10 +88,14 @@ _gallium_drivers="r300,r600,radeonsi,nouveau,llvmpipe,virgl,zink"
 _vulkan_drivers="amd,swrast"
 _vulkan_layers="device-select,overlay"
 
+subpackages="$subpackages $pkgname-swrast:driver_one"
+_gallium_subpackages="$_gallium_subpackages $pkgname-swrast"
 # extra gallium per arch
 case "$CARCH" in
 x86*)
 	_gallium_drivers="$_gallium_drivers,svga,i915,iris,crocus"
+	subpackages="$subpackages $pkgname-vmwgfx:driver_one"
+	_gallium_subpackages="$_gallium_subpackages $pkgname-vmwgfx"
 	;;
 armhf|armv7)
 	_gallium_drivers="$_gallium_drivers,vc4,v3d,freedreno,lima,panfrost,etnaviv,tegra"
@@ -103,6 +108,15 @@ aarch64)
 riscv64|loongarch64)
 	_gallium_drivers="${_gallium_drivers//r300,}"
 esac
+
+for _driver in $(printf '%s\n' "$_gallium_drivers" | tr ',' ' '); do
+	case $_driver in
+		llvmpipe|zink|svga|virgl) continue;;
+	esac
+
+	subpackages="$subpackages $pkgname-$_driver:driver_one"
+	_gallium_subpackages="$_gallium_subpackages $pkgname-$_driver"
+done
 
 # extra vulkan per arch
 case "$CARCH" in
@@ -277,6 +291,8 @@ check() {
 }
 
 package() {
+	depends="mesa-driver"
+
 	DESTDIR="$pkgdir" meson install --no-rebuild -C output
 }
 
@@ -413,6 +429,24 @@ _vulkan_layers() {
 	amove usr/share/vulkan/implicit_layer.d
 	amove usr/lib/libVkLayer_*.so
 	amove usr/bin/mesa-overlay-control.py
+}
+
+driver_all() {
+	pkgdesc="$pkgdesc (all gallium drivers)"
+	depends="$depends $_gallium_subpackages"
+	provides="mesa-driver"
+	provider_priority=100  # highest priority
+
+	mkdir "$subpkgdir"
+}
+
+driver_one() {
+	_driver=${subpkgname#"$pkgname"-}
+	pkgdesc="$pkgdesc ($_driver gallium driver)"
+	provides="mesa-driver"
+	provider_priority=10  # lower than mesa-driver-all
+
+	amove usr/lib/gallium-pipe/pipe_$_driver.so
 }
 
 sha512sums="
