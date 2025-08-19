@@ -13,11 +13,12 @@ pkgusers="$pkgname"
 pkggroups="$pkgname"
 makedepends="go"
 install="$pkgname.pre-install"
-subpackages="$pkgname-doc $pkgname-utils $pkgname-openrc"
+subpackages="$pkgname-doc $pkgname-utils $pkgname-openrc $pkgname-nftrules::noarch"
 source="$pkgname-$pkgver.tar.gz::https://github.com/syncthing/syncthing/archive/v$pkgver.tar.gz
 	build-unset-CGO_ENABLED.patch
 	only-test-with-race-when-provided.patch
 	$pkgname.initd
+	$pkgname.nft
 	"
 options="chmod-clean net"
 case "$CARCH" in
@@ -68,6 +69,8 @@ package() {
 	for i in 1 5 7; do
 		install -Dm644 -t "$pkgdir"/usr/share/man/man"$i"/ man/*."$i"
 	done
+
+	install -Dm644 "$srcdir/syncthing.nft" -t "$pkgdir/usr/share/nftables.avail/"
 }
 
 utils() {
@@ -81,4 +84,5 @@ sha512sums="
 30c96641f073ba732d495e9df4b04a9f00ddb19439b4764c2aef07e4ec4a5f53ec6527210c76dc2d2af8f76a37666e44c57acd444206427a258c1b39b53ee5d0  build-unset-CGO_ENABLED.patch
 81bcb6b2e0956624b596201d1de24a3b6fcb10d08761f2c426081350b611295a7f4d47775d175f2ee5dbbb289b98bc022389fc9992f0d31bcdbfde855ceafaf8  only-test-with-race-when-provided.patch
 17da9c6e03efa3b43a4b46bfb85a7a63d393bbe5a8f431e4e6d86a6dcde6dbe0c536d7b29c007a1a5207534519dc87183f6f91e5596ea5e645cd702e4e2478b4  syncthing.initd
+175573569a2e384821356e5318a5acf21e98b072840f8dc985189d76e08c29c6ce11bf455102bb16bc1a28f122234feac21b09ff11090ab55b5f3cbf654dd28b  syncthing.nft
 "
