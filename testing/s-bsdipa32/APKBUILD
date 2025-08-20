@@ -1,0 +1,40 @@
+# Maintainer: Steffen Nurpmeso <steffen@sdaoden.eu>
+pkgname=s-bsdipa32
+pkgver=0.8.0
+pkgrel=0
+pkgdesc="Create or apply binary difference patch; 32-bit limit variant"
+url="https://www.sdaoden.eu/code.html#s-bsdipa"
+arch="all"
+license="ISC AND BSD-2-Clause AND MIT"
+makedepends="zlib-dev xz-dev"
+subpackages="$pkgname-doc"
+source="https://ftp.sdaoden.eu/s-bsdipa-$pkgver.tar.gz"
+builddir="$srcdir/s-bsdipa-$pkgver"
+
+build() {
+	CFLAGS="$CFLAGS -DNDEBUG" \
+		make s_BSDIPA_32=y s_BSDIPA_CFLAGS='$(SUFX)' all
+}
+
+check() {
+	make s_BSDIPA_32=y test
+}
+
+package() {
+	install -D -m 755 s-bsdipa/s-bsdipa "$pkgdir"/usr/bin/$pkgname
+
+	install -D -m 644 s-bsdipa/s-bsdipa.1 "$pkgdir"/usr/share/man/man1/$pkgname.1
+
+	awk '
+		BEGIN{on=0}
+		/L5E</{exit}
+		/L5E>/{on=1;next}
+		{if(!on)next;print}
+	' < lib/s-bsdipa-lib.h > LICENSE
+
+	install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+}
+
+sha512sums="
+24465b39ba54bcd880b6ecc6b21481348d495cfecde09e2df01472b1ea6d2f591f6c3f145f5692d8ebea772fe5289d8e139e9595d21815c8aee8b7a1f7853414  s-bsdipa-0.8.0.tar.gz
+"
