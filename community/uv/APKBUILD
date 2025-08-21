@@ -1,6 +1,6 @@
 # Maintainer: Andy Postnikov <apostnikov@gmail.com>
 pkgname=uv
-pkgver=0.8.12
+pkgver=0.8.13
 pkgrel=0
 pkgdesc="Extremely fast Python package installer and resolver, written in Rust"
 url="https://github.com/astral-sh/uv"
@@ -66,5 +66,5 @@ py3() {
 }
 
 sha512sums="
-0fed589e0d13adc4ca7e565814961851ca2289b32693bf77e94b5605a4f8a4b590e971df4694cd907ee062519482669fa9ed83734b0e470550881164fea1b94f  uv-0.8.12.tar.gz
+3339712d522ad6d4c3b06bf2b65c593080cf21a0eb48aa414b21a16997e378c8027e1d0a074861c707bb6148419f0e37ba387f9dca8f6a50c206c272cbba9923  uv-0.8.13.tar.gz
 "
