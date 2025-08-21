@@ -1,0 +1,35 @@
+# Contributor: omni <omni+alpine@hack.org>
+# Maintainer: omni <omni+alpine@hack.org>
+pkgname=canboat
+pkgver=5.0.3
+pkgrel=0
+pkgdesc="set of command-line utilities to work with CAN networks on boats"
+url="https://github.com/canboat/canboat"
+arch="all"
+license="Apache-2.0"
+options="!check"
+makedepends="linux-headers help2man"
+subpackages="$pkgname-doc"
+source="https://github.com/canboat/canboat/archive/v$pkgver/canboat-$pkgver.tar.gz"
+
+prepare() {
+	default_prepare
+	sed -i "s,version-string=Unknown,version-string=$pkgver," ./*/Makefile
+	mkdir -p man/man1
+}
+
+build() {
+	make
+}
+
+check() {
+	make tests
+}
+
+package() {
+	make DESTDIR="$pkgdir" PREFIX=/usr install
+}
+
+sha512sums="
+7c463c0549644dcce6f3e5a038c8e2b52fadf1289854087dbe4bb614a284e9da9ebc1567265b1cb279dd778d0ad340cd94f86e4f4536d7a5f36ad95df6b8eee9  canboat-5.0.3.tar.gz
+"
