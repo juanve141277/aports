@@ -1,21 +1,19 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 _luaversions="5.1 5.2 5.3 5.4"
 pkgname=lua-iconv
-pkgver=7
-pkgrel=4
+pkgver=7.1.0
+pkgrel=0
 pkgdesc="Lua binding to the POSIX 'iconv' library"
-url="http://ittner.github.io/lua-iconv/"
+url="https://github.com/lunarmodules/lua-iconv"
 arch="all"
 license="MIT"
 for _i in $_luaversions; do
 	makedepends="$makedepends lua$_i-dev"
 	subpackages="$subpackages lua$_i-iconv:_split"
 done
-source="$pkgname-$pkgver-2.tar.gz::https://github.com/ittner/lua-iconv/archive/refs/tags/lua-iconv-$pkgver.tar.gz
+source="$pkgname-$pkgver.tar.gz::https://github.com/lunarmodules/lua-iconv/archive/refs/tags/v$pkgver.tar.gz
 	0001-lua-iconv-make-close-available-from-lua.patch
 	"
-builddir="$srcdir/lua-iconv-lua-iconv-$pkgver"
-options="!check"
 
 prepare() {
 	default_prepare
@@ -30,6 +28,14 @@ build() {
 		cd "$srcdir"/$_i
 		make LUAPKG="lua$_i" \
 			CFLAGS="$CFLAGS $(pkg-config lua$_i --cflags)"
+	done
+}
+
+check() {
+	for _i in $_luaversions; do
+		msg "Testing on Lua $_i"
+		cd "$srcdir/$_i"
+		lua$_i test_iconv.lua
 	done
 }
 
@@ -51,6 +57,6 @@ _split() {
 }
 
 sha512sums="
-7fae8be68878747a6bcb559d1548f7d0b330d519cdf306f6ec8250cb914ed971ba1a86fef20771a5add728d796c613c32544c20ba4f8b4315d20ee8ac39a607f  lua-iconv-7-2.tar.gz
-472e6611638d57c6c99fcfe53defa9766d89c45f6eec5fb4dd31bd63a119901a99fa2219d38d66644d00c0fcfd006418ccb3ee5c0496f2397d3d76d05ae0cee9  0001-lua-iconv-make-close-available-from-lua.patch
+c53cedd8ffc057ca15f4268731e24fb512ce28d53d39062f5c0e67200a6c13a61e9637b0f3f9600ff97248dccb9d782a3053eb6b01683ddb94864d63df07e3a2  lua-iconv-7.1.0.tar.gz
+cfcb3f848777de967faf3ef7949ee4ee25ee05c1563826af1e8966148306b620802dd4101c566b3cf38d3af28812be7d657d783876a5a2a2f7ef27f07e0df277  0001-lua-iconv-make-close-available-from-lua.patch
 "
