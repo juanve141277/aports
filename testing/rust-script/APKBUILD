@@ -1,7 +1,6 @@
-# Contributor: Michał Polański <michal@polanski.me>
-# Maintainer: Michał Polański <michal@polanski.me>
+maintainer="Michał Polański <michal@polanski.me>"
 pkgname=rust-script
-pkgver=0.35.0
+pkgver=0.36.0
 pkgrel=0
 pkgdesc="Run Rust files and expressions as scripts without any setup or compilation step"
 url="https://rust-script.org/"
@@ -30,5 +29,5 @@ package() {
 }
 
 sha512sums="
-69dc51c33e926a843b3f235463922155bf90432537e7aeece69b5936789bd61d46e25fdf6d479f79fe7e290ad6296f7050e32c35f1b226dd82977d539e4f57e0  rust-script-0.35.0.tar.gz
+0b194bb545a5633710b9c7a71351dadff63c9d9cb6e0464bcbe8a9c11e9a1e62e5d0dde47300b032a5e2c9e3910a29bf8300bec749ebbba509d8ef083fd644a5  rust-script-0.36.0.tar.gz
 "
