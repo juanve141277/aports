@@ -2,7 +2,7 @@
 # Maintainer: omni <omni+alpine@hack.org>
 pkgname=arti
 pkgver=1.4.5
-pkgrel=0
+pkgrel=1
 pkgdesc="An implementation of Tor, in Rust"
 url="https://tpo.pages.torproject.net/core/arti/"
 license="GPL-3.0-or-later"
@@ -15,8 +15,11 @@ source="$pkgname-$pkgver.tar.gz::https://gitlab.torproject.org/tpo/core/arti/-/a
 	disable_system_time_conversion_patch
 	disable-access_symlink-test.patch
 	no-journald-build.patch
+	arti.initd
 	"
 builddir="$srcdir/$pkgname-$pkgname-v$pkgver"
+install="$pkgname.pre-install"
+pkgusers="arti"
 
 case "$CARCH" in
 arm*|loongarch64|ppc64le|riscv64|x86)
@@ -76,6 +79,10 @@ package() {
 		doc/SupportPolicy.md \
 		CHANGELOG.md README.md \
 		crates/arti/src/arti-example-config.toml
+	install -dm755 -o "$pkgusers" \
+		"$pkgdir"/var/lib/"$pkgname"
+	install -Dm755 "$srcdir"/"$pkgname".initd \
+		"$pkgdir"/etc/init.d/"$pkgname"
 }
 
 sha512sums="
@@ -84,4 +91,5 @@ ab76f0d4f293fa31db368d32a2f72a7cdc1b9180b28dc998690246c385f3416e76af6139113f7fb4
 a68d7c99b1d1d73b4c8c725d7c69486bb732b3b2c28df339f2e56f842c17417aa89fe8ba41f1017bd4c7e550e1e8a2b886071b8f96c0e2863855698cb8767810  disable_system_time_conversion_patch
 a95b255dfd3624d4d543def7da88c266b2451dd78290bfd02f6ec7bc125c2aef17f89f8dc20b93b630cb886b8397d3c6980704a93efe5697381f0c6c6ac7d47c  disable-access_symlink-test.patch
 beb28ae96d01978c26112cd72d745fb146daeca73183350530e7bbd2a8c7bbc7ca89ca8c31e37fad2e6ac41043fe6524ac6c860e2bea3beaa90265daf3c0f8b1  no-journald-build.patch
+28e2b9dc5d877e548dcee46924b1305e44a5a2166f2fe36026567b7f6a91189af2e5d2b51e0a5f9af3112f986f7601803be9316dc39b74cd0d57f6fdc860a30e  arti.initd
 "
