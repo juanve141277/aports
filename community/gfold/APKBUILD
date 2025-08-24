@@ -1,6 +1,6 @@
 maintainer="Michał Polański <michal@polanski.me>"
 pkgname=gfold
-pkgver=2025.7.0
+pkgver=2025.8.0
 pkgrel=0
 pkgdesc="CLI tool to help keep track of Git repositories"
 url="https://github.com/nickgerace/gfold"
@@ -30,5 +30,5 @@ package() {
 }
 
 sha512sums="
-e14239c1d46618a590c846f939324327df278572109f40e02ffb82718ac1a35ff366cf2be949efc5c214ba03582074bb9291f199f8ea055982fc835d00747cd6  gfold-2025.7.0.tar.gz
+40d5eeb66bec4efa240dda1cf6c760dd66d3bdfb1af69e2d7a6d860e1fad712c5e5a87ae7dd20903670d91496b44e5ed2c92e9d5346e5b09017de6fa26319371  gfold-2025.8.0.tar.gz
 "
