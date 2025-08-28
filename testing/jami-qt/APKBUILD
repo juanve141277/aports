@@ -2,7 +2,7 @@
 # Maintainer: Anjandev Momi <anjan@momi.ca>
 pkgname=jami-qt
 pkgver=20230925
-pkgrel=0
+pkgrel=1
 _gitrev=70ce0c091e4aa7abec2826ab826ae0417f593f0d
 _sortfilter=a2a0c72e4db38e1c5478bd3e0f67ff99fae11f00
 pkgdesc="Free and universal communication platform which preserves the users’ privacy and freedoms (Qt client)"
