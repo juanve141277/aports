@@ -98,6 +98,7 @@ source="https://download.nextcloud.com/server/releases/nextcloud-$pkgver.tar.bz2
 	$_pkgname-mysql.cnf
 	fpm-pool.conf
 	occ
+	README.alpine
 	"
 options="!check"
 pkgusers="nextcloud"
@@ -218,7 +219,7 @@ doc() {
 	local target="$subpkgdir"/usr/share/webapps/$_pkgname/core/doc
 	mkdir -p "${target%/*}"
 	ln -s ../../../doc/$pkgname/core "$target"
-	install -m644 README.alpine "$subpkgdir"/usr/share/webapps/$_pkgname/README.alpine
+	install -m644 "$srcdir"/README.alpine "$subpkgdir"/usr/share/webapps/$_pkgname/README.alpine
 }
 
 initscript() {
