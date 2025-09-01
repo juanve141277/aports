@@ -4,7 +4,7 @@ pkgname=kismet
 _pkgver=2023-07-R1
 pkgver=${_pkgver/-R/.}
 pkgver=0.${pkgver/-/}
-pkgrel=8
+pkgrel=9
 pkgdesc="Wireless network and device detector"
 url="https://www.kismetwireless.net/"
 arch="all"
@@ -47,7 +47,7 @@ build() {
 		--disable-libwebsockets \
 		--disable-python-tools \
 		--disable-wifi-coconut
-	make -j $((JOBS < 16 ? JOBS : 16))
+	make -j $((JOBS < 14 ? JOBS : 14))
 }
 
 package() {
