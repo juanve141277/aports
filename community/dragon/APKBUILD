@@ -4,7 +4,7 @@
 # group=kde-applications
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=dragon
-pkgver=25.04.2
+pkgver=25.08.0
 pkgrel=0
 pkgdesc="A multimedia player where the focus is on simplicity, instead of features"
 url="https://kde.org/applications/multimedia/org.kde.dragonplayer"
@@ -51,5 +51,5 @@ package() {
 }
 
 sha512sums="
-0e522f11abd6d1244d95905a229db570c3cc880f6e5fd521d99688585dd671293f33b1a3a1871297723e5570087125202227c119d60f13335bd6d3838c2ac2bc  dragon-25.04.2.tar.xz
+73edeb0f5ca987922cc9c4b46488e630b873dd4dbd69b377dc90703fb48e2a82218f0def1a55c621f9072f9e16c26e65a025572373a42e4eff308a439c491743  dragon-25.08.0.tar.xz
 "

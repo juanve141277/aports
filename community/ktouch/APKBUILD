@@ -4,7 +4,7 @@
 # group=kde-applications
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=ktouch
-pkgver=25.04.2
+pkgver=25.08.0
 pkgrel=0
 # armhf blocked by qt5-qtdeclarative
 arch="all !armhf"
@@ -54,5 +54,5 @@ package() {
 }
 
 sha512sums="
-808d8ff7844f34af4281cc9b0a0d206da1941fba96f236a887d8378e1140ad39e892f148e0d2f7f4128793221d0809803ebfece9c22be561a75a71038b6c828b  ktouch-25.04.2.tar.xz
+b841d4b058ee82063abcabd5b816dbe3dde7ddad19bb0aadb6252c0c269cae85eac2803518ce535c3e76f59268729cfd36eb71433f209ac8e5b9306276302e46  ktouch-25.08.0.tar.xz
 "
