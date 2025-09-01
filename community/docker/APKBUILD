@@ -74,7 +74,7 @@ subpackages="
 	$pkgname-bash-completion
 	$pkgname-fish-completion
 	$pkgname-zsh-completion
-	$pkgname-rootless-extras:rootless
+	$pkgname-rootless-extras:rootless:noarch
 	"
 
 source="
