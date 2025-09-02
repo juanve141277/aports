@@ -2,11 +2,12 @@
 # Maintainer: Díaz Urbaneja Diego <sodomon2@gmail.com>
 pkgname=scratch
 pkgver=1.4.0.7
-pkgrel=1
+pkgrel=2
 pkgdesc="Create and share your own interactive stories, games, music and art"
 url="https://scratch.mit.edu"
 arch="x86_64 armv7 s390x" # disabled for the other architectures due to compiling problems
 license="GPL-2.0 AND CC-BY-SA AND MIT"
+depends="squeak-vm"
 makedepends="make pango-dev glib-dev cairo-dev"
 subpackages="$pkgname-doc"
 options="!check" # make check not implemented
