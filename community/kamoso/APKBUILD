@@ -4,20 +4,19 @@
 # group=kde-applications
 maintainer="team/kde <bribbers@disroot.org>"
 pkgname=kamoso
-pkgver=25.04.2
+pkgver=25.08.0
 pkgrel=0
-# armhf blocked by extra-cmake-modules
-# ppc64le, s390x and riscv64 blocked by qt5-qtwebengine -> purpose
-arch="all !armhf !ppc64le !s390x !riscv64"
+# armhf blocked by qt6-qtdeclarative
+arch="all !armhf"
 url="https://kde.org/applications/multimedia/org.kde.kamoso"
-pkgdesc="An application to take pictures and videos out of your webcam"
+pkgdesc="Take pictures and videos out of your webcam"
 license="GPL-2.0-or-later AND LGPL-2.1-only"
 depends="
 	gst-plugins-bad
 	gst-plugins-good
-	kirigami2
-	purpose5
-	qt5-qtquickcontrols
+	gst-plugins-good-qt
+	kirigami
+	purpose
 	"
 makedepends="
 	extra-cmake-modules
@@ -25,19 +24,19 @@ makedepends="
 	gobject-introspection-dev
 	gst-plugins-base-dev
 	gstreamer-dev
-	kconfig5-dev
-	kdoctools5-dev
-	ki18n5-dev
-	kio5-dev
-	knotifications5-dev
-	purpose5-dev
-	qt5-qtbase-dev
+	kconfig-dev
+	kdoctools-dev
+	ki18n-dev
+	kio-dev
+	knotifications-dev
+	purpose-dev
+	qt6-qtbase-dev
 	samurai
 	"
 subpackages="$pkgname-doc $pkgname-lang"
 _repo_url="https://invent.kde.org/multimedia/kamoso.git"
 source="https://download.kde.org/stable/release-service/$pkgver/src/kamoso-$pkgver.tar.xz"
-options="!check" # Broken
+options="!check" # No tests
 
 build() {
 	cmake -B build -G Ninja \
@@ -56,5 +55,5 @@ package() {
 }
 
 sha512sums="
-e15b16e84baf089d8104590a8f8fa13f4530582a228f7f6de8fe296bd0eeeb3432ec5bc392a8d12c7df3f6d1b50ddadaa89fd79dc98c018462a95a6d6504e02a  kamoso-25.04.2.tar.xz
+5a14e95e1276512ac7dd1961d558da5e3848b67912d2e775f2ae03a304a8c87728a1bc755cf9de5b41e008847f1a804e19e6d4fd494a3722a9a19e873b680e96  kamoso-25.08.0.tar.xz
 "
