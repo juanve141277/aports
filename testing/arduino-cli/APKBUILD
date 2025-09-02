@@ -1,0 +1,37 @@
+# Contributor: Rdbo <rdbodev@gmail.com>
+# Maintainer: Rdbo <rdbodev@gmail.com>
+pkgname=arduino-cli
+pkgver=1.2.2
+pkgrel=0
+pkgdesc="Arduino command line tool"
+url="https://github.com/arduino/arduino-cli"
+# loongarch64: "undefined: NFDBITS" in a dependency
+# ppc64le, riscv, s390x: "platform is not available for your OS"
+arch="all !loongarch64 !ppc64le !riscv64 !s390x"
+license="GPL-3.0-only"
+makedepends="go go-task"
+source="
+	$pkgname-$pkgver.tar.gz::https://github.com/arduino/arduino-cli/archive/v$pkgver.tar.gz
+	"
+options="net"
+
+export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
+export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
+export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
+
+build() {
+	go build
+}
+
+check() {
+	go-task go:test
+	./arduino-cli version
+}
+
+package() {
+	install -D -m 755 arduino-cli "$pkgdir"/usr/bin/arduino-cli
+}
+
+sha512sums="
+621116c814e1cf442599dfb619ff0e9f614cbed4eebc7ac1b62788989d7cb8b15c48daf0dec7739f87049e77ccccd5b06539ed06d4e914c24bbbbbc9a81f4334  arduino-cli-1.2.2.tar.gz
+"
