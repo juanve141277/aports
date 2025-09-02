@@ -55,7 +55,6 @@ makedepends="
 	mpv-dev
 	phonon-dev
 	pimcommon-dev
-	qgpgme
 	qt6-qtbase-dev
 	samurai
 	vlc-dev
